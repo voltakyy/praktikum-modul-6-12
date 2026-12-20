@@ -21,10 +21,10 @@ const simulations=units.flatMap(u=>all('.lab',u.el).map(lab=>{
 const icon=k=>'<svg class="ic i-'+k+'" aria-hidden="true"><use href="#i-'+k+'"/></svg>'
 const saved=new Set([].concat(read('saved',[])).filter(n=>library.some(m=>m.n===n)))
 function results(list){
- return list.map(u=>'<a href="#'+u.id+'"><span><small>Modul '+num(u.n)+' · '+u.label+'</small><strong>'+u.title+'</strong></span>'+icon('right')+'</a>').join('')
+ return list.map(u=>'<a href="#'+u.id+'"><span><small>Modul '+num(u.n)+' · '+u.label+'</small><strong>'+u.title+'</strong></span><span class="go-pill">Buka</span></a>').join('')
 }
 function indexOfModules(where,mods){
- where.innerHTML=mods.map(m=>'<section class="catalog c'+m.n+'"><div class="cathead"><div class="art"><img alt="" width="600" height="340" src="'+$('.c'+m.n+' .art img').src+'"></div><div><small>Modul '+num(m.n)+'</small><h2>'+m.title+'</h2></div><button class="save" data-save="'+m.n+'">'+icon('save')+'</button></div><div class="results">'+results(units.filter(u=>u.n===m.n))+'</div></section>').join('')||'<div class="blank">'+icon('save')+'<h2>Belum ada modul tersimpan</h2><p>Gunakan ikon penanda pada kartu modul untuk menyimpannya di perangkat ini.</p><a href="#modul">Pilih modul '+icon('arrow')+'</a></div>'
+ where.innerHTML=mods.map(m=>'<section class="catalog c'+m.n+'"><div class="cathead"><div class="art"><img alt="" width="600" height="340" src="'+$('.c'+m.n+' .art img').src+'"></div><div><small>Modul '+num(m.n)+'</small><h2>'+m.title+'</h2></div><button class="save" data-save="'+m.n+'">'+icon('save')+'</button></div><div class="results">'+results(units.filter(u=>u.n===m.n))+'</div></section>').join('')||'<div class="blank">'+icon('save')+'<h2>Belum ada modul tersimpan</h2><p>Gunakan ikon penanda pada kartu modul untuk menyimpannya di perangkat ini.</p><a href="#modul">Pilih modul</a></div>'
 }
 indexOfModules($('#listing'),library)
 function syncSaves(){
@@ -112,7 +112,7 @@ const activities={simulasi:simulations,praktikum:units.filter(u=>u.type==='Prakt
 $('#latihan h1').textContent='Pusat latihan'
 $('#latihan h1').insertAdjacentHTML('afterend','<p>Pilih kegiatan dari Modul 06–10 untuk melatih keterampilan Python.</p><div class="counts">'+Object.entries(activities).map(([name,list])=>'<div><strong>'+list.length+'</strong>'+name+'</div>').join('')+'</div>')
 function schedule(kind){
- $('#activity').innerHTML=activities[kind].map(u=>'<a href="#'+u.id+'"><span><strong>'+u.title+'</strong><small>Modul '+num(u.n)+' · '+(u.lab?units.find(o=>o.el===u.el).label:u.type)+'</small></span><span>'+descriptions[u.lab?.dataset.key||u.id]+'</span>'+icon('right')+'</a>').join('')
+ $('#activity').innerHTML=activities[kind].map(u=>'<a href="#'+u.id+'"><span><strong>'+u.title+'</strong><small>Modul '+num(u.n)+' · '+(u.lab?units.find(o=>o.el===u.el).label:u.type)+'</small></span><span>'+descriptions[u.lab?.dataset.key||u.id]+'</span><span class="go-pill">Buka</span></a>').join('')
 }
 // Daftar unit dan penunjuk lokasi dibangun dari buku yang sama.
 $('main').insertAdjacentHTML('beforebegin','<nav class="chapters" aria-label="Unit belajar" hidden></nav>')
@@ -121,14 +121,14 @@ const chapters=$('.chapters'),outline=$('.outline')
 // Gunakan ilustrasi yang sama dengan kartu modul di beranda, termasuk saat luring.
 const artOf=n=>$('.rail .c'+n+' img').getAttribute('src')
 function moduleMenu(u){
- return '<a class="toc-top" href="#modul">'+icon('layers')+'Modul belajar'+icon('right')+'</a>'+
+ return '<a class="toc-top" href="#modul">'+icon('layers')+'Modul belajar</a>'+
  library.map(m=>{
   const rows=units.filter(o=>o.n===m.n).map(o=>
     '<a href="#'+o.id+'" '+(o===u?'aria-current="page"':'')+'>'+o.label+'</a>'
   ).join('')
   return '<details class="c'+m.n+'" '+(m.n===u.n?'open':'')+'><summary>'+
     '<span class="thumb"><img alt="" src="'+artOf(m.n)+'"></span>'+
-    '<span><small>Modul '+num(m.n)+'</small>'+m.title+'</span>'+icon('down')+
+    '<span><small>Modul '+num(m.n)+'</small>'+m.title+'</span>'+
     '</summary><div class="chapter-list">'+rows+'</div></details>'
  }).join('')
 }
@@ -138,14 +138,14 @@ function moduleActions(u){
   const kind=link.lab?'Simulasi':link.type
   const label=link.lab&&links.length>3?'Simulasi '+(links.indexOf(link)+1):kind
   const glyph=({Simulasi:'play',Praktikum:'terminal',Evaluasi:'quiz'})[kind]
-  return '<a class="jump-'+glyph+'" href="#'+link.id+'"><span class="tile">'+icon(glyph)+'</span><span>'+label+'</span>'+icon('right')+'</a>'
+  return '<a class="jump-'+glyph+'" href="#'+link.id+'"><span class="tile">'+icon(glyph)+'</span><span>'+label+'</span></a>'
  })
  return '<section class="shortcuts"><h2>Akses cepat</h2>'+items.join('')+'</section>'
 }
 function prepareTitle(u){
  const title=$('.title',u.el)
  const menu=$('.crumb button',u.el)
- menu.innerHTML=icon('book')+'<span>Modul '+num(u.n)+' · '+u.label+'</span>'+icon('down')
+ menu.innerHTML=icon('book')+'<span>Modul '+num(u.n)+' · '+u.label+' · Pilih unit</span>'
  menu.setAttribute('aria-haspopup','dialog')
  menu.title='Buka daftar unit '+u.mod.title
  $('.eyebrow',title).replaceWith(menu)
@@ -168,7 +168,7 @@ function docs(u){
   const toc=all('.step-content h2',u.el).map((title,i)=>
    '<a href="#'+u.id+'/bagian-'+(i+1)+'"><span aria-hidden="true">'+num(i+1)+'</span>'+title.textContent+'</a>'
   ).join('')
-  $('.title',u.el).insertAdjacentHTML('afterend','<details class="mini"><summary>'+icon('list')+'Di halaman ini'+icon('down')+'</summary><div class="parts">'+toc+'</div></details>')
+  $('.title',u.el).insertAdjacentHTML('afterend','<details class="mini"><summary>'+icon('list')+'Di halaman ini</summary><div class="parts">'+toc+'</div></details>')
  }
  $('.mini',u.el).open=false
  if(chapters.dataset.unit===u.id)return
@@ -236,7 +236,7 @@ for(const t of all('.task')){
 }
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const chip=(x,on=false)=>'<span class="chip'+(on?' hit':'')+'">'+safe(x)+'</span>'
-const flow=(...xs)=>'<div class="flow">'+xs.map(x=>chip(x)).join(' → ')+'</div>'
+const flow=(...xs)=>'<div class="flow">'+xs.map(x=>chip(x)).join('<span class="flow-sep" aria-hidden="true">lalu</span>')+'</div>'
 const scopes=(a,b,x,y)=>'<div class="scopes"><div class="scope"><b>'+a+'</b>'+x+'</div><div class="scope"><b>'+b+'</b>'+y+'</div></div>'
 const first='Data ini tersimpan dalam file. ',second='Kalimat ini juga tersimpan dalam file.'
 const sheet=(text,tag)=>'<div class="sheet"><b>write.txt</b> · '+tag+'<samp>'+safe(text)+'</samp></div>'
@@ -275,15 +275,15 @@ for(const root of all('.lab')){
     all('.ln',root).forEach((l,j)=>l.classList.toggle('active',j===(t===8?1:t?3:0)))
     set('<b>Jejak nilai j</b><div class="trace">'+a.map((x,k)=>'<span class="'+(k===n?'now':k<n?'past':'')+'">'+(k<=n?x:'')+'</span>').join('')+'</div><b>Keluaran layar</b><samp>'+(a.slice(0,n).join(' ')||'Belum ada keluaran')+'</samp>',
     !t?'Baris 1 · Nilai awal j adalah 1. Menurutmu, angka pertama yang tercetak 1 atau 2?':t===8?'Perulangan berhenti. Kondisi 128 < 100 bernilai False, jadi print dilewati. Nilai terakhir yang dicetak tetap 64.':'Putaran '+t+' · Baris 2 memeriksa '+prev+' < 100. Baris 3 mencetak '+prev+', lalu baris 4 menggandakan j menjadi '+v+'.'+(t===7?' Apakah 128 ikut tercetak?':''))
-    buttons[0].textContent=t===8?'Ulangi dari awal':t===7?'Periksa kondisi →':t?'Putaran berikutnya →':label[0]
+    buttons[0].textContent=t===8?'Ulangi dari awal':t===7?'Periksa kondisi akhir':t?'Putaran berikutnya':label[0]
     buttons[1].disabled=t===0;break}
    case 'branch':{
     let n=Number(s),r=n%2
     mark([3,5,7][i])
     const state=k=>i<0?'':i===k?'picked':'muted'
     const diamond=(y,n)=>'<g transform="translate(0 '+y+')"><path d="M105 4 205 47 105 90 5 47Z"/><text x="105" y="53">x % 2 == '+n+'</text></g>'
-    const exit=(k,y,text)=>'<g class="'+state(k)+'"><path class="route" d="M205 '+y+'h80m-7-5 7 5-7 5"/><text x="244" y="'+(y-9)+'">True</text><rect x="286" y="'+(y-19)+'" rx="6" width="85" height="38"/><text x="328" y="'+(y+6)+'">'+text+'</text></g>'
-    const down=(k,y)=>'<g class="'+(i<0?'':i<k?'muted':'picked')+'"><path class="route" d="M105 '+y+'v37m-5-7 5 7 5-7"/><text x="146" y="'+(y+22)+'">False</text></g>'
+    const exit=(k,y,text)=>'<g class="'+state(k)+'"><path class="route" d="M205 '+y+'h80"/><text x="244" y="'+(y-9)+'">True</text><rect x="286" y="'+(y-19)+'" rx="6" width="85" height="38"/><text x="328" y="'+(y+6)+'">'+text+'</text></g>'
+    const down=(k,y)=>'<g class="'+(i<0?'':i<k?'muted':'picked')+'"><path class="route" d="M105 '+y+'v37"/><text x="146" y="'+(y+22)+'">False</text></g>'
     set('<svg class="tree" viewBox="0 0 378 303" role="img" aria-label="Jika sisa nol pilih if. Jika sisa satu pilih elif. Selain itu pilih else.">'+diamond(0,0)+exit(0,47,'if')+down(1,90)+diamond(123,1)+exit(1,170,'elif')+down(2,213)+'<g class="'+state(2)+'"><rect x="62" y="252" width="86" height="40" rx="6"/><text x="105" y="278">else</text></g></svg>', i<0?undefined:['Sisa 0 memenuhi if. Keluaran “Anda memasukkan angka genap”.','Sisa 1 melewati if dan memenuhi elif. Keluaran “Anda memasukkan angka ganjil”.','Sisa 0.5 tidak memenuhi dua kondisi sebelumnya. Keluaran “Anda tidak memasukkan bilangan bulat.”'][i]);break}
    case 'pass':
     if(i===2){t=0;done=false}else if(i>=0){t++;done=i===1||t===3}
@@ -298,12 +298,12 @@ for(const root of all('.lab')){
     t=i===0?(t+1)%3:i===1?Math.max(0,t-1):0
     mark(...[[1],[3,4,5],[8]][t])
     set(scopes('Program utama','Di dalam add',chip('total = 0',t!==1),t===1?chip('total = 30',true):'Tidak aktif'),['Baris 1 · Variabel global total bernilai 0. Apa yang berubah ketika add(10, 20) dipanggil?', 'Baris 3–5 · Nilai 10 dan 20 dijumlahkan. Fungsi mencetak “Di dalam fungsi, total = 30” dan mengembalikan 30.', 'Baris 8 · Program mencetak “Di luar fungsi, total = 0”. Pada baris 7, hasil add(10, 20) tidak disimpan ke total global.'][t])
-    buttons[0].textContent=[label[0],'Ikuti return →','Ulangi'][t];buttons[1].disabled=!t;break
+    buttons[0].textContent=[label[0],'Kembali ke program utama (return)','Ulangi dari awal'][t];buttons[1].disabled=!t;break
    case 'write':
     t=i===0?(t+1)%5:i===1?Math.max(0,t-1):0
     mark(t)
     set(sheet((t>=2?first:'')+(t>=3?second:''),['Belum dibuka','Terbuka','Terbuka','Terbuka','Ditutup'][t]),['Jalankan satu baris setiap kali. Perhatikan kapan teks muncul di lembar berkas.','Baris 1 · open membuka write.txt dengan mode w. Berkas siap diisi.','Baris 2 · write menyimpan kalimat pertama, termasuk satu spasi di akhir.','Baris 3 · write melanjutkan kalimat pada baris yang sama. Spasi di akhir kalimat pertama memisahkan keduanya.','Baris 4 · close menutup berkas. Isinya tetap tersimpan.'][t])
-    buttons[0].textContent=t===4?'Ulangi':'Jalankan baris '+(t+1)+' →';buttons[1].disabled=!t;break
+    buttons[0].textContent=t===4?'Ulangi dari awal':'Jalankan baris '+(t+1);buttons[1].disabled=!t;break
    case 'mode':
     mark()
     set(sheet(i===0?second:i===1?first+second:first,i<0?'Sebelum':'Sesudah'),i<0?undefined:i===0?'Saat dibuka dengan w, isi awal dihapus. Hanya kalimat kedua yang tertulis.':'Mode a mempertahankan kalimat pertama. Kalimat kedua ditulis di ujungnya.');break
