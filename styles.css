@@ -514,15 +514,20 @@ pre {
   color: #f2f6ff;
 }
 
+article pre code,
+.reading pre code,
+article :is(p,li,figcaption,td,aside) pre code,
+.reading :is(p,li,figcaption,td,aside) pre code,
 pre code {
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  background: transparent;
-  color: inherit;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 pre i {
@@ -1460,7 +1465,7 @@ article,.hero-copy,.hero-figure{animation:none}
 .step-meta{font-size:13px}
 article p,article li,article td{overflow-wrap:anywhere}
 article h2{font-size:25px}
-article :is(p,li,figcaption,td,aside) code{border-color:#d5e2fa;background:#edf3ff;color:#1640a3;padding:1px 5px}
+article :is(p,li,figcaption,td,aside) :not(pre) > code{border-color:#d5e2fa;background:#edf3ff;color:#1640a3;padding:1px 5px}
 article figure,article .tablebox{border:1.5px solid var(--ink);border-radius:13px;box-shadow:var(--soft-shadow);margin-block:17px}
 article figure.lab{box-shadow:var(--lift);border:2px solid var(--ink)}
 .cap{border-bottom:1px solid #aaa18f;font-size:14.5px;flex-wrap:wrap;gap:4px 12px}
@@ -1865,7 +1870,7 @@ article figure.lab{scroll-margin-top:22px;border-color:#c5d7fd}
 article .cap,.lab .cap{background:#f2f6ff;border-color:var(--line)}
 article figcaption,.stage,.lab .controls{background-color:#f8faff;border-color:var(--line)}
 .stage{background-image:radial-gradient(#dbe4f7 1px,transparent 1.4px)}
-article :is(p,li,figcaption,td,aside) code{color:#1640a3;background:#edf3ff;border-color:#d5e2fa}
+article :is(p,li,figcaption,td,aside) :not(pre) > code{color:#1640a3;background:#edf3ff;border-color:#d5e2fa}
 .lab .status,.task .response:not(:empty){background:#f0f6ff;color:#203967;border-color:var(--line)}
 .lab .btn,.task .btn,.task .btn[aria-expanded=true]{background:var(--teal);color:white;border:none;box-shadow:0 2px 6px rgba(24,79,202,.22)}
 .lab .btn:enabled:hover,.task .btn:hover{background:#143eaa;color:white;transform:translateY(-1px);box-shadow:0 4px 10px rgba(24,79,202,.28)}
@@ -2126,7 +2131,7 @@ body:has(.docpage){
 .reading .point-title{color:var(--ink);font-family:var(--display);font-size:18px}
 .reading ul.points{list-style:disc}
 .reading ul.points>li::marker{color:var(--tone);font-size:1.08em}
-.reading :is(p,li,figcaption,td,aside) code{border-color:#dbe6ff;background:#f1f5ff;color:#214eb1}
+.reading :is(p,li,figcaption,td,aside) :not(pre) > code{border-color:#dbe6ff;background:#f1f5ff;color:#214eb1}
 .reading .ref{margin-top:18px;background:#ffffffc9;border:var(--panel-border);border-radius:14px;font:500 13px/1.6 var(--font)}
 .reading .pager a{border-radius:16px;padding:14px 18px;color:var(--ink);background:white;border-color:#dbe6fa;box-shadow:var(--panel-shadow)}
 .reading .pager a:last-child{background:var(--teal);color:white}
