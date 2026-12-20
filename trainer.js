@@ -910,18 +910,23 @@
     return { route: valid.includes(sub) ? sub : 'peta', param };
   }
 
+  function h1Icon(k) {
+    return '<svg class="ic i-' + k + '" aria-hidden="true"><use href="#i-' + k + '"/></svg>';
+  }
+
   function ensureShell(root) {
     if (root.querySelector('#h1-view')) return;
     root.innerHTML =
-      '<div class="h1-hero">' +
-        '<div>' +
-          '<small class="h1-badge is-mod">Persiapan Ujian H-1 · 100% Live Coding</small>' +
-          '<h1>Trainer Praktikum Python</h1>' +
-          '<p>Fokus praktik menulis kode Modul 06-10: pola wajib, susun baris, hafalan sintaks, cari bug, dan simulasi ujian tertutup.</p>' +
-        '</div>' +
-        '<div id="h1-hero-actions">' +
-          '<a class="btn btn-primary" href="#h1/ujian">Mulai Ujian Tertutup</a>' +
-          '<a class="btn btn-ghost" href="#h1/coding/sandbox">Buka Sandbox</a>' +
+      '<div class="h1-hero banner">' +
+        '<img class="laptop h1-hero-art" src="art/cover.webp" alt="" width="940" height="730">' +
+        '<div class="h1-hero-copy">' +
+          '<div class="tagline h1-hero-tag">' + h1Icon('bolt') + '<span>Siap H-1 · 100% Live Coding · Closed-Book</span></div>' +
+          '<h1>Trainer Praktikum<br>Python Modul 06-10</h1>' +
+          '<p>Fokus praktik menulis kode dari nol: pola wajib, susun baris, hafalan sintaks, cari bug, dan simulasi ujian tertutup.</p>' +
+          '<div id="h1-hero-actions" class="h1-hero-actions">' +
+            '<a class="h1-cta-primary" href="#h1/ujian">Mulai Ujian Tertutup</a>' +
+            '<a class="h1-cta-ghost" href="#h1/coding/sandbox">Buka Sandbox</a>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<nav class="h1-nav" aria-label="Menu Trainer H-1">' +
@@ -994,12 +999,12 @@
     const lastExam = state.examHistory.length ? state.examHistory[0] : null;
 
     const kpis = [
-      { label: 'Pola Wajib', val: countMatches(state.patternsRead, data.PATTERNS) + '/' + data.PATTERNS.length, href: '#h1/pola' },
-      { label: 'Susun Kode', val: countMatches(state.parsonsDone, data.PARSONS_DRILLS) + '/' + data.PARSONS_DRILLS.length, href: '#h1/susun' },
-      { label: 'Hafalan Sintaks', val: countMatches(state.recallDone, data.RECALL_DRILLS) + '/' + data.RECALL_DRILLS.length, href: '#h1/hafalan', note: wrongCount ? wrongCount + ' perlu ulang' : '' },
-      { label: 'Cari Bug', val: countMatches(state.debugDone, data.DEBUG_DRILLS) + '/' + data.DEBUG_DRILLS.length, href: '#h1/debug' },
-      { label: 'Live Coding', val: countMatches(state.codingDone, data.CODING_BANK) + '/' + data.CODING_BANK.length, href: '#h1/coding' },
-      { label: 'Log Aktif', val: String(activeErrors), href: '#h1/log', tone: activeErrors > 0 ? 'is-warn' : 'is-ok' }
+      { label: 'Pola Wajib', val: countMatches(state.patternsRead, data.PATTERNS) + '/' + data.PATTERNS.length, href: '#h1/pola', icon: 'book', toneCls: 'is-blue' },
+      { label: 'Susun Kode', val: countMatches(state.parsonsDone, data.PARSONS_DRILLS) + '/' + data.PARSONS_DRILLS.length, href: '#h1/susun', icon: 'layers', toneCls: 'is-purple' },
+      { label: 'Hafalan Sintaks', val: countMatches(state.recallDone, data.RECALL_DRILLS) + '/' + data.RECALL_DRILLS.length, href: '#h1/hafalan', icon: 'bolt', toneCls: 'is-amber', note: wrongCount ? wrongCount + ' perlu ulang' : '' },
+      { label: 'Cari Bug', val: countMatches(state.debugDone, data.DEBUG_DRILLS) + '/' + data.DEBUG_DRILLS.length, href: '#h1/debug', icon: 'terminal', toneCls: 'is-rose' },
+      { label: 'Live Coding', val: countMatches(state.codingDone, data.CODING_BANK) + '/' + data.CODING_BANK.length, href: '#h1/coding', icon: 'play', toneCls: 'is-green' },
+      { label: 'Log Aktif', val: String(activeErrors), href: '#h1/log', icon: 'quiz', toneCls: activeErrors > 0 ? 'is-amber' : 'is-green', tone: activeErrors > 0 ? 'is-warn' : 'is-ok' }
     ];
 
     const roadmapHtml = data.ROADMAP_H1.length
@@ -1069,13 +1074,29 @@
       '</div>' +
       '<div class="h1-stats">' +
         kpis.map(k =>
-          '<a class="h1-card" href="' + k.href + '">' +
-            '<span>' + escapeHtml(k.label) + '</span>' +
-            '<strong>' + escapeHtml(k.val) + '</strong>' +
+          '<a class="h1-card h1-kpi-card" href="' + k.href + '">' +
+            '<div class="h1-kpi-top">' +
+              '<span class="h1-tile ' + k.toneCls + '">' + h1Icon(k.icon) + '</span>' +
+              '<span class="h1-stat-label">' + escapeHtml(k.label) + '</span>' +
+            '</div>' +
+            '<strong class="h1-stat-value">' + escapeHtml(k.val) + '</strong>' +
             (k.note ? '<span class="h1-badge is-bad">' + escapeHtml(k.note) + '</span>' : '') +
             (k.tone ? '<span class="h1-badge ' + k.tone + '">' + (activeErrors > 0 ? 'Perlu cek' : 'Bersih') + '</span>' : '') +
           '</a>'
         ).join('') +
+      '</div>' +
+      '<div class="h1-peta-mods">' +
+        '<div class="h1-section-head"><h2>Fokus Per Modul</h2><p>Pilih modul untuk langsung membuka pola wajib atau latihan</p></div>' +
+        '<div class="h1-mod-strip">' +
+          MODULE_NUMS.map(n => {
+            const pCount = data.PATTERNS.filter(p => parseModuleNum(p.module) === n).length;
+            const cCount = data.CODING_BANK.filter(c => parseModuleNum(c.module) === n).length;
+            return '<a class="h1-mini-mod c' + n + '" href="#m' + n + '-1">' +
+              '<div class="h1-mini-art art"><img src="art/' + n + '.webp" alt="" width="600" height="340"></div>' +
+              '<div class="h1-mini-info"><small>Modul ' + pad2(n) + '</small><strong>' + escapeHtml(MODULE_NAMES[n]) + '</strong><span>' + pCount + ' pola · ' + cCount + ' coding</span></div>' +
+            '</a>';
+          }).join('') +
+        '</div>' +
       '</div>' +
       '<section class="h1-card"><h2>Roadmap Belajar 24 Jam (H-1)</h2><div class="h1-roadmap">' + roadmapHtml + '</div></section>' +
       '<section class="h1-card"><h2>10 Jebakan Fatal Closed-Book</h2>' + trapsHtml + '</section>';
@@ -1108,27 +1129,33 @@
       (list.length
         ? '<div class="h1-grid">' + list.map(p => {
             const done = state.patternsRead.includes(p.id);
+            const modNum = parseModuleNum(p.module);
             const code = p.code || p.script || '';
             const subgoals = normalizeSubgoals(p.subgoals);
             const sock = normalizeSocketInputs(p.socketInputs);
-            return '<article class="h1-card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-                '<span class="h1-badge is-mod">' + escapeHtml(modLabel(p.module)) + '</span>' +
-                '<span class="h1-badge ' + (done ? 'is-ok' : '') + '">' + (done ? 'Paham' : 'Belum ditandai') + '</span>' +
+            return '<article class="h1-card h1-mod-card c' + modNum + '">' +
+              '<div class="h1-mod-head">' +
+                '<div class="h1-mod-thumb art"><img src="art/' + modNum + '.webp" alt="" width="600" height="340"></div>' +
+                '<div class="h1-mod-head-info">' +
+                  '<small>Modul ' + pad2(modNum) + ' · ' + escapeHtml(MODULE_NAMES[modNum] || '') + '</small>' +
+                  '<h3>' + escapeHtml(p.title || p.id) + '</h3>' +
+                '</div>' +
+                '<span class="h1-badge ' + (done ? 'is-ok' : '') + '">' + (done ? 'Paham' : 'Belum') + '</span>' +
               '</div>' +
-              '<h3>' + escapeHtml(p.title || p.id) + '</h3>' +
-              (p.summary || p.subtitle ? '<p>' + escapeHtml(p.summary || p.subtitle) + '</p>' : '') +
-              (subgoals.length
-                ? '<ol class="h1-subgoals">' + subgoals.map(sg => '<li>' + escapeHtml(sg) + '</li>').join('') + '</ol>'
-                : '') +
-              '<pre class="h1-code-pre"><code>' + escapeHtml(code) + '</code></pre>' +
-              (p.stdin ? '<p><small><strong>Stdin contoh:</strong> <code>' + escapeHtml(String(p.stdin).replace(/\n/g, ' | ')) + '</code></small></p>' : '') +
-              (sock.length ? '<p><small><strong>Perintah soket:</strong> <code>' + escapeHtml(sock.join(' | ')) + '</code></small></p>' : '') +
-              '<div class="h1-filters">' +
-                '<button type="button" class="btn ' + (done ? 'btn-ghost' : 'btn-primary') + '" data-pat-toggle="' + escapeHtml(p.id) + '">' +
-                  (done ? 'Batal Tandai Paham' : 'Tandai Paham') + '</button>' +
-                '<button type="button" class="btn btn-ghost" data-pat-copy="' + escapeHtml(p.id) + '">Salin Kode</button>' +
-                '<button type="button" class="btn btn-ghost" data-pat-sandbox="' + escapeHtml(p.id) + '">Muat ke Sandbox</button>' +
+              '<div class="h1-mod-body">' +
+                (p.summary || p.subtitle ? '<p>' + escapeHtml(p.summary || p.subtitle) + '</p>' : '') +
+                (subgoals.length
+                  ? '<ol class="h1-subgoals">' + subgoals.map(sg => '<li>' + escapeHtml(sg) + '</li>').join('') + '</ol>'
+                  : '') +
+                '<pre class="h1-code-pre"><code>' + escapeHtml(code) + '</code></pre>' +
+                (p.stdin ? '<p><small><strong>Stdin contoh:</strong> <code>' + escapeHtml(String(p.stdin).replace(/\n/g, ' | ')) + '</code></small></p>' : '') +
+                (sock.length ? '<p><small><strong>Perintah soket:</strong> <code>' + escapeHtml(sock.join(' | ')) + '</code></small></p>' : '') +
+                '<div class="h1-filters">' +
+                  '<button type="button" class="btn ' + (done ? 'btn-ghost' : 'btn-primary') + '" data-pat-toggle="' + escapeHtml(p.id) + '">' +
+                    (done ? 'Batal Tandai Paham' : 'Tandai Paham') + '</button>' +
+                  '<button type="button" class="btn btn-ghost" data-pat-copy="' + escapeHtml(p.id) + '">Salin Kode</button>' +
+                  '<button type="button" class="btn btn-ghost" data-pat-sandbox="' + escapeHtml(p.id) + '">Muat ke Sandbox</button>' +
+                '</div>' +
               '</div>' +
             '</article>';
           }).join('') + '</div>'
