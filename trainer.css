@@ -45,7 +45,14 @@
 }
 
 #h1 pre code,
-.h1-code-pre code {
+#h1 .h1-code-pre code,
+#h1 .h1-parson-code code,
+#h1 .h1-console code,
+#h1 .h1-diff code,
+#h1 .h1-vfile-item code,
+#h1 .h1-socket-log code,
+.h1-code-pre code,
+.h1-parson-code code {
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -887,7 +894,10 @@
 }
 
 .h1-parson-actions button:disabled {
-  opacity: 0.4;
+  background: #f1f5fc;
+  color: #5b6c88;
+  opacity: 0.85;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
@@ -937,7 +947,7 @@
 }
 
 .h1-inline-blank::placeholder {
-  color: #8aa3cc;
+  color: #a7c0e8;
 }
 
 .h1-inline-blank:focus {
@@ -2308,9 +2318,9 @@ body.exam-locked #h1 {
 
 .h1-tile.is-blue { background: #eaf1ff; color: #184fca; }
 .h1-tile.is-purple { background: #f0e9ff; color: #7640d4; }
-.h1-tile.is-amber { background: #fff0d9; color: #bc5600; }
+.h1-tile.is-amber { background: #fff0d9; color: #8f4100; }
 .h1-tile.is-rose { background: #fdebe8; color: #b4311c; }
-.h1-tile.is-green { background: #e4f8eb; color: #128449; }
+.h1-tile.is-green { background: #e4f8eb; color: #0e693a; }
 
 /* Strip Modul Pastel (Peta H-1) identik .modcard c6-c10 */
 .h1-peta-mods {

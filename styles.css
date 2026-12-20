@@ -1769,10 +1769,10 @@ body::before{display:none}
 .side h2{font-size:21px;margin:0 0 10px}
 .quick a,.words a{gap:15px;padding:18px 0;line-height:1.45}
 .side a+a,.results a+a{border-top:1px solid #e8edf6}
-.tile{height:46px;width:46px;background:#e4f8eb;color:#128449}
+.tile{height:46px;width:46px;background:#e4f8eb;color:#0e693a}
 .tile .ic{width:24px;height:24px}
 .quick a:nth-child(2) .tile{background:#f0e9ff;color:#7640d4}
-.quick a:nth-child(3) .tile{background:#fff0d9;color:#bc5600}
+.quick a:nth-child(3) .tile{background:#fff0d9;color:#8f4100}
 .side .i-right,.results .i-right{margin-left:auto;width:17px;color:#667994}
 .side small{display:block;color:var(--ink-soft);font-size:14px;margin-top:3px}
 .side strong,.side b{font-size:16px;font-weight:650}
