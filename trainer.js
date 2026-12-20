@@ -2633,6 +2633,9 @@
     const subgoals = normalizeSubgoals(q.subgoals);
     const lastRun = exam.lastRuns[q.id] || null;
     const lastTests = exam.lastTests[q.id] || null;
+    const modelCode = q.modelSolution || '';
+    if (!exam.showKey) exam.showKey = {};
+    const keyOpen = !!exam.showKey[q.id];
 
     const switchers = exam.questions.map((item, i) => {
       const answered = (exam.answers[item.id] || '').trim().length > 0 &&
@@ -2646,6 +2649,7 @@
         '<div id="h1-exam-timer" class="h1-timer' + (exam.remainingSec < 300 ? ' is-urgent' : '') + '">' + formatDuration(exam.remainingSec) + '</div>' +
         '<div class="h1-filters">' + switchers + '</div>' +
         '<div class="h1-filters">' +
+          (modelCode ? '<button type="button" class="btn btn-ghost" id="h1-ex-key-top">' + (keyOpen ? 'Sembunyikan Kunci' : 'Lihat Kunci') + '</button>' : '') +
           '<button type="button" class="btn btn-primary" id="h1-ex-submit">Selesai & Nilai</button>' +
           '<button type="button" class="btn btn-ghost" id="h1-ex-exit">Keluar</button>' +
         '</div>' +
@@ -2660,24 +2664,60 @@
         (subgoals.length
           ? '<ol class="h1-subgoals">' + subgoals.map(sg => '<li>' + escapeHtml(sg) + '</li>').join('') + '</ol>'
           : '') +
-        '<div class="h1-editor-wrap">' +
-          '<div class="h1-editor-bar"><span>Jawaban Soal ' + (exam.currentIdx + 1) + '</span><span>Closed-Book</span></div>' +
-          '<textarea id="h1-ex-code" class="h1-code-area py" spellcheck="false" autocomplete="off" autocapitalize="off">' + escapeHtml(code) + '</textarea>' +
+        '<div class="h1-exam-split' + (keyOpen && modelCode ? ' has-key' : '') + '">' +
+          '<div class="h1-exam-work-col">' +
+            '<div class="h1-editor-wrap">' +
+              '<div class="h1-editor-bar"><span>Jawaban Soal ' + (exam.currentIdx + 1) + '</span><span>' + (keyOpen ? 'Mode Latihan + Kunci' : 'Closed-Book') + '</span></div>' +
+              '<textarea id="h1-ex-code" class="h1-code-area py" spellcheck="false" autocomplete="off" autocapitalize="off">' + escapeHtml(code) + '</textarea>' +
+            '</div>' +
+            (exam.allowCompiler
+              ? '<div class="h1-io-grid' + (showSocket ? '' : ' is-single') + '" style="margin-top:10px">' +
+                  '<div class="h1-io-field">' +
+                    '<label for="h1-ex-stdin">Stdin (1 baris per input())</label>' +
+                    '<textarea id="h1-ex-stdin" rows="3" spellcheck="false">' + escapeHtml(stdinVal) + '</textarea>' +
+                  '</div>' +
+                  (showSocket
+                    ? '<div class="h1-io-field">' +
+                        '<label for="h1-ex-sock">Perintah Klien Soket (1 per baris)</label>' +
+                        '<textarea id="h1-ex-sock" rows="3" spellcheck="false">' + escapeHtml(sockVal) + '</textarea>' +
+                      '</div>'
+                    : '') +
+                '</div>' +
+                '<div class="h1-filters" style="margin-top:12px">' +
+                  '<button type="button" class="btn btn-primary" id="h1-ex-run">Jalankan Python</button>' +
+                  '<button type="button" class="btn btn-ghost" id="h1-ex-test">Uji Otomatis</button>' +
+                  (modelCode ? '<button type="button" class="btn btn-ghost" id="h1-ex-key-btn">' + (keyOpen ? 'Sembunyikan Kunci' : 'Tampilkan Kunci') + '</button>' : '') +
+                '</div>' +
+                '<div id="h1-ex-tests">' + (lastTests ? renderTestRows(lastTests) : '') + '</div>' +
+                '<div class="h1-console" id="h1-ex-console"></div>'
+              : '<div class="h1-filters" style="margin-top:12px">' +
+                  (modelCode ? '<button type="button" class="btn btn-ghost" id="h1-ex-key-btn">' + (keyOpen ? 'Sembunyikan Kunci' : 'Tampilkan Kunci') + '</button>' : '') +
+                '</div>' +
+                '<div class="h1-feedback is-warn" style="margin-top:12px">Mode murni tanpa compiler aktif. Tulis kode sebersih mungkin lalu tekan <strong>Selesai & Nilai</strong>.</div>') +
+          '</div>' +
+          (keyOpen && modelCode
+            ? '<aside class="h1-exam-key-col" aria-label="Kunci jawaban sambil mengerjakan">' +
+                '<div class="h1-key-head">' +
+                  '<strong>Kunci Jawaban (Soal ' + (exam.currentIdx + 1) + ')</strong>' +
+                  '<div class="h1-filters">' +
+                    '<button type="button" class="btn btn-primary" id="h1-ex-load-key">Muat ke Editor</button>' +
+                    '<button type="button" class="btn btn-ghost" id="h1-ex-copy-key">Salin</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="h1-code-wrap">' +
+                  '<div class="h1-code-head"><span>' + (q.clientCode ? 'server.py' : escapeHtml(q.id) + '.py') + '</span></div>' +
+                  '<pre class="h1-code-pre"><code>' + escapeHtml(modelCode) + '</code></pre>' +
+                '</div>' +
+                (q.clientCode
+                  ? '<div class="h1-code-wrap">' +
+                      '<div class="h1-code-head"><span>client.py</span></div>' +
+                      '<pre class="h1-code-pre"><code>' + escapeHtml(q.clientCode) + '</code></pre>' +
+                    '</div>'
+                  : '') +
+                (q.explanation ? '<p style="font-size:13px;color:#293951;margin:0">' + escapeHtml(q.explanation) + '</p>' : '') +
+              '</aside>'
+            : '') +
         '</div>' +
-        (exam.allowCompiler
-          ? '<div class="h1-io-grid">' +
-              '<label>Stdin (1 baris per input())<textarea id="h1-ex-stdin" rows="3" spellcheck="false">' + escapeHtml(stdinVal) + '</textarea></label>' +
-              (showSocket
-                ? '<label>Perintah Klien Soket<textarea id="h1-ex-sock" rows="3" spellcheck="false">' + escapeHtml(sockVal) + '</textarea></label>'
-                : '') +
-            '</div>' +
-            '<div class="h1-filters" style="margin-top:12px">' +
-              '<button type="button" class="btn btn-primary" id="h1-ex-run">Jalankan Python</button>' +
-              '<button type="button" class="btn btn-ghost" id="h1-ex-test">Uji Otomatis</button>' +
-            '</div>' +
-            '<div id="h1-ex-tests">' + (lastTests ? renderTestRows(lastTests) : '') + '</div>' +
-            '<div class="h1-console" id="h1-ex-console"></div>'
-          : '<div class="h1-feedback is-warn" style="margin-top:12px">Mode murni tanpa compiler (persis kertas/closed-book) aktif. Tulis kode sebersih mungkin lalu tekan <strong>Selesai & Nilai</strong>.</div>') +
       '</div>';
 
     const ta = view.querySelector('#h1-ex-code');
@@ -2719,6 +2759,33 @@
         const rows = evaluateCodingChecks(q, ta.value, res);
         exam.lastTests[q.id] = rows;
         testsEl.innerHTML = renderTestRows(rows);
+      };
+    }
+
+    const toggleKey = () => {
+      exam.showKey[q.id] = !keyOpen;
+      renderExamActive(view);
+    };
+    const keyTopBtn = view.querySelector('#h1-ex-key-top');
+    const keyBtn = view.querySelector('#h1-ex-key-btn');
+    if (keyTopBtn) keyTopBtn.onclick = toggleKey;
+    if (keyBtn) keyBtn.onclick = toggleKey;
+
+    const loadKeyBtn = view.querySelector('#h1-ex-load-key');
+    if (loadKeyBtn && modelCode) {
+      loadKeyBtn.onclick = () => {
+        ta.value = modelCode;
+        exam.answers[q.id] = modelCode;
+        showToast('Kunci dimuat ke editor soal.');
+      };
+    }
+    const copyKeyBtn = view.querySelector('#h1-ex-copy-key');
+    if (copyKeyBtn && modelCode) {
+      copyKeyBtn.onclick = () => {
+        navigator.clipboard?.writeText(modelCode).then(
+          () => showToast('Kunci disalin.'),
+          () => showToast('Gagal menyalin otomatis.')
+        );
       };
     }
 
