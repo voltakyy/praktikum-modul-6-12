@@ -1,0 +1,629 @@
+/* =====================================================================
+ * Lab Python (#python) - Meja Kerja Compiler Python di Browser
+ * Selaras tema v2 (royal blue banner grid, white editor, dark terminal).
+ * ===================================================================== */
+
+#python {
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  color: var(--ink);
+  font-family: var(--font);
+  overflow-x: clip;
+}
+
+#python *,
+#python *::before,
+#python *::after {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+/* ---------- Hero Banner ---------- */
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px 4.2%;
+  margin: 0 0 22px;
+  border-radius: 24px;
+  color: #ffffff;
+  background-color: #1f55d6;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    radial-gradient(ellipse at 92% 85%, #6da4ff 0%, transparent 55%),
+    linear-gradient(112deg, #1649c6 0%, #245ae2 55%, #3d75f0 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+  box-shadow: 0 9px 22px #2650b81f;
+}
+
+.lp-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 11.5px/1.2 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lp-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fc1ff;
+  flex: none;
+}
+
+.lp-hero h1 {
+  margin: 10px 0 10px;
+  font: 760 clamp(30px, 3.8vw, 46px)/1.06 var(--display);
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.lp-hero p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 52ch;
+}
+
+.lp-hero-badge {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(12, 34, 92, 0.28);
+  color: #ffffff;
+  font: 700 11.5px/1.25 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.lp-hero-badge .ic {
+  width: 22px;
+  height: 22px;
+  stroke: #cfe3ff;
+  flex: none;
+}
+
+/* ---------- Workbench Card (Meja kode) ---------- */
+.lp-desk {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 22px #2d47770d, 0 1px 3px #2d477708;
+  overflow: hidden;
+}
+
+.lp-desk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #fbfdff;
+}
+
+.lp-desk-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-desk-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 700 14px/1 var(--mono);
+  flex: none;
+}
+
+.lp-desk-title strong {
+  display: block;
+  font: 700 17px/1.2 var(--display);
+  color: var(--ink);
+}
+
+.lp-desk-title small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12.5px/1.3 var(--mono);
+  color: var(--ink-soft);
+}
+
+.lp-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-select {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #cbd7ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 600 13.5px/1.3 var(--font);
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.lp-select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #cbd7ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 650 13.5px/1.2 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+}
+
+.lp-btn:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: #aac3f5;
+}
+
+.lp-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lp-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.lp-btn-primary {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(24, 79, 202, 0.2);
+}
+
+.lp-btn-primary:hover:not(:disabled) {
+  background: #143eaa;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.lp-btn-soft {
+  background: #f1f5fc;
+  color: var(--ink-soft);
+  border-color: transparent;
+}
+
+.lp-btn-soft:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+/* ---------- 2-Column Split Grid ---------- */
+.lp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: 470px;
+}
+
+.lp-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+  min-width: 0;
+}
+
+.lp-pane + .lp-pane {
+  border-left: 1px solid var(--line);
+  background: #fbfdff;
+}
+
+.lp-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.lp-pane-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 14.5px/1.2 var(--display);
+  color: var(--ink);
+}
+
+.lp-pane-label .ic {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+
+.lp-file-pill {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #edf2fa;
+  color: var(--ink-soft);
+  font: 600 12px/1.3 var(--mono);
+}
+
+.lp-indent-meta {
+  font: 600 12px/1.3 var(--mono);
+  color: var(--teal);
+}
+
+/* ---------- Editor Frame (Light White + Synced Gutter) ---------- */
+.lp-editor-box {
+  border: 1px solid #cbd7ea;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-editor-box:focus-within {
+  outline: 2px solid rgba(24, 79, 202, 0.35);
+  outline-offset: 1px;
+}
+
+.lp-editor-scroll {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  height: 310px;
+  background: #ffffff;
+}
+
+.lp-gutter {
+  margin: 0;
+  padding: 13px 8px 13px 0;
+  background: #f4f7fd;
+  border-right: 1px solid #e3ebf7;
+  color: #7b8ba6;
+  font: 500 13.5px/1.65 var(--mono);
+  text-align: right;
+  overflow: hidden;
+  user-select: none;
+}
+
+.lp-textarea {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 13px 14px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: #ffffff;
+  color: #142037;
+  font: 500 13.5px/1.65 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  caret-color: var(--teal);
+}
+
+.lp-editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 13px;
+  border-top: 1px solid #e6edf8;
+  background: #f7faff;
+  font: 500 12px/1.3 var(--mono);
+  color: var(--ink-soft);
+}
+
+/* ---------- Collapsible Stdin & Socket Drawer ---------- */
+.lp-stdin-details {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f9fbff;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.lp-stdin-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  min-height: 44px;
+  font: 650 13px/1.3 var(--font);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.lp-stdin-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-stdin-details summary small {
+  font: 500 11.5px var(--mono);
+  color: var(--ink-soft);
+}
+
+.lp-stdin-details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-stdin-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.lp-stdin-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 600 12.5px/1.3 var(--font);
+  color: var(--ink-soft);
+}
+
+.lp-stdin-body textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 9px 11px;
+  border: 1px solid #cbd7ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 500 13px/1.5 var(--mono);
+  resize: vertical;
+}
+
+/* ---------- Run Action Bar ---------- */
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.lp-shortcut {
+  margin-left: auto;
+  font: 600 11.5px/1 var(--mono);
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lp-kbd {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid #d5e0f0;
+  background: #f5f8fe;
+  color: var(--ink);
+  font: 600 11px/1.2 var(--mono);
+}
+
+/* ---------- Dark Navy Terminal ---------- */
+.lp-terminal {
+  flex: 1 1 auto;
+  min-height: 310px;
+  max-height: 430px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: #0c1f3d;
+  color: #e6eefc;
+  font: 500 13.5px/1.62 var(--mono);
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lp-term-placeholder {
+  color: #93a7cb;
+}
+
+.lp-term-err {
+  color: #ff9c8f;
+}
+
+.lp-term-ok {
+  color: #8ee6c1;
+}
+
+.lp-term-meta {
+  color: #9fc3ff;
+  display: block;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(159, 195, 255, 0.25);
+  font-size: 12.5px;
+}
+
+.lp-term-warn {
+  color: #ffd984;
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+/* ---------- Status Box ---------- */
+.lp-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lp-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8a9ab5;
+  margin-top: 4px;
+  flex: none;
+}
+
+.lp-status.is-loading .lp-status-dot { background: #2e62ea; }
+.lp-status.is-ok .lp-status-dot { background: #148554; }
+.lp-status.is-err .lp-status-dot { background: #c53b27; }
+
+.lp-status strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lp-status span {
+  display: block;
+  color: var(--ink-soft);
+  margin-top: 1px;
+}
+
+/* ---------- Static Hint Strip ---------- */
+.lp-hints {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--line);
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-hints[hidden] {
+  display: none;
+}
+
+.lp-hint-item {
+  font-size: 12.5px;
+  color: #5b430e;
+  background: #fff7e0;
+  padding: 7px 11px;
+  border-radius: 9px;
+  line-height: 1.45;
+}
+
+.lp-hint-item.is-error {
+  color: #8f2a1b;
+  background: #fdebe8;
+}
+
+/* ---------- Responsive (Tablet & Mobile) ---------- */
+@media (max-width: 900px) {
+  .lp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-pane + .lp-pane {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .lp-editor-scroll {
+    height: 270px;
+  }
+
+  .lp-terminal {
+    min-height: 210px;
+    max-height: 340px;
+  }
+
+  .lp-shortcut {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 18px;
+    border-radius: 20px;
+    gap: 14px;
+  }
+
+  .lp-desk-head {
+    padding: 14px 15px;
+  }
+
+  .lp-preset-bar {
+    width: 100%;
+  }
+
+  .lp-select {
+    flex: 1 1 100%;
+    font-size: 15px;
+    min-height: 44px;
+  }
+
+  .lp-btn {
+    min-height: 44px;
+  }
+
+  .lp-pane {
+    padding: 14px 14px 16px;
+  }
+
+  .lp-textarea {
+    font-size: 14px;
+  }
+}
+
+/* 6-tab mobile bottom navigation refinement */
+@media (max-width: 760px) {
+  .tabs a {
+    font-size: 10.5px;
+    padding: 6px 1px;
+    gap: 2px;
+  }
+
+  .tabs .ic {
+    width: 18px;
+    height: 18px;
+  }
+}

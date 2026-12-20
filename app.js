@@ -204,7 +204,7 @@ function show(){
   })
   schedule(kind)
  }
- document.title=page.id==='isi'?'Praktikum Python · Modul 06–10':page.id==='h1'?'Siap H-1 Live Coding · Praktikum Python':($('h1',page)?.textContent||'Praktikum Python')+' · Praktikum Python'
+ document.title=page.id==='isi'?'Praktikum Python · Modul 06–10':page.id==='h1'?'Siap H-1 Live Coding · Praktikum Python':page.id==='python'?'Lab Python · Praktikum Python':($('h1',page)?.textContent||'Praktikum Python')+' · Praktikum Python'
  const target=simulations.find(o=>o.id===id+'/'+part)?.lab || (part?.startsWith('bagian-')&&all('.lesson-step',page)[Number(part.slice(7))-1])
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
  else{main.focus({preventScroll:true});window.scrollTo?.({top:0,behavior:'instant'})}
