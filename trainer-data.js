@@ -1695,6 +1695,27 @@ window.H1_DATA = {
         's.close()'
       ].join('\n'),
       explanation: 'Server memakai comm untuk pertukaran pesan, memeriksa kunci dengan data in info, dan menutup koneksi setelah balasan "Siap!!" terkirim.',
+      clientCode: [
+        'import socket',
+        '',
+        's = socket.socket(socket.AF_INET, socket.SOCK_STREAM)',
+        's.connect(("localhost", 50003))',
+        'print("Terhubung ke server data pribadi.")',
+        'while True:',
+        '    pesan = input("Perintah (nama/NIM/kelas/exit): ").strip()',
+        '    s.send(pesan.encode())',
+        '    balasan = s.recv(1024).decode()',
+        '    print("Server:", balasan)',
+        '    if pesan == "exit":',
+        '        break',
+        's.close()'
+      ].join('\n'),
+      learningSteps: [
+        { title: '1. Siapkan server', detail: 'Buat soket AF_INET/SOCK_STREAM, bind(("", 50003)), lalu listen(5).' },
+        { title: '2. Terima klien', detail: 'comm, addr = s.accept() membuat jalur komunikasi khusus comm.' },
+        { title: '3. Loop perintah', detail: 'Baca comm.recv(1024).decode(), cek data in info atau "exit", balas dengan comm.send(...encode()).' },
+        { title: '4. Tutup rapi', detail: 'Setelah "exit" dan balasan "Siap!!" terkirim, panggil comm.close() lalu s.close().' }
+      ],
       isExamReplacementFor: 'm10-4'
     },
     {
@@ -1748,7 +1769,28 @@ window.H1_DATA = {
         'comm.close()',
         's.close()'
       ].join('\n'),
-      explanation: 'Modul platform adalah pustaka bawaan Python untuk membaca detail sistem operasi dan perangkat server.'
+      explanation: 'Modul platform adalah pustaka bawaan Python untuk membaca detail sistem operasi dan perangkat server.',
+      clientCode: [
+        'import socket',
+        '',
+        's = socket.socket(socket.AF_INET, socket.SOCK_STREAM)',
+        's.connect(("localhost", 50003))',
+        'print("Terhubung ke server informasi platform.")',
+        'while True:',
+        '    pesan = input("Perintah (machine/release/system/version/node/quit): ").strip()',
+        '    s.send(pesan.encode())',
+        '    balasan = s.recv(1024).decode()',
+        '    print("Server:", balasan)',
+        '    if pesan == "quit":',
+        '        break',
+        's.close()'
+      ].join('\n'),
+      learningSteps: [
+        { title: '1. Siapkan server', detail: 'Import socket dan platform, lalu bind(("", 50003)) dan listen(5).' },
+        { title: '2. Terima klien', detail: 'comm, addr = s.accept() membuka koneksi aktif dengan klien.' },
+        { title: '3. Petakan perintah', detail: 'Ubah perintah dengan .decode().strip(), cocokkan ke fungsi platform.* atau "quit", balas pakai .encode().' },
+        { title: '4. Tutup rapi', detail: 'Saat klien mengirim "quit", kirim balasan penutup, break, lalu comm.close() dan s.close().' }
+      ]
     },
     {
       id: 'code-m10-prisma',
@@ -1798,7 +1840,28 @@ window.H1_DATA = {
         'comm.close()',
         's.close()'
       ].join('\n'),
-      explanation: 'Dengan luas_alas = 12, keliling_alas = 16, dan tinggi = 10, luas permukaan prisma adalah 2 * 12 + 16 * 10 = 184.0.'
+      explanation: 'Dengan luas_alas = 12, keliling_alas = 16, dan tinggi = 10, luas permukaan prisma adalah 2 * 12 + 16 * 10 = 184.0.',
+      clientCode: [
+        'import socket',
+        '',
+        's = socket.socket(socket.AF_INET, socket.SOCK_STREAM)',
+        's.connect(("localhost", 50003))',
+        'print("Kirim 3 angka (luas_alas, keliling_alas, tinggi), lalu ketik hitung atau exit.")',
+        'while True:',
+        '    pesan = input("Pesan: ").strip()',
+        '    s.send(pesan.encode())',
+        '    balasan = s.recv(1024).decode()',
+        '    print("Server:", balasan)',
+        '    if pesan == "exit":',
+        '        break',
+        's.close()'
+      ].join('\n'),
+      learningSteps: [
+        { title: '1. Siapkan server & list', detail: 'Bind port 50003, listen(5), accept(), dan siapkan params = [].' },
+        { title: '2. Catat 3 parameter', detail: 'Tiap angka dikirim klien diubah dengan float(data) lalu params.append(...), balas "parameter yang dicatat".' },
+        { title: '3. Hitung Prisma', detail: 'Saat data == "hitung", cek len(params) >= 3 lalu kirim str(2 * luas_alas + keliling_alas * tinggi).' },
+        { title: '4. Akhiri sesi', detail: 'Saat data == "exit", kirim "-", break dari loop, lalu tutup comm dan s.' }
+      ]
     }
   ],
 

@@ -542,8 +542,20 @@
         '</div>';
     }
     if (sockLog.length) {
-      html += '<div class="h1-socket-log"><strong>Log Pertukaran Soket</strong>' +
-        sockLog.map(line => '<div>' + escapeHtml(line) + '</div>').join('') +
+      const serverAlive = sockLog.some(l => l.includes('bind') || l.includes('listen') || l.includes('accept'));
+      const sockLines = sockLog.map(line => {
+        const cls = line.includes('[SERVER]') ? 'is-server'
+          : line.includes('[KLIEN') ? 'is-client'
+          : line.includes('[SIMULASI]') ? 'is-sim'
+          : '';
+        return '<div class="h1-sock-line ' + cls + '">' + escapeHtml(line) + '</div>';
+      }).join('');
+      html += '<div class="h1-socket-log">' +
+        '<div class="h1-sock-head">' +
+          '<strong class="h1-socket-title">Simulasi Server Hidup &amp; Klien TCP</strong>' +
+          (serverAlive ? '<span class="h1-sock-live">Server aktif &amp; klien terhubung</span>' : '') +
+        '</div>' +
+        sockLines +
         '</div>';
     }
     el.innerHTML = html;
@@ -800,7 +812,7 @@
     });
     return '<div class="h1-diff">' +
       '<div class="h1-console-head"><span>Perbandingan Kunci (- kunci, + kodemu)</span></div>' +
-      rows.join('') +
+      '<div class="h1-diff-body">' + rows.join('') + '</div>' +
       '</div>';
   }
 
@@ -2101,6 +2113,13 @@
         '</div>' +
         '<h2>' + escapeHtml(problem.title || problem.id) + '</h2>' +
         '<p>' + escapeHtml(problem.prompt || problem.description || '') + '</p>' +
+        (Array.isArray(problem.learningSteps) && problem.learningSteps.length
+          ? '<div class="h1-tcp-flow" aria-label="Alur belajar berurutan">' +
+            problem.learningSteps.map(step =>
+              '<div class="h1-tcp-step"><strong>' + escapeHtml(step.title) + '</strong><span>' + escapeHtml(step.detail) + '</span></div>'
+            ).join('') +
+            '</div>'
+          : '') +
         (subgoals.length
           ? '<div class="h1-subgoals"><strong>Subgoal (centang bertahap):</strong>' +
             subgoals.map((sg, idx) =>
@@ -2126,15 +2145,22 @@
           '<div class="h1-editor-bar"><span>' + escapeHtml(problem.id) + '.py</span><span id="h1-cd-py-status">' + (runnerReady ? 'Python siap' : 'Python belum dimuat') + '</span></div>' +
           '<textarea id="h1-cd-code" class="h1-code-area py" spellcheck="false" autocomplete="off" autocapitalize="off">' + escapeHtml(currentCode) + '</textarea>' +
         '</div>' +
-        '<div class="h1-io-grid">' +
-          '<label>Stdin (1 baris per input())<textarea id="h1-cd-stdin" rows="3" spellcheck="false">' + escapeHtml(stdinVal) + '</textarea></label>' +
+        '<div class="h1-io-grid' + (showSocket ? '' : ' is-single') + '">' +
+          '<div class="h1-io-field">' +
+            '<label for="h1-cd-stdin">Stdin (1 baris per input())</label>' +
+            '<textarea id="h1-cd-stdin" rows="3" spellcheck="false">' + escapeHtml(stdinVal) + '</textarea>' +
+          '</div>' +
           (showSocket
-            ? '<label>Perintah Klien Soket (1 per baris)<textarea id="h1-cd-sock" rows="3" spellcheck="false">' + escapeHtml(sockVal) + '</textarea></label>'
+            ? '<div class="h1-io-field">' +
+                '<label for="h1-cd-sock">Perintah Klien Soket (1 per baris, dikirim ke server)</label>' +
+                '<textarea id="h1-cd-sock" rows="3" spellcheck="false">' + escapeHtml(sockVal) + '</textarea>' +
+              '</div>'
             : '') +
         '</div>' +
         '<div class="h1-filters" style="margin-top:12px">' +
           '<button type="button" class="btn btn-primary" id="h1-cd-run">Jalankan Python</button>' +
           '<button type="button" class="btn btn-primary" id="h1-cd-test">Uji Otomatis</button>' +
+          (modelCode ? '<button type="button" class="btn btn-ghost" id="h1-cd-model-toggle">' + (modelOpen ? 'Sembunyikan Kunci' : 'Tampilkan Kunci') + '</button>' : '') +
           (modelCode ? '<button type="button" class="btn btn-ghost" id="h1-cd-diff">' + (diffOpen ? 'Tutup Bandingkan' : 'Bandingkan Kunci') + '</button>' : '') +
           '<button type="button" class="btn btn-ghost" id="h1-cd-reset">Reset</button>' +
           '<button type="button" class="btn btn-ghost" id="h1-cd-done">' + (done ? 'Batal Tandai Selesai' : 'Tandai Selesai') + '</button>' +
@@ -2143,15 +2169,34 @@
         '<div id="h1-cd-tests">' + (lastTests ? renderTestRows(lastTests) : '') + '</div>' +
         '<div id="h1-cd-fail-log"></div>' +
         '<div class="h1-console" id="h1-cd-console"></div>' +
-        (diffOpen && modelCode
-          ? '<div style="margin-top:12px">' +
-              renderDiffHtml(currentCode, modelCode) +
-              '<div class="h1-filters" style="margin-top:8px">' +
-                '<button type="button" class="btn btn-ghost" id="h1-cd-model-toggle">' + (modelOpen ? 'Sembunyikan Kunci Utuh' : 'Lihat Kunci Utuh') + '</button>' +
+        (modelOpen && modelCode
+          ? '<div class="h1-key-panel">' +
+              '<div class="h1-key-head">' +
+                '<strong>' + (problem.clientCode ? 'Kunci Jawaban Utuh (Server &amp; Klien TCP)' : 'Kunci Jawaban Utuh') + '</strong>' +
+                '<div class="h1-filters">' +
+                  '<button type="button" class="btn btn-primary" id="h1-cd-load-key">Muat Kunci ke Editor &amp; Jalankan</button>' +
+                  '<button type="button" class="btn btn-ghost" id="h1-cd-copy-server">Salin Server</button>' +
+                  (problem.clientCode ? '<button type="button" class="btn btn-ghost" id="h1-cd-copy-client">Salin Klien</button>' : '') +
+                '</div>' +
               '</div>' +
-              (modelOpen ? '<pre class="h1-code-pre"><code>' + escapeHtml(modelCode) + '</code></pre>' +
-                (problem.explanation ? '<p>' + escapeHtml(problem.explanation) + '</p>' : '') : '') +
+              '<div class="h1-key-grid' + (problem.clientCode ? ' has-client' : '') + '">' +
+                '<div class="h1-code-wrap">' +
+                  '<div class="h1-code-head"><span>' + (problem.clientCode ? 'server.py (Terminal 1)' : escapeHtml(problem.id) + '.py') + '</span></div>' +
+                  '<pre class="h1-code-pre"><code>' + escapeHtml(modelCode) + '</code></pre>' +
+                '</div>' +
+                (problem.clientCode
+                  ? '<div class="h1-code-wrap">' +
+                      '<div class="h1-code-head"><span>client.py (Terminal 2)</span></div>' +
+                      '<pre class="h1-code-pre"><code>' + escapeHtml(problem.clientCode) + '</code></pre>' +
+                    '</div>'
+                  : '') +
+              '</div>' +
+              (problem.explanation ? '<p>' + escapeHtml(problem.explanation) + '</p>' : '') +
+              (problem.clientCode ? '<p><strong>Catatan uji di browser:</strong> Tombol <em>Jalankan Python</em> menjalankan kode server di editor secara hidup lalu mengirim semua baris dari <em>Perintah Klien Soket</em> satu per satu sehingga kamu bisa melihat alur server-klien tanpa membuka dua terminal.</p>' : '') +
             '</div>'
+          : '') +
+        (diffOpen && modelCode
+          ? '<div style="margin-top:12px">' + renderDiffHtml(currentCode, modelCode) + '</div>'
           : '') +
       '</div>';
 
@@ -2240,6 +2285,43 @@
       modelBtn.onclick = () => {
         ui.codingModelOpen[problem.id] = !modelOpen;
         renderProblemBody(view, data, topNav, problem);
+      };
+    }
+    const loadKeyBtn = view.querySelector('#h1-cd-load-key');
+    if (loadKeyBtn && modelCode) {
+      loadKeyBtn.onclick = async () => {
+        ta.value = modelCode;
+        saveDraft(draftKey, modelCode);
+        showToast('Kunci dimuat ke editor. Menjalankan simulasi...');
+        const res = await executePython(ta.value, {
+          stdin: stdinEl.value,
+          socketInputs: sockEl ? sockEl.value : '',
+          files: problem.initialFiles || problem.files
+        }, conEl, hintsEl);
+        ui.codingLastResult[problem.id] = res;
+        const st = view.querySelector('#h1-cd-py-status');
+        if (st && res) st.textContent = 'Python siap';
+        if (conEl && typeof conEl.scrollIntoView === 'function') {
+          conEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
+    }
+    const copyServerBtn = view.querySelector('#h1-cd-copy-server');
+    if (copyServerBtn && modelCode) {
+      copyServerBtn.onclick = () => {
+        navigator.clipboard?.writeText(modelCode).then(
+          () => showToast('Kode server disalin.'),
+          () => showToast('Gagal menyalin otomatis.')
+        );
+      };
+    }
+    const copyClientBtn = view.querySelector('#h1-cd-copy-client');
+    if (copyClientBtn && problem.clientCode) {
+      copyClientBtn.onclick = () => {
+        navigator.clipboard?.writeText(problem.clientCode).then(
+          () => showToast('Kode klien disalin.'),
+          () => showToast('Gagal menyalin otomatis.')
+        );
       };
     }
     view.querySelector('#h1-cd-reset').onclick = () => {
