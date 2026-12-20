@@ -514,6 +514,17 @@ pre {
   color: #f2f6ff;
 }
 
+pre code {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
 pre i {
   font-style: normal;
 }
