@@ -1034,9 +1034,24 @@
 }
 
 .h1-feedback.is-warn {
-  background: #fff4dd;
-  border-color: #f3dca8;
-  color: #925200;
+  background: #f4f7ff;
+  border-color: #c9daf8;
+  color: #1d3560;
+}
+
+.h1-recall-note {
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4f7ff;
+  border: 1px solid #d5e2fa;
+  border-left: 3px solid #184fca;
+  color: #1d3560;
+  font: 400 13px/1.5 var(--font);
+}
+
+.h1-recall-note strong {
+  color: #1640a3;
 }
 
 .h1-feedback :not(pre) > code {

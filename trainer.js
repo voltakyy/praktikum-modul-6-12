@@ -1651,17 +1651,18 @@
                   (ui.recallRevealed[d.id] ? 'Tutup Jawaban' : 'Buka Jawaban') + '</button>' +
               '</div>' +
               (ui.recallHintOpen[d.id] && d.hint
-                ? '<div class="h1-feedback is-warn">' + escapeHtml(d.hint) + '</div>'
+                ? '<div class="h1-feedback is-warn"><strong>Petunjuk:</strong> ' + escapeHtml(d.hint) + '</div>'
+                : '') +
+              (d.explanation
+                ? '<div class="h1-recall-note"><strong>Fungsi &amp; kegunaan:</strong> ' + escapeHtml(d.explanation) + '</div>'
                 : '') +
               (ui.recallRevealed[d.id]
-                ? '<div class="h1-feedback"><strong>Kunci:</strong> <code>' + escapeHtml(primaryAns) + '</code>' +
-                  (d.explanation ? '<p>' + escapeHtml(d.explanation) + '</p>' : '') + '</div>'
+                ? '<div class="h1-feedback"><strong>Kunci:</strong> <code>' + escapeHtml(primaryAns) + '</code></div>'
                 : '') +
               (fb
                 ? '<div class="h1-feedback ' + (fb.ok ? 'is-ok' : 'is-bad') + '">' +
                     '<strong>' + escapeHtml(fb.ok ? 'Benar!' : 'Belum tepat.') + '</strong> ' +
                     (!fb.ok ? 'Kunci: <code>' + escapeHtml(primaryAns) + '</code>' : '') +
-                    (d.explanation ? '<p>' + escapeHtml(d.explanation) + '</p>' : '') +
                   '</div>'
                 : '') +
             '</article>';
