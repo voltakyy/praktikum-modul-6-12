@@ -109,7 +109,11 @@ const descriptions={
  'm7-5':'Jelaskan kapan pengulangan berhenti dan uji batas percobaan.',
  'm8-5':'Telusuri cakupan variabel dan uji fungsi konversi suhu.',
  'm9-4':'Bandingkan mode berkas dan tulis data dalam tiga baris.',
- 'm10-4':'Telusuri komunikasi klien dan server hingga koneksi ditutup.'
+ 'm10-4':'Telusuri komunikasi klien dan server hingga koneksi ditutup.',
+ 'm11-2':'Simulator kalkulator Tkinter 4 operasi (+, -, x, :) lengkap dengan komentar.',
+ 'm11-3':'Simulator GUI luas permukaan Balok (digit akhir NIM 9).',
+ 'm12-2':'Compiler Python CGI index.py dengan live HTML viewer di port 8456.',
+ 'm12-3':'Compiler Python CGI prisma.py (calculate_area) dengan live HTML viewer.'
 }
 const activities={simulasi:simulations,praktikum:units.filter(u=>u.type==='Praktikum'),evaluasi:units.filter(u=>u.type==='Evaluasi')}
 $('#latihan h1').textContent='Pusat latihan'
