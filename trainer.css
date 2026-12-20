@@ -558,7 +558,8 @@
 .h1-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 18px;
+  align-items: start;
 }
 
 @media (min-width: 780px) {
@@ -580,7 +581,12 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--soft-shadow);
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  margin: 0;
+  animation: none;
+  box-sizing: border-box;
 }
 
 .h1-card-head {
@@ -790,6 +796,10 @@
   white-space: pre;
   overflow-x: auto;
   border-radius: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .h1-code-wrap .h1-code-pre {
@@ -2317,6 +2327,12 @@ body.exam-locked #h1 {
   border: 1px solid #e3eafa;
   border-radius: 20px;
   box-shadow: 0 4px 16px #2d477708, 0 1px 3px #2d477707;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  animation: none;
+  box-sizing: border-box;
 }
 
 #h1 .h1-stats {
@@ -2442,6 +2458,10 @@ body.exam-locked #h1 {
   padding: 0;
   gap: 0;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
 .h1-mod-head {
@@ -2492,6 +2512,9 @@ body.exam-locked #h1 {
   flex-direction: column;
   gap: 12px;
   padding: 18px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Spasi section di Peta H-1 */
