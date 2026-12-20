@@ -895,6 +895,7 @@ window.H1_DATA = {
   RECALL_DRILLS: [
     {
       id: 'rec-m6-slice',
+      isKey: true,
       module: 6,
       topic: 'String slicing',
       prompt: 'Potong string S dari indeks 4 sampai indeks 18 (inklusif) memakai notasi slicing.',
@@ -906,6 +907,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m6-floordiv',
+      isKey: true,
       module: 6,
       topic: 'Pembagian bulat',
       prompt: 'Isi operator pembagian bulat (floor division) agar 1089 dan 23 menghasilkan 47.',
@@ -917,6 +919,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m6-mod',
+      isKey: true,
       module: 6,
       topic: 'Sisa bagi (modulo)',
       prompt: 'Isi operator untuk mendapatkan sisa pembagian a oleh b (hasil 8 dari 1089 dan 23).',
@@ -950,6 +953,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m6-input-int',
+      isKey: true,
       module: 6,
       topic: 'input() dan konversi int()',
       prompt: 'Ambil input umur dari pengguna dan ubah langsung menjadi bilangan bulat (int).',
@@ -972,6 +976,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m6-split',
+      isKey: true,
       module: 6,
       topic: 'Memecah string dengan split()',
       prompt: 'Pecah string nama lengkap menjadi list kata berdasarkan spasi.',
@@ -1005,6 +1010,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m6-dict-access',
+      isKey: true,
       module: 6,
       topic: 'Akses nilai dictionary',
       prompt: 'Ambil nilai dari kunci "kelas" pada dictionary info.',
@@ -1049,6 +1055,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m7-range',
+      isKey: true,
       module: 7,
       topic: 'for dan range()',
       prompt: 'Isi panggilan range agar loop mencetak angka 0123456789 tanpa angka 10.',
@@ -1060,6 +1067,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m7-elif',
+      isKey: true,
       module: 7,
       topic: 'Percabangan elif',
       prompt: 'Tulis kata kunci Python untuk cabang kondisi kedua setelah if.',
@@ -1071,6 +1079,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m7-while-break',
+      isKey: true,
       module: 7,
       topic: 'Menghentikan loop while dengan break',
       prompt: 'Hentikan perulangan while segera setelah password yang dimasukkan benar.',
@@ -1082,6 +1091,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m7-dict-items',
+      isKey: true,
       module: 7,
       topic: 'Iterasi kunci dan nilai dict',
       prompt: 'Lengkapi perulangan for untuk membaca pasangan kunci (bangun) dan nilai (rumus) dari dictionary geometri.',
@@ -1126,6 +1136,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m8-def-default',
+      isKey: true,
       module: 8,
       topic: 'Header fungsi dengan default',
       prompt: 'Tulis baris header lengkap fungsi bernama luas dengan parameter alas dan default tinggi=5.',
@@ -1137,6 +1148,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m8-return',
+      isKey: true,
       module: 8,
       topic: 'Mengembalikan nilai fungsi',
       prompt: 'Tulis kata kunci agar fungsi kuadrat mengirim kembali nilai y ke pemanggil.',
@@ -1148,6 +1160,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m8-global',
+      isKey: true,
       module: 8,
       topic: 'Mengubah variabel luar di fungsi',
       prompt: 'Deklarasikan bahwa variabel data di dalam fungsi merujuk ke variabel global.',
@@ -1159,6 +1172,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m8-default-none',
+      isKey: true,
       module: 8,
       topic: 'Parameter default None',
       prompt: 'Tulis kondisi untuk mengecek apakah parameter opsional F tidak diisi (masih None).',
@@ -1192,6 +1206,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m9-open-w',
+      isKey: true,
       module: 9,
       topic: 'Membuka berkas untuk menulis',
       prompt: 'Buka berkas bernama nilai variabel NIM tanpa ekstensi dalam mode tulis baru.',
@@ -1203,6 +1218,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m9-mode-a',
+      isKey: true,
       module: 9,
       topic: 'Mode append berkas',
       prompt: 'Isi string mode agar tulisan baru ditambahkan di akhir berkas tanpa menghapus isi lama.',
@@ -1214,6 +1230,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m9-readlines',
+      isKey: true,
       module: 9,
       topic: 'Membaca semua baris menjadi list',
       prompt: 'Panggil metode berkas untuk membaca seluruh baris sekaligus menjadi sebuah list.',
@@ -1225,6 +1242,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m9-strip',
+      isKey: true,
       module: 9,
       topic: 'Membersihkan karakter newline',
       prompt: 'Tambahkan metode string untuk membuang karakter ganti baris (\\n) di akhir baris tanggal lahir.',
@@ -1236,6 +1254,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m9-shelve-open',
+      isKey: true,
       module: 9,
       topic: 'Membuka berkas shelve',
       prompt: 'Buka berkas biner shelve bernama "lemari.data".',
@@ -1280,6 +1299,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m10-socket-create',
+      isKey: true,
       module: 10,
       topic: 'Membuat soket TCP',
       prompt: 'Tulis pemanggilan lengkap untuk membuat objek soket IPv4 TCP.',
@@ -1294,6 +1314,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m10-bind',
+      isKey: true,
       module: 10,
       topic: 'Bind soket server',
       prompt: 'Ikat soket s ke semua alamat lokal ("") pada port 50003.',
@@ -1310,6 +1331,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m10-accept',
+      isKey: true,
       module: 10,
       topic: 'Menerima koneksi klien',
       prompt: 'Terima koneksi masuk dari s ke dalam dua variabel comm dan addr.',
@@ -1321,6 +1343,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m10-encode',
+      isKey: true,
       module: 10,
       topic: 'Encoding kirim pesan Python 3',
       prompt: 'Lengkapi baris kirim pesan agar string balasan berubah menjadi bytes di Python 3.',
@@ -1332,6 +1355,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m10-decode',
+      isKey: true,
       module: 10,
       topic: 'Decoding terima pesan Python 3',
       prompt: 'Lengkapi baris terima pesan agar bytes dari recv(1024) kembali menjadi string.',
@@ -1403,6 +1427,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m11-tk-init',
+      isKey: true,
       module: 11,
       topic: 'Membuat jendela utama Tkinter',
       prompt: 'Buat jendela utama GUI Tkinter ke dalam variabel my_app.',
@@ -1425,6 +1450,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m11-entry-get',
+      isKey: true,
       module: 11,
       topic: 'Membaca teks dari kotak Entry',
       prompt: 'Ambil nilai string yang diketik pengguna pada Entry E1 lalu ubah ke float.',
@@ -1436,6 +1462,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m11-label-config',
+      isKey: true,
       module: 11,
       topic: 'Memperbarui teks Label hasil',
       prompt: 'Perbarui isi teks pada Label L_hasil menjadi string hasil perhitungan.',
@@ -1458,6 +1485,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m12-http-port',
+      isKey: true,
       module: 12,
       topic: 'Server web statis port 8123',
       prompt: 'Lengkapi perintah terminal untuk menjalankan SimpleHTTPRequestHandler di port 8123.',
@@ -1469,6 +1497,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m12-cgi-flag',
+      isKey: true,
       module: 12,
       topic: 'Menjalankan server mode CGI',
       prompt: 'Tambahkan flag agar Python menjalankan skrip di dalam folder cgi-bin pada port 8456.',
@@ -1502,6 +1531,7 @@ window.H1_DATA = {
     },
     {
       id: 'rec-m12-prisma-fn',
+      isKey: true,
       module: 12,
       topic: 'Nama fungsi CGI Prisma (Modul 12)',
       prompt: 'Lengkapi header fungsi wajib di prisma.py untuk menghitung luas permukaan Prisma.',

@@ -662,6 +662,15 @@
   color: #184fca;
 }
 
+.h1-badge.is-key {
+  background: #184fca;
+  color: #ffffff;
+}
+
+#h1 .h1-recall-card.is-key-drill {
+  border-color: #9dbbf2;
+}
+
 /* ---------------- Subgoal checklist ---------------- */
 .h1-subgoals {
   list-style: none;

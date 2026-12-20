@@ -1607,15 +1607,20 @@
 
   // ==================== 4. HAFALAN SINTAKS ====================
   function renderHafalan(view, data) {
+    const keyTotal = data.RECALL_DRILLS.filter(d => d.isKey).length;
     const filtered = data.RECALL_DRILLS.filter(d => {
       if (!matchesModFilter(d.module, ui.recallFilter)) return false;
       if (ui.recallWrongOnly && !state.recallWrong.includes(d.id)) return false;
+      if (ui.recallKeyOnly && !d.isKey) return false;
       return true;
     });
 
     view.innerHTML =
       '<div class="h1-filters">' +
         renderFilterPills(ui.recallFilter, false) +
+        '<button type="button" class="h1-pill' + (ui.recallKeyOnly ? ' is-active' : '') +
+        '" aria-pressed="' + (ui.recallKeyOnly ? 'true' : 'false') +
+        '" id="h1-rec-key-toggle">Sintaks Kunci (' + keyTotal + ')</button>' +
         '<button type="button" class="h1-pill' + (ui.recallWrongOnly ? ' is-active' : '') +
         '" aria-pressed="' + (ui.recallWrongOnly ? 'true' : 'false') +
         '" id="h1-rec-wrong-toggle">Ulangi yang Salah (' + state.recallWrong.length + ')</button>' +
@@ -1636,9 +1641,12 @@
             const primaryAns = Array.isArray(d.answer)
               ? d.answer[0]
               : (d.answer != null ? String(d.answer) : (Array.isArray(d.answers) ? String(d.answers[0] || '') : ''));
-            return '<article class="h1-recall-card h1-card" data-rec-card="' + escapeHtml(d.id) + '">' +
+            return '<article class="h1-recall-card h1-card' + (d.isKey ? ' is-key-drill' : '') + '" data-rec-card="' + escapeHtml(d.id) + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-                '<span class="h1-badge is-mod">' + escapeHtml(modLabel(d.module)) + '</span>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
+                  '<span class="h1-badge is-mod">' + escapeHtml(modLabel(d.module)) + '</span>' +
+                  (d.isKey ? '<span class="h1-badge is-key">Sintaks Kunci</span>' : '') +
+                '</div>' +
                 statusBadge +
               '</div>' +
               (cardTitle ? '<h3>' + escapeHtml(cardTitle) + '</h3>' : '') +
@@ -1681,6 +1689,10 @@
         renderHafalan(view, data);
       };
     });
+    view.querySelector('#h1-rec-key-toggle').onclick = () => {
+      ui.recallKeyOnly = !ui.recallKeyOnly;
+      renderHafalan(view, data);
+    };
     view.querySelector('#h1-rec-wrong-toggle').onclick = () => {
       ui.recallWrongOnly = !ui.recallWrongOnly;
       renderHafalan(view, data);
