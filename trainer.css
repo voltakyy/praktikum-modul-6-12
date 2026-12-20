@@ -1373,26 +1373,26 @@
 }
 
 .h1-static-hints {
-  background: #fff4dd;
-  border-top: 1px solid #f0d7a0;
-  color: #703f00;
+  background: #edf3ff;
+  border-top: 1px solid #d5e2fa;
+  color: #1d3560;
 }
 
 .h1-static-hints .h1-hints-title {
-  color: #925200;
+  color: #184fca;
 }
 
 .h1-hint-item {
   padding: 8px 10px;
   border-radius: 9px;
-  background: #fffaf0;
+  background: #f6f9ff;
   font: 500 13px/1.45 var(--font);
-  color: #6b3b00;
+  color: #1d3560;
 }
 
 .h1-hint-item code {
-  background: #fdecc6;
-  color: #7d4600;
+  background: #dce8ff;
+  color: #1640a3;
 }
 
 /* ---------------- Diff kode (User vs Kunci) ---------------- */
