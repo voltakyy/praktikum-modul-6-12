@@ -200,8 +200,8 @@
   function animatePage(page) {
     if (!page || reduce || typeof page.animate !== 'function') return;
     page.animate(
-      [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 360, easing: 'cubic-bezier(.22,.8,.24,1)' }
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 220, easing: 'cubic-bezier(.22,.8,.24,1)' }
     );
   }
 
