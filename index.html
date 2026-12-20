@@ -8,9 +8,30 @@
 <meta name="theme-color" content="#f0f5ff">
 <meta name="author" content="voltakyy">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3.1">
+<link rel="stylesheet" href="styles.css?v=3.3">
+<link rel="stylesheet" href="motion.css?v=3.3">
 </head>
-<body>
+<body class="intro-open">
+<div class="intro-stage" id="intro">
+<div class="intro-dots" aria-hidden="true"></div>
+<div class="intro-core" aria-hidden="true">
+<svg class="intro-logo" viewBox="0 0 200 200" aria-hidden="true">
+<defs>
+<radialGradient id="intro-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7ea6ff" stop-opacity=".55"/><stop offset="100%" stop-color="#7ea6ff" stop-opacity="0"/></radialGradient>
+<filter id="intro-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0a2f8f" flood-opacity=".28"/></filter>
+</defs>
+<circle class="intro-halo" cx="100" cy="100" r="96" fill="url(#intro-glow)"/>
+<circle class="intro-ring" cx="100" cy="100" r="52"/>
+<g class="intro-piece intro-piece--base" filter="url(#intro-shadow)"><rect x="58" y="58" width="84" height="84" rx="26" fill="#285eee"/></g>
+<g class="intro-piece intro-piece--path" filter="url(#intro-shadow)"><path d="M80 88l14 14-14 14m20 0h20"/></g>
+<g class="intro-piece intro-piece--dot" filter="url(#intro-shadow)"><circle cx="118" cy="82" r="6.6"/></g>
+</svg>
+<div class="intro-word"><strong>Praktikum <em>Python</em></strong><small>Modul 06–10 · Buku interaktif</small></div>
+<span class="intro-bar"><i></i></span>
+</div>
+<button type="button" class="intro-skip" id="intro-skip">Lewati intro</button>
+</div>
+<noscript><style>.intro-stage{display:none!important}body.intro-open{overflow:auto!important}</style></noscript>
 <a href="#materi" class="skip-link">Lewati ke konten utama</a>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol><symbol id="i-write" viewBox="0 0 24 24"><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7q0-2 2-2h6m7-2a2.4 2.4 0 0 1 3.4 3.4L12 16l-4 1 1-4Z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.8M3 12h.8M3 18h.8"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM6 9l3 3-3 3m6 0h5"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2M8 3h8v4H8Zm1 11 2 2 4-4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 8.5l5.5 3.5-5.5 3.5Z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol></svg>
 <header class="mast"><div class="headin">
@@ -140,6 +161,7 @@
 </div>
 
 <div role="status" class="notice" hidden></div><noscript>Aktifkan JavaScript untuk membaca dan mencoba simulasi materi.</noscript>
-<script src="app.js?v=3.1"></script>
+<script src="app.js?v=3.3"></script>
+<script src="motion.js?v=3.3"></script>
 </body>
 </html>

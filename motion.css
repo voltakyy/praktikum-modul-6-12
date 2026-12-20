@@ -1,0 +1,249 @@
+/* ============================================================
+   Gerak & intro · Praktikum Python Modul 06–10
+   Dimuat setelah styles.css. Semua animasi menghormati
+   prefers-reduced-motion.
+   ============================================================ */
+
+/* ---------- Intro pembuka: logo terpisah lalu menyatu ---------- */
+body.intro-open{overflow:hidden}
+.intro-stage{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#eff5ff 44%,#d9e6ff 100%)}
+.intro-dots{position:absolute;inset:-18%;pointer-events:none;opacity:0;
+  background-image:radial-gradient(#a8c1ef 1.1px,transparent 1.4px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 12%,transparent 68%);
+  mask-image:radial-gradient(ellipse at center,#000 12%,transparent 68%)}
+.intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;text-align:center}
+.intro-logo{width:clamp(150px,30vmin,204px);height:auto;overflow:visible}
+.intro-halo,.intro-ring,.intro-piece{transform-box:fill-box;transform-origin:center}
+.intro-halo{opacity:0}
+.intro-ring{fill:none;stroke:#2e62ea;stroke-width:2;opacity:0}
+.intro-piece{opacity:0}
+.intro-piece--path path{fill:none;stroke:#142037;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.intro-piece--dot circle{fill:#ffda55;stroke:#142037;stroke-width:3}
+.intro-word{opacity:0}
+.intro-word strong{display:block;font:720 clamp(23px,4.6vmin,30px)/1.1 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.intro-word em{font-style:normal;color:#285eee}
+.intro-word small{display:block;margin-top:7px;font:600 11.5px/1.4 var(--font);letter-spacing:.16em;text-transform:uppercase;color:#5b6c88}
+.intro-bar{display:block;width:128px;height:4px;border-radius:4px;background:#d3e0f8;overflow:hidden}
+.intro-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2e62ea,#7db0ff);transform:scaleX(0);transform-origin:left center}
+.intro-skip{position:absolute;z-index:2;right:max(18px,3.4vw);top:max(16px,3.4vh);border:1px solid #c6d6f3;background:#ffffffd9;
+  color:#3b4d6b;font:650 13px/1 var(--font);padding:10px 16px;border-radius:30px;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.intro-skip:hover{background:#fff;color:#184fca;border-color:#9db9ef}
+
+/* ---------- Latar hidup di semua halaman ---------- */
+body::after{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30% 30% at 16% 20%,#bcd4ff59,transparent 70%),
+    radial-gradient(26% 28% at 84% 76%,#b4e4ff4d,transparent 70%),
+    radial-gradient(22% 24% at 70% 12%,#d7c9ff40,transparent 70%);
+  animation:ambient-drift 22s ease-in-out infinite alternate}
+@keyframes ambient-drift{
+  0%{transform:translate3d(-2%,-1%,0) scale(1)}
+  50%{transform:translate3d(1.5%,2%,0) scale(1.05)}
+  100%{transform:translate3d(2.5%,-2%,0) scale(1.02) rotate(1.5deg)}
+}
+
+/* ---------- Masuk halaman (setelah intro) ---------- */
+body.page-ready #isi:not([hidden]) .banner{animation:banner-in .7s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .banner > .tagline{animation:rise .6s .16s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .banner > h1{animation:rise .65s .23s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .banner > p{animation:rise .65s .31s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .banner > #start{animation:rise .65s .39s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .find{animation:rise .62s .38s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .heading{animation:rise .6s .44s backwards cubic-bezier(.22,.8,.24,1)}
+body.page-ready #isi:not([hidden]) .rail .modcard{animation:card-in .62s backwards cubic-bezier(.22,.8,.24,1);animation-delay:calc(.5s + var(--i,0)*75ms)}
+body.page-ready #isi:not([hidden]) .side > section{animation:card-in .62s backwards cubic-bezier(.22,.8,.24,1);animation-delay:.62s}
+body.page-ready #isi:not([hidden]) .side > section:nth-child(2){animation-delay:.72s}
+.rail .modcard:nth-child(1){--i:0}
+.rail .modcard:nth-child(2){--i:1}
+.rail .modcard:nth-child(3){--i:2}
+.rail .modcard:nth-child(4){--i:3}
+.rail .modcard:nth-child(5){--i:4}
+
+/* ---------- Reveal saat digulir (kelas dipasang oleh motion.js) ---------- */
+[data-reveal]{opacity:0;transform:translateY(18px) scale(.985);
+  transition:opacity .55s cubic-bezier(.22,.8,.24,1) var(--rd,0ms),transform .62s cubic-bezier(.22,.8,.24,1) var(--rd,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ---------- Bilah progres baca ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,#2e62ea,#7db0ff);transform:scaleX(0);transform-origin:left center;opacity:0;transition:opacity .3s ease}
+.scroll-progress.on{opacity:1}
+body.intro-open .scroll-progress{opacity:0!important}
+
+/* ---------- Navigasi & tombol ---------- */
+.choice,.btn,.pager a,.labtabs a,.contents,.save,.arrows button,.tabs a{
+  transition:transform .2s cubic-bezier(.22,.8,.24,1),box-shadow .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
+:is(.choice,.btn,.pager a):active:not(:disabled){transform:translateY(1px) scale(.97)!important}
+.contents:hover,.arrows button:hover:enabled,.save:hover{transform:translateY(-1px)}
+#start{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+#start:hover{transform:translateY(-2px)}
+.identity svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.identity:hover svg{transform:rotate(-8deg) scale(1.06)}
+@keyframes logo-ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.38);opacity:.62}}
+.identity svg circle{transform-box:fill-box;transform-origin:center;animation:logo-ping 2.8s ease-in-out infinite}
+@media (min-width:761px){
+  .tabs a{position:relative}
+  .tabs a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:currentColor;
+    transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.22,.8,.24,1)}
+  .tabs a[aria-current]::after,.tabs a:hover::after{transform:scaleX(1)}
+}
+@media (max-width:760px){
+  .tabs a .ic{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+  .tabs a[aria-current] .ic{animation:tab-pop .45s cubic-bezier(.34,1.56,.64,1)}
+}
+
+/* ---------- Beranda (isi) ---------- */
+.banner{background-size:170% 170%!important;animation:banner-pan 16s ease-in-out infinite alternate}
+@keyframes banner-pan{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.banner:before{animation:orb-drift-a 12s ease-in-out infinite alternate}
+.banner:after{animation:orb-drift-b 15s ease-in-out infinite alternate}
+.laptop{animation:laptop-float 7s ease-in-out infinite}
+@keyframes laptop-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(-.8deg)}}
+.tagline .ic{animation:bolt-pulse 3s ease-in-out infinite}
+@keyframes bolt-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffffff40}50%{transform:scale(1.1);box-shadow:0 0 0 6px #ffffff00}}
+#isi #start .ic{animation:arrow-nudge 2.2s ease-in-out infinite}
+@keyframes arrow-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.heading h2 .ic{animation:icon-bob 4.5s ease-in-out infinite}
+@keyframes icon-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.side .tile .ic,.shortcuts .tile .ic{animation:icon-wiggle 4.8s ease-in-out infinite}
+.quick a:nth-child(2) .tile .ic,.shortcuts a:nth-child(2) .tile .ic{animation-delay:-1.6s}
+.quick a:nth-child(3) .tile .ic,.shortcuts a:nth-child(3) .tile .ic{animation-delay:-3.2s}
+.shortcuts a:nth-child(4) .tile .ic{animation-delay:-4.1s}
+@keyframes icon-wiggle{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(-7deg) scale(1.08)}}
+.modcard{transition:transform .35s cubic-bezier(.22,.8,.24,1),box-shadow .35s ease}
+.modcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px #2d477726,0 2px 6px #2d477712}
+.rail{padding-top:8px;margin-top:-5px}
+.modcard .art{position:relative;overflow:hidden}
+.modcard .art::after{content:"";position:absolute;inset:-2px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 36%,#ffffffa6 50%,transparent 64%);transform:translateX(-130%);transition:transform .75s ease}
+.modcard:hover .art::after,.modcard a:focus-visible .art::after{transform:translateX(130%)}
+.modcard .art img{transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+.modcard a:hover img{transform:translateY(-4px) scale(1.045) rotate(-1.2deg)}
+
+/* ---------- Katalog, tersimpan, latihan ---------- */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .library > h1,#latihan > h1{background:linear-gradient(100deg,#142037 0%,#142037 34%,#2e62ea 50%,#142037 66%,#142037 100%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:title-sheen 7s linear infinite}
+  @keyframes title-sheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+}
+.catalog{transition:transform .35s cubic-bezier(.22,.8,.24,1),box-shadow .35s ease}
+.catalog:hover{transform:translateY(-3px);box-shadow:0 12px 26px #2d47771f}
+.cathead .art img{animation:art-bob 5.5s ease-in-out infinite}
+.catalog:nth-child(2n) .cathead .art img{animation-delay:-2.4s}
+@keyframes art-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.blank > .ic{animation:blank-bob 3.2s ease-in-out infinite}
+@keyframes blank-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.save .ic{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.save:hover .ic{transform:scale(1.12) rotate(-6deg)}
+.save[aria-pressed="true"] .ic{animation:save-pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes save-pop{0%{transform:scale(1)}45%{transform:scale(1.35) rotate(-10deg)}100%{transform:scale(1)}}
+
+/* Tautan daftar: geser halus saat hover/fokus */
+.results a,.quick a,.words a,.shortcuts a,.parts a,.chapter-list a,#activity a,dialog a{
+  transition:background-color .25s ease,color .25s ease,transform .3s cubic-bezier(.22,.8,.24,1)}
+.results a:hover,.quick a:hover,.words a:hover,#activity a:hover{transform:translateX(4px)}
+.parts a:hover,.chapter-list a:hover,dialog>a:hover,dialog details a:hover{transform:translateX(3px)}
+.side .i-right,.results .i-right{transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+:is(.side,.results,#activity,.shortcuts) a:hover .i-right{transform:translateX(4px)}
+#activity a .ic{transition:transform .3s cubic-bezier(.22,.8,.24,1),color .25s ease}
+#activity a:hover .ic{transform:translateX(4px)}
+.tile{transition:transform .32s cubic-bezier(.34,1.56,.64,1),background-color .25s ease}
+:is(.quick,.shortcuts) a:hover .tile{transform:scale(1.08) rotate(-5deg)}
+.counts > div{transition:transform .3s cubic-bezier(.22,.8,.24,1),background-color .25s ease}
+.counts > div:hover{transform:translateY(-3px);background:#e9f0fc}
+
+/* Tab pusat latihan: pil geser yang dianimasikan motion.js */
+.labtabs{position:relative}
+.labtabs a{position:relative;z-index:1}
+.lab-pill{position:absolute;left:0;top:4px;height:calc(100% - 8px);border-radius:10px;background:white;
+  box-shadow:0 1px 4px #23346626,0 4px 12px #23346614;z-index:0;pointer-events:none;opacity:0;
+  transition:transform .4s cubic-bezier(.22,.8,.24,1),width .4s cubic-bezier(.22,.8,.24,1),opacity .25s ease}
+#latihan .labtabs a[aria-current]{background:transparent;box-shadow:none}
+#latihan .labtabs a[aria-current]{animation:tab-glow 3.6s ease-in-out infinite}
+@keyframes tab-glow{0%,100%{color:var(--teal)}50%{color:#2e62ea}}
+
+/* ---------- Bacaan / materi ---------- */
+.reading .title{background-size:175% 175%!important;animation:title-pan 17s ease-in-out infinite alternate}
+@keyframes title-pan{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.reading .title:before{animation:title-orb-a 14s ease-in-out infinite alternate}
+.reading .title:after{animation:title-orb-b 17s ease-in-out infinite alternate}
+@keyframes title-orb-a{from{transform:rotate(-35deg) translate3d(0,0,0)}to{transform:rotate(-29deg) translate3d(-16px,12px,0)}}
+@keyframes title-orb-b{from{transform:rotate(-35deg) translate3d(0,0,0)}to{transform:rotate(-40deg) translate3d(12px,-14px,0)}}
+.reading .unit-graphic{animation:graphic-float 6.5s ease-in-out infinite}
+@keyframes graphic-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-1.2deg)}}
+.reading .step-meta span{transition:background-color .3s ease,color .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.reading .current .step-meta span{animation:dot-pulse 2.4s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{box-shadow:0 0 0 4px #eaf1ff}50%{box-shadow:0 0 0 7px #dbe8ff}}
+.reading .current .step-meta .ic{animation:icon-breathe 2.4s ease-in-out infinite}
+@keyframes icon-breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.9)}}
+.reading pre .ln{transition:background-color .28s ease,color .28s ease,box-shadow .28s ease}
+.reading pre .ln.active{animation:line-glow 2.6s ease-in-out infinite}
+@keyframes line-glow{
+  0%,100%{box-shadow:inset 3px 0 0 #7eb9ff,inset 0 0 0 1px #7eb9ff30}
+  50%{box-shadow:inset 3px 0 0 #a9d2ff,inset 0 0 0 1px #7eb9ff66}
+}
+.stage > *{animation:stage-in .34s cubic-bezier(.22,.8,.24,1) backwards}
+@keyframes stage-in{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+.lab .status.flash{animation:status-in .34s cubic-bezier(.22,.8,.24,1) backwards}
+@keyframes status-in{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
+.reading .chip.hit,.reading .cell.sel b{animation:chip-glow 2.2s ease-in-out infinite}
+@keyframes chip-glow{0%,100%{box-shadow:0 0 0 0 #2554c64d}50%{box-shadow:0 0 0 4px #2554c61f}}
+.reading .choice[aria-pressed="true"]{animation:chip-press .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chip-press{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.chapters summary .ic,.mini summary .i-down{transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+.chapter-list a[aria-current]:before{animation:nav-dot 2.2s ease-out infinite}
+@keyframes nav-dot{
+  0%{box-shadow:0 0 0 3px #eaf1ff,0 0 0 4px #2e62ea99}
+  100%{box-shadow:0 0 0 3px #eaf1ff,0 0 0 10px #2e62ea00}
+}
+.outline .parts a[aria-current]{box-shadow:inset 3px 0 0 var(--tone);transition:background-color .25s ease,color .25s ease,box-shadow .3s ease}
+
+/* Sapuan cahaya pada tombol utama (berulang) */
+:is(.task .btn,.reading .lab .btn,.reading .pager a:last-child){position:relative;overflow:hidden}
+:is(.task .btn,.reading .lab .btn,.reading .pager a:last-child)::after{
+  content:"";position:absolute;top:-25%;bottom:-25%;left:-45%;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#ffffff59,transparent);
+  transform:skewX(-18deg) translateX(0);animation:btn-shine 4.8s ease-in-out infinite}
+:is(.btn,.choice):disabled::after{display:none}
+@keyframes btn-shine{0%,55%{transform:skewX(-18deg) translateX(0)}100%{transform:skewX(-18deg) translateX(380%)}}
+
+/* ---------- Praktikum & evaluasi ---------- */
+.task .response:not(:empty){animation:response-in .36s cubic-bezier(.22,.8,.24,1) backwards}
+@keyframes response-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.task textarea{transition:box-shadow .25s ease,border-color .25s ease}
+.reading .task textarea:focus{box-shadow:0 0 0 5px #cfe0ff99}
+.task .btn[aria-expanded="true"]{animation:btn-open .3s ease}
+@keyframes btn-open{0%{transform:scale(.97)}100%{transform:scale(1)}}
+
+/* ---------- Dialog, notifikasi, toast ---------- */
+dialog[open]{animation:dialog-in .32s cubic-bezier(.22,.85,.3,1.06) backwards}
+dialog::backdrop{animation:backdrop-in .3s ease backwards}
+.notice:not([hidden]){animation:toast-in .34s cubic-bezier(.2,.9,.3,1.12) backwards}
+
+/* ---------- Keyframes umum ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes banner-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes orb-drift-a{from{transform:rotate(-31deg) translate3d(0,0,0) scale(1)}to{transform:rotate(-26deg) translate3d(-16px,12px,0) scale(1.05)}}
+@keyframes orb-drift-b{from{transform:rotate(-31deg) translate3d(0,0,0) scale(1)}to{transform:rotate(-36deg) translate3d(14px,-14px,0) scale(1.07)}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes tab-pop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-3px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
+
+/* ---------- Hormati preferensi pengguna ---------- */
+@media (prefers-reduced-motion: reduce){
+  .intro-stage{display:none!important}
+  body.intro-open{overflow:auto}
+  [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .scroll-progress{display:none}
+  .lab-pill{display:none}
+  #latihan .labtabs a[aria-current]{background:white;box-shadow:0 1px 4px #23346622}
+}
+@media print{
+  [data-reveal]{opacity:1!important;transform:none!important}
+  .scroll-progress,.intro-stage{display:none!important}
+  body::after{display:none}
+}

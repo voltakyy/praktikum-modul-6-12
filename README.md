@@ -26,11 +26,22 @@ Berkas yang diterbitkan: `index.html`, `app.js`, `styles.css`, `favicon.svg`, `a
 
 ```
 index.html      # seluruh halaman dan materi
-styles.css      # tema, tata letak, animasi
+styles.css      # tema, tata letak, animasi dasar
+motion.css      # intro pembuka, ambient & animasi UI
 app.js          # navigasi, pencarian, simulasi, evaluasi
+motion.js       # mesin gerak: intro, transisi halaman, reveal, progres
 art/            # ilustrasi beranda dan kartu modul (WebP)
 fonts/          # tiga font lokal + lisensi OFL
 ```
+
+## Animasi
+
+- **Intro pembuka:** tiga pecahan logo (ubin biru, tanda perintah, titik kuning) muncul terpisah, mengambang sebentar, lalu menyatu ke tengah menjadi logo utuh; setelah itu halaman masuk dengan animasi bertahap. Intro tampil sekali per sesi tab. Untuk memutar ulang, buka dengan `?intro=1` atau tekan tombol **Lewati intro** / tombol keyboard apa pun untuk melewatinya.
+- **Semua halaman hidup:** latar bergradasi bergerak pelan, banner dan judul artikel berpendar, orbs/laptop melayang, ikon berdenyut, kartu terangkat saat hover, tab memakai indikator geser, tombol utama punya sapuan cahaya berulang.
+- **Perpindahan halaman:** setiap navigasi antarhalaman memakai transisi masuk; elemen daftar, langkah materi, kartu, dan soal muncul bergiliran saat digulir.
+- **Bacaan & simulasi:** baris kode aktif berpendar, langkah aktif berdenyut, chip/papan simulasi muncul halus tiap langkah, status berubah dengan animasi, dan bilah progres baca mengikuti posisi gulir.
+- **Praktikum & evaluasi:** kartu soal muncul bertahap, jawaban muncul dengan animasi, fokus textarea bercahaya, dan statistik Pusat latihan menghitung naik saat pertama dibuka.
+- Semua animasi otomatis dimatikan bila sistem pengguna mengaktifkan **Reduce motion**.
 
 ## Navigasi
 
