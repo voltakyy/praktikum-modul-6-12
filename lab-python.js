@@ -1,14 +1,10 @@
 /* =====================================================================
- * Lab Python (#python) - Meja Kerja Interaktif Pyodide v0.27.3
+ * Lab Python (#python) + Embedded Meja Kode (Praktikum M6-M10)
+ * + Quick Search Dialog (Ctrl+K / Cmd+K)
  * Menggunakan window.PyRunner (lazy-load saat Jalankan ditekan).
  * ===================================================================== */
 (function () {
   'use strict';
-
-  var DRAFT_KEY = 'pp-lab-python-code';
-  var STDIN_KEY = 'pp-lab-python-stdin';
-  var SOCK_KEY = 'pp-lab-python-sock';
-  var PRESET_KEY = 'pp-lab-python-preset';
 
   var DEFAULT_PRESETS = [
     {
@@ -37,10 +33,151 @@
     }
   ];
 
-  var rendered = false;
-  var runToken = 0;
-  var editorCtrl = null;
-  var lastOutputText = '';
+  var INLINE_DESKS = [
+    {
+      articleId: 'm6-5',
+      module: 6,
+      eyebrow: 'Praktikum · Modul 06',
+      subtitle: 'Coba ubah NIM atau nama fiktif, lalu bandingkan hasilnya dengan contoh operasi di bawah.',
+      label: 'Aktivitas 3 · Operator',
+      code: [
+        '# Aktivitas 3: gunakan data latihan',
+        'Nama = "Rani Contoh"',
+        'StudentID = "A001234251"',
+        '',
+        'x = "1" + StudentID[7:]',
+        'a = int(x)',
+        'b = len(Nama)',
+        'c = 12.5',
+        '',
+        'print("a =", a, "| b =", b, "| c =", c)',
+        'print("a / b  =", a / b)',
+        'print("a // b =", a // b)',
+        'print("a % b  =", a % b)',
+        'print("c > b  =", c > b, type(c > b))'
+      ].join('\n'),
+      stdin: '',
+      socketInputs: ''
+    },
+    {
+      articleId: 'm7-4',
+      module: 7,
+      eyebrow: 'Praktikum · Modul 07',
+      subtitle: 'Uji batas 3 kesempatan kata sandi dengan mengubah masukan di panel Masukan program input().',
+      label: 'Aktivitas 2 · Batas 3 kesempatan',
+      code: [
+        '# Aktivitas 2: batas 3 kesempatan',
+        'nama = "Rizky"',
+        'percobaan = 0',
+        'berhasil = False',
+        '',
+        'while percobaan < 3 and not berhasil:',
+        '    sandi = input("Kata sandi: ")',
+        '    percobaan = percobaan + 1',
+        '    if sandi == nama:',
+        '        print("Anda telah berhasil masuk")',
+        '        berhasil = True',
+        '    elif percobaan < 3:',
+        '        print("Maaf, Anda memasukkan kata sandi yang salah.")',
+        '    else:',
+        '        print("Anda telah mencoba 3 kali. Akses Anda ditolak.")'
+      ].join('\n'),
+      stdin: 'salah1\nRizky',
+      socketInputs: ''
+    },
+    {
+      articleId: 'm8-4',
+      module: 8,
+      eyebrow: 'Praktikum · Modul 08',
+      subtitle: 'Uji keempat cara pemanggilan fungsi konversiSuhu() dan perhatikan nilai bawaan parameter.',
+      label: 'Aktivitas 2 · konversiSuhu()',
+      code: [
+        '# Aktivitas 2: fungsi konversi suhu',
+        'def konversiSuhu(C=0, F=None):',
+        '    if F is None:',
+        '        hasil = (C * 9 / 5) + 32',
+        '        print(C, "C =", hasil, "F")',
+        '    else:',
+        '        hasil = (F - 32) * 5 / 9',
+        '        print(F, "F =", hasil, "C")',
+        '',
+        'konversiSuhu(C=40)',
+        'konversiSuhu(F=95)',
+        'konversiSuhu(30)',
+        'konversiSuhu()'
+      ].join('\n'),
+      stdin: '',
+      socketInputs: ''
+    },
+    {
+      articleId: 'm9-3',
+      module: 9,
+      eyebrow: 'Praktikum · Modul 09',
+      subtitle: 'Jalankan kode untuk membuat berkas virtual, membacanya ulang, dan memeriksa isinya di Terminal.',
+      label: 'Aktivitas 1-2 · Berkas teks',
+      code: [
+        '# Aktivitas 1 & 2: tulis lalu baca kembali berkas teks',
+        'NIM = "L200260089"',
+        'TanggalLahir = "24-11-2008"',
+        'Nama = "Muhammad Rizky Prasetya"',
+        'Kota = "Boyolali"',
+        '',
+        'with open(NIM, "w") as f:',
+        '    f.write(NIM + "\\n")',
+        '    f.write(TanggalLahir + "\\n")',
+        '    f.write(Nama + "\\n")',
+        '',
+        'with open(NIM, "r") as f:',
+        '    baris = [b.strip() for b in f.readlines()]',
+        '',
+        'dd, mm, yyyy = baris[1].split("-")',
+        'print(baris[2])',
+        'print(Kota + ", " + mm + "/" + dd + "/" + yyyy)',
+        'print(baris[0])'
+      ].join('\n'),
+      stdin: '',
+      socketInputs: ''
+    },
+    {
+      articleId: 'm10-3',
+      module: 10,
+      eyebrow: 'Praktikum · Modul 10',
+      subtitle: 'Uji logika Server TCP di simulasi lokal. Buka panel Masukan program input() untuk mengubah perintah klien.',
+      label: 'Aktivitas 1 · Server TCP',
+      code: [
+        '# Aktivitas 1: Server TCP data pribadi (simulasi di browser)',
+        'import socket',
+        '',
+        'info = {',
+        '    "nama": "Muhammad Rizky Prasetya",',
+        '    "NIM": "L200260089",',
+        '    "kelas": "B"',
+        '}',
+        '',
+        's = socket.socket(socket.AF_INET, socket.SOCK_STREAM)',
+        's.bind(("", 50003))',
+        's.listen(5)',
+        'comm, addr = s.accept()',
+        '',
+        'while True:',
+        '    data = comm.recv(1024).decode().strip()',
+        '    if data == "exit":',
+        '        comm.send("Siap!!".encode())',
+        '        break',
+        '    elif data in info:',
+        '        comm.send(info[data].encode())',
+        '    else:',
+        '        comm.send("Maaf, perintah tidak dipahami.".encode())',
+        '',
+        'comm.close()',
+        's.close()'
+      ].join('\n'),
+      stdin: '',
+      socketInputs: 'nama\nNIM\nexit'
+    }
+  ];
+
+  var uidCounter = 0;
 
   function esc(v) {
     return String(v == null ? '' : v)
@@ -64,25 +201,8 @@
     try {
       localStorage.setItem(k, String(v));
     } catch {
-      // Ignore storage failures
+      // Ignore storage errors
     }
-  }
-
-  function getPresets() {
-    var list = DEFAULT_PRESETS.slice();
-    var h1 = window.H1_DATA;
-    if (h1 && Array.isArray(h1.PATTERNS)) {
-      h1.PATTERNS.forEach(function (p) {
-        list.push({
-          id: p.id,
-          label: 'M' + p.module + ': ' + p.title,
-          code: p.code || '',
-          stdin: p.stdin ? String(p.stdin) : '',
-          socketInputs: Array.isArray(p.socketInputs) ? p.socketInputs.join('\n') : (p.socketInputs || '')
-        });
-      });
-    }
-    return list;
   }
 
   function showNotice(msg) {
@@ -95,8 +215,7 @@
   }
 
   function countLines(str) {
-    if (!str) return 1;
-    return str.split('\n').length;
+    return str ? str.split('\n').length : 1;
   }
 
   function updateGutter(ta, gutter, lineMeta) {
@@ -133,11 +252,10 @@
   }
 
   function renderTerminal(termEl, res) {
-    if (!termEl) return;
+    if (!termEl) return '';
     if (!res) {
-      lastOutputText = '';
       termEl.innerHTML = '<span class="lp-term-placeholder">&gt; Keluaran program akan muncul di sini.</span>';
-      return;
+      return '';
     }
 
     var parts = [];
@@ -192,49 +310,76 @@
       plainParts.push('(Program selesai tanpa keluaran teks.)');
     }
 
-    lastOutputText = plainParts.join('\n\n');
     termEl.innerHTML = parts.join('\n');
+    return plainParts.join('\n\n');
   }
 
-  function buildUI() {
-    var root = document.getElementById('python');
-    if (!root || rendered) return;
-    rendered = true;
+  function getFullPresets() {
+    var list = DEFAULT_PRESETS.slice();
+    var h1 = window.H1_DATA;
+    if (h1 && Array.isArray(h1.PATTERNS)) {
+      h1.PATTERNS.forEach(function (p) {
+        list.push({
+          id: p.id,
+          label: 'M' + p.module + ': ' + p.title,
+          code: p.code || '',
+          stdin: p.stdin ? String(p.stdin) : '',
+          socketInputs: Array.isArray(p.socketInputs) ? p.socketInputs.join('\n') : (p.socketInputs || '')
+        });
+      });
+    }
+    return list;
+  }
 
-    var presets = getPresets();
-    var savedPresetId = readStorage(PRESET_KEY, presets[0].id);
-    var activePreset = presets.find(function (p) { return p.id === savedPresetId; }) || presets[0];
-    var initialCode = readStorage(DRAFT_KEY, activePreset.code);
-    var initialStdin = readStorage(STDIN_KEY, activePreset.stdin);
-    var initialSock = readStorage(SOCK_KEY, activePreset.socketInputs);
+  /* ---------- Reusable Meja kode Factory ---------- */
+  function createDesk(mountEl, opts) {
+    if (!mountEl) return null;
+    var uid = 'lp-' + (++uidCounter);
+    var presets = opts.presets || null;
+    var initialLabel = opts.label || (presets ? presets[0].label : 'Latihan');
+    var defaultCode = opts.code != null ? opts.code : (presets ? presets[0].code : '');
+    var defaultStdin = opts.stdin != null ? opts.stdin : (presets ? presets[0].stdin : '');
+    var defaultSock = opts.socketInputs != null ? opts.socketInputs : (presets ? presets[0].socketInputs : '');
+    var keyBase = opts.storageKey || ('pp-desk-' + uid);
+    var draftKey = keyBase + '-code';
+    var stdinKey = keyBase + '-stdin';
+    var sockKey = keyBase + '-sock';
+    var presetKey = keyBase + '-preset';
 
-    var optionsHtml = presets.map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (p.id === activePreset.id ? ' selected' : '') + '>' + esc(p.label) + '</option>';
-    }).join('');
+    var activePreset = presets
+      ? (presets.find(function (p) { return p.id === readStorage(presetKey, presets[0].id); }) || presets[0])
+      : null;
 
-    root.innerHTML =
-      '<div class="lp-hero">' +
-        '<div class="lp-hero-copy">' +
-          '<div class="lp-eyebrow"><span class="lp-eyebrow-dot" aria-hidden="true"></span><span>Ruang Praktikum · Modul 06-10</span></div>' +
-          '<h1>Lab Python</h1>' +
-          '<p>Tulis kode, jalankan, dan baca hasilnya di satu meja kerja. Mulai dari contoh, atau pakai programmu sendiri.</p>' +
-        '</div>' +
-        '<div class="lp-hero-badge">' +
-          '<svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg>' +
-          '<span>Python<br>di browser</span>' +
-        '</div>' +
-      '</div>' +
+    var startCode = readStorage(draftKey, activePreset ? activePreset.code : defaultCode);
+    var startStdin = readStorage(stdinKey, activePreset ? activePreset.stdin : defaultStdin);
+    var startSock = readStorage(sockKey, activePreset ? activePreset.socketInputs : defaultSock);
+    var startLabel = activePreset ? activePreset.label : initialLabel;
 
+    var headRightHtml = presets
+      ? '<div class="lp-preset-bar">' +
+          '<select class="lp-select" data-lp="preset" aria-label="Pilih contoh program">' +
+          presets.map(function (p) {
+            return '<option value="' + esc(p.id) + '"' + (p.id === activePreset.id ? ' selected' : '') + '>' + esc(p.label) + '</option>';
+          }).join('') +
+          '</select>' +
+          '<button type="button" class="lp-btn" data-lp="load">Muat contoh</button>' +
+        '</div>'
+      : '<button type="button" class="lp-btn" data-lp="restore">Pulihkan contoh</button>';
+
+    var footnoteHtml = opts.showFootnote
+      ? '<div class="lp-footnote"><strong>Eksekusi lokal.</strong> Kode tetap di perangkat. Draf bertahan saat pindah materi. Berkas bersifat sementara; simulasi soket berjalan di memori browser.</div>'
+      : '';
+
+    mountEl.innerHTML =
       '<div class="lp-desk">' +
         '<div class="lp-desk-head">' +
           '<div class="lp-desk-title">' +
             '<span class="lp-desk-icon" aria-hidden="true">&lt;/&gt;</span>' +
-            '<div><strong>Meja kode</strong><small id="lp-runtime-meta">Python 3 (Pyodide) · lazy-load</small></div>' +
+            '<div><strong>Meja kode</strong><small data-lp="meta">' +
+              (window.PyRunner && window.PyRunner.isReady() ? 'Python 3 (Pyodide) · siap di browser' : 'Python 3 (Pyodide) · lokal') +
+            '</small></div>' +
           '</div>' +
-          '<div class="lp-preset-bar">' +
-            '<select id="lp-preset" class="lp-select" aria-label="Pilih contoh program">' + optionsHtml + '</select>' +
-            '<button type="button" id="lp-load-preset" class="lp-btn">Muat contoh</button>' +
-          '</div>' +
+          headRightHtml +
         '</div>' +
 
         '<div class="lp-grid">' +
@@ -246,83 +391,86 @@
 
             '<div class="lp-editor-box">' +
               '<div class="lp-editor-scroll">' +
-                '<pre id="lp-gutter" class="lp-gutter" aria-hidden="true">1</pre>' +
-                '<textarea id="lp-code" class="lp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor kode Python"></textarea>' +
+                '<pre class="lp-gutter" data-lp="gutter" aria-hidden="true">1</pre>' +
+                '<textarea class="lp-textarea" data-lp="code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor kode Python"></textarea>' +
               '</div>' +
               '<div class="lp-editor-foot">' +
-                '<span id="lp-preset-label">' + esc(activePreset.label) + '</span>' +
-                '<span id="lp-line-count">1 baris</span>' +
+                '<span data-lp="label">' + esc(startLabel) + '</span>' +
+                '<span data-lp="lines">1 baris</span>' +
               '</div>' +
             '</div>' +
 
-            '<details class="lp-stdin-details" id="lp-stdin-wrap">' +
+            '<details class="lp-stdin-details"' + (startStdin || startSock ? ' open' : '') + '>' +
               '<summary><span>Masukan program <code>input()</code></span><small>Opsional · stdin &amp; soket</small></summary>' +
               '<div class="lp-stdin-body">' +
                 '<label>Stdin (1 baris per pemanggilan input())' +
-                  '<textarea id="lp-stdin" placeholder="Contoh:\nMuhammad Rizky\nL200260089"></textarea>' +
+                  '<textarea data-lp="stdin" placeholder="Contoh:\nMuhammad Rizky\nL200260089"></textarea>' +
                 '</label>' +
                 '<label>Perintah klien soket (khusus Modul 10, 1 perintah per baris)' +
-                  '<textarea id="lp-sock" placeholder="Contoh:\nnama\nNIM\nexit"></textarea>' +
+                  '<textarea data-lp="sock" placeholder="Contoh:\nnama\nNIM\nexit"></textarea>' +
                 '</label>' +
               '</div>' +
             '</details>' +
 
             '<div class="lp-actions">' +
-              '<button type="button" id="lp-run" class="lp-btn lp-btn-primary">Jalankan</button>' +
-              '<button type="button" id="lp-stop" class="lp-btn lp-btn-soft" disabled>Hentikan</button>' +
+              '<button type="button" class="lp-btn lp-btn-primary" data-lp="run">Jalankan</button>' +
+              '<button type="button" class="lp-btn lp-btn-soft" data-lp="stop" disabled>Hentikan</button>' +
               '<span class="lp-shortcut"><kbd class="lp-kbd">Ctrl</kbd> / <kbd class="lp-kbd">Cmd</kbd> + <kbd class="lp-kbd">Enter</kbd></span>' +
             '</div>' +
+            footnoteHtml +
           '</div>' +
 
           '<div class="lp-pane">' +
             '<div class="lp-pane-head">' +
               '<span class="lp-pane-label"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</span>' +
-              '<button type="button" id="lp-copy" class="lp-btn lp-btn-soft">Salin</button>' +
+              '<button type="button" class="lp-btn lp-btn-soft" data-lp="copy">Salin</button>' +
             '</div>' +
-            '<div id="lp-term" class="lp-terminal" role="log" aria-live="polite"><span class="lp-term-placeholder">&gt; Keluaran program akan muncul di sini.</span></div>' +
-            '<div id="lp-status" class="lp-status"><span class="lp-status-dot" aria-hidden="true"></span><div><strong>Belum dijalankan</strong><span>Tekan Jalankan untuk memulai.</span></div></div>' +
+            '<div class="lp-terminal" data-lp="term" role="log" aria-live="polite"><span class="lp-term-placeholder">&gt; Keluaran program akan muncul di sini.</span></div>' +
+            '<div class="lp-status" data-lp="status"><span class="lp-status-dot" aria-hidden="true"></span><div><strong>Belum dijalankan</strong><span>Tekan Jalankan untuk memulai.</span></div></div>' +
           '</div>' +
         '</div>' +
 
-        '<div id="lp-hints" class="lp-hints" hidden></div>' +
+        '<div class="lp-hints" data-lp="hints" hidden></div>' +
       '</div>';
 
-    var ta = document.getElementById('lp-code');
-    var gutter = document.getElementById('lp-gutter');
-    var lineCountEl = document.getElementById('lp-line-count');
-    var presetSel = document.getElementById('lp-preset');
-    var presetLabelEl = document.getElementById('lp-preset-label');
-    var loadBtn = document.getElementById('lp-load-preset');
-    var stdinEl = document.getElementById('lp-stdin');
-    var sockEl = document.getElementById('lp-sock');
-    var runBtn = document.getElementById('lp-run');
-    var stopBtn = document.getElementById('lp-stop');
-    var copyBtn = document.getElementById('lp-copy');
-    var termEl = document.getElementById('lp-term');
-    var statusEl = document.getElementById('lp-status');
-    var metaEl = document.getElementById('lp-runtime-meta');
-    var hintBox = document.getElementById('lp-hints');
+    var q = function (name) { return mountEl.querySelector('[data-lp="' + name + '"]'); };
+    var ta = q('code');
+    var gutter = q('gutter');
+    var lineMeta = q('lines');
+    var labelEl = q('label');
+    var stdinEl = q('stdin');
+    var sockEl = q('sock');
+    var runBtn = q('run');
+    var stopBtn = q('stop');
+    var copyBtn = q('copy');
+    var termEl = q('term');
+    var statusEl = q('status');
+    var metaEl = q('meta');
+    var hintBox = q('hints');
+    var presetSel = q('preset');
+    var loadBtn = q('load');
+    var restoreBtn = q('restore');
 
-    ta.value = initialCode;
-    stdinEl.value = initialStdin;
-    sockEl.value = initialSock;
-    updateGutter(ta, gutter, lineCountEl);
+    var runToken = 0;
+    var lastOutputText = '';
+    var editorCtrl = null;
+    var hintTimer = null;
+
+    ta.value = startCode;
+    stdinEl.value = startStdin;
+    sockEl.value = startSock;
+    updateGutter(ta, gutter, lineMeta);
     renderHints(hintBox, ta.value);
 
-    ta.addEventListener('scroll', function () {
-      gutter.scrollTop = ta.scrollTop;
-    });
-
-    var hintTimer = null;
+    ta.addEventListener('scroll', function () { gutter.scrollTop = ta.scrollTop; });
     ta.addEventListener('input', function () {
-      updateGutter(ta, gutter, lineCountEl);
-      writeStorage(DRAFT_KEY, ta.value);
+      updateGutter(ta, gutter, lineMeta);
+      writeStorage(draftKey, ta.value);
       clearTimeout(hintTimer);
       hintTimer = setTimeout(function () { renderHints(hintBox, ta.value); }, 350);
     });
-
-    stdinEl.addEventListener('input', function () { writeStorage(STDIN_KEY, stdinEl.value); });
-    sockEl.addEventListener('input', function () { writeStorage(SOCK_KEY, sockEl.value); });
+    stdinEl.addEventListener('input', function () { writeStorage(stdinKey, stdinEl.value); });
+    sockEl.addEventListener('input', function () { writeStorage(sockKey, sockEl.value); });
 
     async function executeCode() {
       var runner = window.PyRunner;
@@ -330,10 +478,8 @@
         renderStatus(statusEl, 'err', 'Mesin Python belum termuat', 'Coba muat ulang halaman.');
         return;
       }
-
       var myToken = ++runToken;
       var code = ta.value;
-      var stdinVal = stdinEl.value;
       var sockArr = sockEl.value.split(/\r?\n/).map(function (s) { return s.trimEnd(); }).filter(Boolean);
 
       runBtn.disabled = true;
@@ -343,7 +489,7 @@
 
       try {
         var res = await runner.run(code, {
-          stdin: stdinVal,
+          stdin: stdinEl.value,
           socketInputs: sockArr,
           timeoutMs: 8000,
           onStatus: function (msg) {
@@ -352,9 +498,8 @@
           }
         });
         if (myToken !== runToken) return;
-
         if (metaEl && runner.isReady()) metaEl.textContent = 'Python 3 (Pyodide) · siap di browser';
-        renderTerminal(termEl, res);
+        lastOutputText = renderTerminal(termEl, res);
         renderHints(hintBox, code);
 
         if (res.offlineOnly) {
@@ -366,7 +511,7 @@
         }
       } catch (err) {
         if (myToken !== runToken) return;
-        renderTerminal(termEl, { ok: false, errorType: 'Error', errorMsg: err && err.message ? err.message : String(err) });
+        lastOutputText = renderTerminal(termEl, { ok: false, errorType: 'Error', errorMsg: err && err.message ? err.message : String(err) });
         renderStatus(statusEl, 'err', 'Gagal menjalankan', err && err.message ? err.message : 'Kesalahan tidak diketahui.');
       } finally {
         if (myToken === runToken) {
@@ -377,14 +522,10 @@
     }
 
     if (window.PyRunner && typeof window.PyRunner.enhanceEditor === 'function') {
-      editorCtrl = window.PyRunner.enhanceEditor(ta, {
-        draftKey: DRAFT_KEY,
-        onRun: executeCode
-      });
+      editorCtrl = window.PyRunner.enhanceEditor(ta, { draftKey: draftKey, onRun: executeCode });
     }
 
     runBtn.addEventListener('click', executeCode);
-
     stopBtn.addEventListener('click', function () {
       runToken++;
       runBtn.disabled = false;
@@ -392,28 +533,37 @@
       renderStatus(statusEl, '', 'Dihentikan', 'Hasil proses yang sedang berjalan diabaikan.');
     });
 
-    loadBtn.addEventListener('click', function () {
-      var id = presetSel.value;
-      var chosen = presets.find(function (p) { return p.id === id; });
-      if (!chosen) return;
-      if (editorCtrl && typeof editorCtrl.setValue === 'function') {
-        editorCtrl.setValue(chosen.code);
-      } else {
-        ta.value = chosen.code;
-      }
-      stdinEl.value = chosen.stdin || '';
-      sockEl.value = chosen.socketInputs || '';
-      presetLabelEl.textContent = chosen.label;
-      writeStorage(PRESET_KEY, chosen.id);
-      writeStorage(DRAFT_KEY, ta.value);
-      writeStorage(STDIN_KEY, stdinEl.value);
-      writeStorage(SOCK_KEY, sockEl.value);
-      updateGutter(ta, gutter, lineCountEl);
+    function applyValues(code, stdin, sock, lbl) {
+      if (editorCtrl && typeof editorCtrl.setValue === 'function') editorCtrl.setValue(code);
+      else ta.value = code;
+      stdinEl.value = stdin || '';
+      sockEl.value = sock || '';
+      labelEl.textContent = lbl;
+      writeStorage(draftKey, ta.value);
+      writeStorage(stdinKey, stdinEl.value);
+      writeStorage(sockKey, sockEl.value);
+      updateGutter(ta, gutter, lineMeta);
       renderHints(hintBox, ta.value);
-      renderTerminal(termEl, null);
+      lastOutputText = renderTerminal(termEl, null);
       renderStatus(statusEl, '', 'Contoh dimuat', 'Tekan Jalankan untuk memulai.');
-      showNotice('Contoh "' + chosen.label + '" dimuat.');
-    });
+    }
+
+    if (loadBtn && presetSel) {
+      loadBtn.addEventListener('click', function () {
+        var chosen = presets.find(function (p) { return p.id === presetSel.value; });
+        if (!chosen) return;
+        writeStorage(presetKey, chosen.id);
+        applyValues(chosen.code, chosen.stdin, chosen.socketInputs, chosen.label);
+        showNotice('Contoh "' + chosen.label + '" dimuat.');
+      });
+    }
+
+    if (restoreBtn) {
+      restoreBtn.addEventListener('click', function () {
+        applyValues(defaultCode, defaultStdin, defaultSock, initialLabel);
+        showNotice('Contoh "' + initialLabel + '" dipulihkan.');
+      });
+    }
 
     copyBtn.addEventListener('click', function () {
       if (!lastOutputText) {
@@ -429,21 +579,211 @@
         showNotice('Clipboard tidak didukung di browser ini.');
       }
     });
+
+    return { applyValues: applyValues, run: executeCode };
+  }
+
+  /* ---------- Standalone #python page ---------- */
+  var pythonBuilt = false;
+  function buildPythonPage() {
+    var root = document.getElementById('python');
+    if (!root || pythonBuilt) return;
+    pythonBuilt = true;
+
+    root.innerHTML =
+      '<div class="lp-hero">' +
+        '<div class="lp-hero-copy">' +
+          '<div class="lp-eyebrow"><span class="lp-eyebrow-dot" aria-hidden="true"></span><span>Ruang Praktikum · Modul 06-10</span></div>' +
+          '<h1>Lab Python</h1>' +
+          '<p>Tulis kode, jalankan, dan baca hasilnya di satu meja kerja. Mulai dari contoh, atau pakai programmu sendiri.</p>' +
+        '</div>' +
+        '<div class="lp-hero-badge">' +
+          '<svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg>' +
+          '<span>Python<br>di browser</span>' +
+        '</div>' +
+      '</div>' +
+      '<div id="lp-main-mount"></div>';
+
+    createDesk(document.getElementById('lp-main-mount'), {
+      presets: getFullPresets(),
+      storageKey: 'pp-lab-python',
+      showFootnote: false
+    });
+  }
+
+  /* ---------- Embedded Meja kode on all 5 Praktikum pages ---------- */
+  function injectInlineDesks() {
+    INLINE_DESKS.forEach(function (cfg) {
+      var art = document.getElementById(cfg.articleId);
+      if (!art || art.querySelector('.lp-inline-desk')) return;
+      var titleEl = art.querySelector('.title');
+      if (!titleEl) return;
+
+      var wrap = document.createElement('section');
+      wrap.className = 'lp-inline-desk';
+      wrap.innerHTML =
+        '<div class="lp-inline-head">' +
+          '<div class="lp-inline-eyebrow"><span class="lp-inline-dot" aria-hidden="true"></span>' + esc(cfg.eyebrow) + '</div>' +
+          '<h2>Coba kode di sini</h2>' +
+          '<p>' + esc(cfg.subtitle) + '</p>' +
+        '</div>' +
+        '<div class="lp-inline-mount"></div>';
+
+      titleEl.insertAdjacentElement('afterend', wrap);
+      createDesk(wrap.querySelector('.lp-inline-mount'), {
+        label: cfg.label,
+        code: cfg.code,
+        stdin: cfg.stdin,
+        socketInputs: cfg.socketInputs,
+        storageKey: 'pp-desk-' + cfg.articleId,
+        showFootnote: true
+      });
+    });
+  }
+
+  /* ---------- Global Search Dialog (Cari · Ctrl+K / Cmd+K) ---------- */
+  var searchDialog = null;
+  var searchItems = null;
+
+  function collectSearchItems() {
+    if (searchItems) return searchItems;
+    var items = [];
+    document.querySelectorAll('main > article').forEach(function (art) {
+      var id = art.id;
+      var h1 = art.querySelector('h1');
+      var m = id.match(/^m(\d+)-/);
+      var mod = m ? 'Modul ' + m[1].padStart(2, '0') : 'Materi';
+      var kind = art.classList.contains('reading') ? 'Materi' : 'Latihan';
+      var title = h1 ? h1.textContent.trim() : id;
+      items.push({
+        href: '#' + id,
+        badge: mod + ' · ' + kind,
+        title: title,
+        q: (mod + ' ' + kind + ' ' + title + ' ' + art.textContent.slice(0, 600)).toLowerCase()
+      });
+    });
+
+    items.push({ href: '#python', badge: 'Compiler', title: 'Lab Python (Meja kode di browser)', q: 'lab python compiler sandbox editor terminal jalankan' });
+    items.push({ href: '#h1', badge: 'Siap H-1', title: 'Peta H-1 & Roadmap 24 Jam', q: 'siap h-1 roadmap ujian tertutup checklist' });
+    items.push({ href: '#h1/ujian', badge: 'Siap H-1', title: 'Mode Ujian Tertutup (Timer)', q: 'ujian tertutup simulasi timer closed book' });
+
+    var h1 = window.H1_DATA;
+    if (h1) {
+      (h1.PATTERNS || []).forEach(function (p) {
+        items.push({
+          href: '#h1/pola',
+          badge: 'M' + p.module + ' · Pola Wajib',
+          title: p.title,
+          q: ('m' + p.module + ' pola ' + p.title + ' ' + (p.summary || '')).toLowerCase()
+        });
+      });
+      (h1.CODING_BANK || []).forEach(function (c) {
+        items.push({
+          href: '#h1/coding/' + c.id,
+          badge: 'M' + c.module + ' · Live Coding',
+          title: c.title,
+          q: ('m' + c.module + ' coding ' + c.title + ' ' + (c.prompt || '')).toLowerCase()
+        });
+      });
+      (h1.DEBUG_DRILLS || []).forEach(function (d) {
+        items.push({
+          href: '#h1/debug',
+          badge: 'M' + d.module + ' · Cari Bug',
+          title: d.title,
+          q: ('m' + d.module + ' debug bug ' + d.title + ' ' + (d.symptom || '')).toLowerCase()
+        });
+      });
+    }
+
+    searchItems = items;
+    return items;
+  }
+
+  function ensureSearchDialog() {
+    if (searchDialog) return searchDialog;
+    searchDialog = document.createElement('dialog');
+    searchDialog.className = 'lp-search-dialog';
+    searchDialog.setAttribute('aria-label', 'Cari materi dan latihan');
+    searchDialog.innerHTML =
+      '<div class="lp-search-head">' +
+        '<svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>' +
+        '<input type="search" id="lp-search-input" placeholder="Cari materi, modul, pola, bug, atau Lab Python..." autocomplete="off">' +
+        '<button type="button" class="lp-btn lp-btn-soft" id="lp-search-close">Tutup</button>' +
+      '</div>' +
+      '<div class="lp-search-results" id="lp-search-results"></div>';
+    document.body.appendChild(searchDialog);
+
+    var input = searchDialog.querySelector('#lp-search-input');
+    var resultsEl = searchDialog.querySelector('#lp-search-results');
+    var closeBtn = searchDialog.querySelector('#lp-search-close');
+
+    function render(query) {
+      var q = String(query || '').trim().toLowerCase();
+      var all = collectSearchItems();
+      var matched = q ? all.filter(function (it) { return it.q.indexOf(q) !== -1; }) : all.slice(0, 12);
+      if (!matched.length) {
+        resultsEl.innerHTML = '<p class="lp-search-empty">Tidak ditemukan hasil untuk "' + esc(query) + '".</p>';
+        return;
+      }
+      resultsEl.innerHTML = matched.slice(0, 18).map(function (it) {
+        return '<a href="' + esc(it.href) + '">' +
+          '<small>' + esc(it.badge) + '</small>' +
+          '<strong>' + esc(it.title) + '</strong>' +
+        '</a>';
+      }).join('');
+    }
+
+    input.addEventListener('input', function () { render(input.value); });
+    closeBtn.addEventListener('click', function () { searchDialog.close(); });
+    searchDialog.addEventListener('click', function (e) {
+      if (e.target === searchDialog || e.target.closest('a')) searchDialog.close();
+    });
+
+    searchDialog._render = render;
+    searchDialog._input = input;
+    return searchDialog;
+  }
+
+  function openSearch() {
+    var dlg = ensureSearchDialog();
+    dlg._render('');
+    dlg._input.value = '';
+    if (!dlg.open) dlg.showModal();
+    setTimeout(function () { dlg._input.focus(); }, 20);
+  }
+
+  function bindGlobalSearch() {
+    var btn = document.getElementById('open-search');
+    if (btn) btn.addEventListener('click', openSearch);
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      }
+    });
   }
 
   function onRoute(ev) {
-    var detail = ev && ev.detail;
-    if ((detail && detail.id === 'python') || location.hash === '#python' || location.hash.startsWith('#python/')) {
-      buildUI();
+    var id = ev && ev.detail && ev.detail.id;
+    if (id === 'python' || location.hash === '#python' || location.hash.startsWith('#python/')) {
+      buildPythonPage();
     }
   }
 
+  window.LabPython = { createDesk: createDesk, openSearch: openSearch };
   window.addEventListener('pp:route', onRoute);
+
+  function boot() {
+    injectInlineDesks();
+    bindGlobalSearch();
+    if (location.hash === '#python' || location.hash.startsWith('#python/')) {
+      buildPythonPage();
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      if (location.hash === '#python' || location.hash.startsWith('#python/')) buildUI();
-    });
-  } else if (location.hash === '#python' || location.hash.startsWith('#python/')) {
-    buildUI();
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
