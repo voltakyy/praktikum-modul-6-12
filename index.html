@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Praktikum Python · Modul 06-10</title>
-<meta name="description" content="Buku praktikum interaktif Python (Modul 6-10): tipe data, string, koleksi, perulangan, fungsi, berkas, dan soket TCP. Pelajari kode dengan simulasi langkah demi langkah.">
+<title>Praktikum Python · Modul 06-12</title>
+<meta name="description" content="Buku praktikum interaktif Python (Modul 6-12): tipe data, string, koleksi, perulangan, fungsi, berkas, soket TCP, GUI Tkinter, dan layanan web HTTP/CGI.">
 <meta name="theme-color" content="#f0f5ff">
 <meta name="author" content="voltakyy">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4.5">
+<link rel="stylesheet" href="styles.css?v=4.6">
 <link rel="stylesheet" href="motion.css?v=4.0">
 <link rel="stylesheet" href="trainer.css?v=5.0">
 <link rel="stylesheet" href="lab-python.css?v=1.2">
@@ -66,7 +66,11 @@
  <div class="intro"><small>Modul 09</small><strong>Data dalam berkas</strong><span><svg class="ic i-book" aria-hidden="true"><use href="#i-book"/></svg>4 unit belajar</span></div></a>
  <button class="save" data-save="9" aria-pressed="false" aria-label="Simpan Modul 09"><svg class="ic i-save" aria-hidden="true"><use href="#i-save"/></svg></button></div><div class="modcard c10"><a href="#m10-1"><div class="art"><img alt="" width="600" height="340" src="art/10.webp"></div>
  <div class="intro"><small>Modul 10</small><strong>Komunikasi jaringan</strong><span><svg class="ic i-book" aria-hidden="true"><use href="#i-book"/></svg>4 unit belajar</span></div></a>
- <button class="save" data-save="10" aria-pressed="false" aria-label="Simpan Modul 10"><svg class="ic i-save" aria-hidden="true"><use href="#i-save"/></svg></button></div></div></div>
+ <button class="save" data-save="10" aria-pressed="false" aria-label="Simpan Modul 10"><svg class="ic i-save" aria-hidden="true"><use href="#i-save"/></svg></button></div><div class="modcard c11"><a href="#m11-1"><div class="art"><img alt="" width="600" height="340" src="art/8.webp"></div>
+ <div class="intro"><small>Modul 11</small><strong>Program GUI (Tkinter)</strong><span><svg class="ic i-book" aria-hidden="true"><use href="#i-book"/></svg>3 unit belajar</span></div></a>
+ <button class="save" data-save="11" aria-pressed="false" aria-label="Simpan Modul 11"><svg class="ic i-save" aria-hidden="true"><use href="#i-save"/></svg></button></div><div class="modcard c12"><a href="#m12-1"><div class="art"><img alt="" width="600" height="340" src="art/10.webp"></div>
+ <div class="intro"><small>Modul 12</small><strong>Layanan Web (HTTP &amp; CGI)</strong><span><svg class="ic i-book" aria-hidden="true"><use href="#i-book"/></svg>3 unit belajar</span></div></a>
+ <button class="save" data-save="12" aria-pressed="false" aria-label="Simpan Modul 12"><svg class="ic i-save" aria-hidden="true"><use href="#i-save"/></svg></button></div></div></div>
 </div>
 <div class="side">
 <section><h2>Akses cepat</h2><div class="quick"><a href="#h1"><span class="tile"><svg class="ic i-bolt" aria-hidden="true"><use href="#i-bolt"/></svg></span><span><strong>Siap H-1 (Live Coding)</strong><small>Pola, debug, hafalan &amp; ujian</small></span></a><a href="#latihan/simulasi"><span class="tile"><svg class="ic i-play" aria-hidden="true"><use href="#i-play"/></svg></span><span><strong>Simulasi</strong><small>Telusuri kode per langkah</small></span></a><a href="#latihan/praktikum"><span class="tile"><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg></span><span><strong>Praktikum</strong><small>Tulis program sendiri</small></span></a><a href="#latihan/evaluasi"><span class="tile"><svg class="ic i-quiz" aria-hidden="true"><use href="#i-quiz"/></svg></span><span><strong>Evaluasi</strong><small>Uji pemahamanmu</small></span></a></div></section>
@@ -153,22 +157,337 @@
 <nav class="pager"><a href="#m10-2"><small>Unit sebelumnya</small>Penjawab otomatis</a><a href="#m10-4"><small>Unit berikutnya</small>Evaluasi</a></nav></article><article hidden id="m10-4" class="practice"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="10">10 · Komunikasi jaringan</button></div>
 <div class="title"><div class="eyebrow">Evaluasi &nbsp; / &nbsp; 4 dari 4</div><h1>Latihan mandiri</h1><p>Tulis jawabanmu sebelum membuka pembahasan. Uji kode di Python. Salin draf sebelum memuat ulang halaman karena jawaban tidak tersimpan.</p></div><section class="task"><div class="eyebrow">Soal 01 / 02</div><h2>Esai</h2><div class="given"><p>Dua program TCP akan bertukar satu pesan dan satu balasan melalui port yang sama. Server sedang menunggu sambungan. Klien mengirim pesan pertama.</p><div class="tablebox" tabindex="0"><table><thead><tr><th>Peran</th><th>Operasi yang perlu dijelaskan</th></tr></thead><tbody><tr><td>Server</td><td><code>accept()</code>, <code>recv(1024)</code>, <code>send(...)</code></td></tr><tr><td>Klien</td><td><code>connect(...)</code>, <code>send(...)</code>, <code>recv(1024)</code></td></tr></tbody></table></div></div><p>Mengapa server perlu siap lebih dulu? Jelaskan hubungan <code>connect</code> dengan <code>accept</code>, lalu pasangkan setiap <code>send</code> dengan <code>recv</code> di sisi lain sampai klien menerima balasan.</p><label>Jawabanmu<textarea class="" spellcheck="false" autocomplete="off" placeholder="Jelaskan dengan bahasamu sendiri…"></textarea></label><button class="btn btn-primary">Buka pembahasan</button><div class="response" aria-live="polite"></div><template><h3>Periksa penjelasanmu</h3><ol class="points"><li>Server membuat soket, mengikat port, lalu mulai mendengarkan. Server harus siap agar klien dapat terhubung.</li><li>Server menunggu di <code>accept()</code>. Klien memanggil <code>connect()</code> ke port yang sama.</li><li>Klien mengirim lewat <code>send()</code>. Server menerima lewat <code>comm.recv()</code>.</li><li>Server membalas lewat <code>comm.send()</code>. Klien menerima balasan melalui <code>recv()</code>.</li></ol></template></section><section class="task"><div class="eyebrow">Soal 02 / 02</div><h2>Live coding</h2><div class="given"><div class="tablebox" tabindex="0"><table><thead><tr><th>Isi data</th><th>Balasan yang dikirim</th><th>Sesudah mengirim</th></tr></thead><tbody><tr><td><code>nama</code>, <code>NIM</code>, atau <code>kelas</code></td><td>Nilai dari dictionary info</td><td>Lanjut</td></tr><tr><td><code>exit</code></td><td>Siap!!</td><td>Berhenti</td></tr><tr><td>Perintah lain</td><td>Maaf, perintah tidak dipahami.</td><td>Lanjut</td></tr></tbody></table></div></div><p>Tulis bagian program server yang membaca perintah dari string <code>data</code>. Dictionary <code>info</code> berisi tiga kunci di atas dengan nilai teks. Tentukan <code>balasan</code> dan Boolean <code>berhenti</code>, lalu kirim balasan melalui soket <code>comm</code> dengan Python 3.</p><label>Jawabanmu<textarea class="py" spellcheck="false" autocomplete="off" placeholder="Tulis kode di sini, lalu uji di Python…"></textarea></label><button class="btn btn-primary">Buka pembahasan</button><div class="response" aria-live="polite"></div><template><h3>Contoh jawaban turunan</h3><pre tabindex="0"><span class="ln" data-n="1"><span class="n">berhenti</span> <span class="o">=</span> <span class="kc">False</span></span><span class="ln" data-n="2"><span class="k">if</span> <span class="n">data</span> <span class="o">==</span> <span class="s1">'exit'</span><span class="p">:</span></span><span class="ln" data-n="3">    <span class="n">balasan</span> <span class="o">=</span> <span class="s1">'Siap!!'</span></span><span class="ln" data-n="4">    <span class="n">berhenti</span> <span class="o">=</span> <span class="kc">True</span></span><span class="ln" data-n="5"><span class="k">elif</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">info</span><span class="p">:</span></span><span class="ln" data-n="6">    <span class="n">balasan</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="n">data</span><span class="p">]</span></span><span class="ln" data-n="7"><span class="k">else</span><span class="p">:</span></span><span class="ln" data-n="8">    <span class="n">balasan</span> <span class="o">=</span> <span class="s1">'Maaf, perintah tidak dipahami.'</span></span><span class="ln" data-n="9"><span class="n">comm</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">balasan</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></span></pre><ol class="points"><li>Saat menerima <code>exit</code>, tetapkan <code>berhenti</code> sebagai <code>True</code> dan kirim “Siap!!”.</li><li>Setelah balasan terkirim, program pemanggil mengakhiri pertukaran dan menutup koneksi di kedua sisi.</li></ol><p>Cuplikan ini hanya menangani pemilihan dan pengiriman balasan.</p></template></section>
 <div class="ref">Modul 10 · Latihan turunan &nbsp; / &nbsp; Rujukan buku hlm. 93–104</div>
-<nav class="pager"><a href="#m10-3"><small>Unit sebelumnya</small>Praktikum</a><a href="#isi"><small>Unit berikutnya</small>Semua modul</a></nav></article>
+<nav class="pager"><a href="#m10-3"><small>Unit sebelumnya</small>Praktikum</a><a href="#m11-1"><small>Unit berikutnya</small>Program GUI (Tkinter)</a></nav></article>
+
+<article hidden id="m11-1" class="reading"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="11">11 · Program GUI (Tkinter)</button></div>
+<div class="title"><div class="eyebrow">Data pribadi &nbsp; / &nbsp; 1 dari 3</div><h1>Menampilkan data pribadi dengan Tkinter</h1><p>Modul 11 mengenalkan aplikasi desktop GUI menggunakan pustaka bawaan Python <code>tkinter</code>. Kita menyusun widget dengan <code>grid()</code>, memperbesar font judul, dan menutup aplikasi lewat tombol <code>Close</code>.</p></div>
+<ol class="lesson-path" aria-label="Tahap belajar">
+<li class="lesson-step"><div class="step-meta"><span>01</span> Pahami</div><div class="step-content"><h2>Empat langkah dasar aplikasi Tkinter</h2>
+<ul class="points"><li><strong>Buat jendela utama:</strong> <code>my_app = Tk()</code> menjadi wadah semua widget.</li><li><strong>Tambahkan Label &amp; font besar:</strong> gunakan parameter <code>font=("Arial", 20)</code> agar judul lebih menonjol.</li><li><strong>Susun dengan <code>grid()</code>:</strong> atur posisi baris (<code>row</code>) dan kolom (<code>column</code>). Jangan mencampur <code>pack()</code> dan <code>grid()</code> dalam satu jendela.</li><li><strong>Tombol Close &amp; mainloop:</strong> kaitkan <code>command=tutup</code> (tanpa tanda kurung!) ke fungsi yang memanggil <code>my_app.quit()</code>, lalu akhiri dengan <code>my_app.mainloop()</code>.</li></ul></div></li>
+<li class="lesson-step"><div class="step-meta"><span>02</span> Baca kode</div><div class="step-content"><h2>Aktivitas 1 · aktivitas1.py (berkomentar tiap baris)</h2>
+<figure><div class="cap"><b>Program GUI Data Pribadi</b><small>Python 3 · Tkinter</small></div>
+<pre tabindex="0"><code># Import widget GUI dasar dari pustaka bawaan tkinter
+from tkinter import Tk, Label, Button
+
+# 1. Buat jendela utama aplikasi
+my_app = Tk()
+my_app.title("Data Pribadi - L200260089")
+
+# 2. Fungsi untuk menutup aplikasi saat tombol Close diklik
+def tutup():
+    # Menghentikan event loop Tkinter dan menutup jendela
+    my_app.quit()
+
+# 3. Label judul besar dengan parameter font=(nama_font, ukuran)
+L_judul = Label(my_app, text="Data Diri", font=("Arial", 20))
+# columnspan=2 agar judul membentang melewati 2 kolom
+L_judul.grid(row=0, column=0, columnspan=2, pady=8)
+
+# 4. Data pribadi disusun dengan grid(row, column) dan sticky="w" (rata kiri)
+Label(my_app, text="Nama").grid(row=1, column=0, sticky="w", padx=8)
+Label(my_app, text="Muhammad Rizky Prasetya").grid(row=1, column=1, sticky="w", padx=8)
+Label(my_app, text="NIM").grid(row=2, column=0, sticky="w", padx=8)
+Label(my_app, text="L200260089").grid(row=2, column=1, sticky="w", padx=8)
+Label(my_app, text="Kelas").grid(row=3, column=0, sticky="w", padx=8)
+Label(my_app, text="B").grid(row=3, column=1, sticky="w", padx=8)
+
+# 5. Tombol Close: command=tutup ditulis TANPA kurung ()
+Button(my_app, text="Close", command=tutup).grid(row=4, column=0, columnspan=2, pady=10)
+
+# 6. Wajib dipanggil agar jendela terus terbuka menunggu aksi pengguna
+my_app.mainloop()</code></pre>
+<figcaption>Untuk menguji Tkinter, jalankan file ini di PC lab atau Python lokal (jendela desktop tidak tersedia di browser).</figcaption></figure>
+<aside><ul class="points"><li><strong>Jebakan fatal:</strong> menulis <code>command=tutup()</code> akan langsung menjalankan <code>quit()</code> saat program baru dibuka.</li></ul></aside></div></li>
+</ol>
+<div class="ref">Modul 11 · Aktivitas 1 &nbsp; / &nbsp; Program GUI (Tkinter)</div>
+<nav class="pager"><a href="#m10-4"><small>Unit sebelumnya</small>Evaluasi M10</a><a href="#m11-2"><small>Unit berikutnya</small>Kalkulator GUI</a></nav></article>
+
+<article hidden id="m11-2" class="practice"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="11">11 · Program GUI (Tkinter)</button></div>
+<div class="title"><div class="eyebrow">Praktikum &nbsp; / &nbsp; 2 dari 3</div><h1>Kalkulator sederhana dengan Tkinter</h1><p>Aktivitas 2 membutuhkan <strong>4 Label</strong>, <strong>2 kolom Entry</strong>, dan <strong>4 tombol</strong> (<code>+</code>, <code>-</code>, <code>x</code>, <code>:</code>) yang memperbarui Label hasil di bagian bawah.</p></div>
+<h2>Coba simulator tampilan Tkinter</h2>
+<p>Simulator di bawah meniru persis cara kerja <code>E1.get()</code>, <code>float()</code>, dan <code>L_hasil.config(text=...)</code> di desktop.</p>
+<div class="tk-window tk-calc">
+  <div class="tk-titlebar"><span>Kalkulator Sederhana (Tkinter Sim)</span><span>aktivitas2.py</span></div>
+  <div class="tk-body">
+    <label for="tk-e1">Angka 1</label><input id="tk-e1" data-tk="e1" type="number" step="any" value="12">
+    <label for="tk-e2">Angka 2</label><input id="tk-e2" data-tk="e2" type="number" step="any" value="4">
+    <div class="tk-ops">
+      <button type="button" data-op="+">+</button>
+      <button type="button" data-op="-">-</button>
+      <button type="button" data-op="x">x</button>
+      <button type="button" data-op=":">:</button>
+    </div>
+    <div class="tk-res">Hasil: <span data-tk="out">0</span></div>
+  </div>
+</div>
+<h2>Kode lengkap · aktivitas2.py</h2>
+<figure><div class="cap"><b>Kalkulator 4 Operasi</b><small>Berkomentar tiap baris</small></div>
+<pre tabindex="0"><code># Import widget Label, Entry (kotak input), dan Button
+from tkinter import Tk, Label, Entry, Button
+
+app = Tk()
+app.title("Kalkulator Sederhana")
+
+# 4 Label sesuai instruksi modul (Angka 1, Angka 2, "Hasil", nilai hasil)
+Label(app, text="Angka 1").grid(row=0, column=0, sticky="w", padx=8, pady=4)
+Label(app, text="Angka 2").grid(row=1, column=0, sticky="w", padx=8, pady=4)
+Label(app, text="Hasil").grid(row=3, column=0, sticky="w", padx=8, pady=4)
+L_hasil = Label(app, text="0")
+L_hasil.grid(row=3, column=1, sticky="w", padx=8, pady=4)
+
+# 2 kolom input Entry
+E1 = Entry(app)
+E1.grid(row=0, column=1, columnspan=3, padx=8, pady=4)
+E2 = Entry(app)
+E2.grid(row=1, column=1, columnspan=3, padx=8, pady=4)
+
+# Fungsi bantu: E1.get() selalu str, jadi wajib dikonversi float()
+def ambil():
+    return float(E1.get()), float(E2.get())
+
+# 4 fungsi operasi yang memperbarui L_hasil dengan .config(text=...)
+def tambah():
+    a, b = ambil()
+    L_hasil.config(text=str(a + b))
+
+def kurang():
+    a, b = ambil()
+    L_hasil.config(text=str(a - b))
+
+def kali():
+    a, b = ambil()
+    L_hasil.config(text=str(a * b))
+
+def bagi():
+    a, b = ambil()
+    # Cegah error pembagian dengan nol
+    if b == 0:
+        L_hasil.config(text="Tidak bisa dibagi 0")
+    else:
+        L_hasil.config(text=str(a / b))
+
+# 4 tombol simbol +, -, x, :
+Button(app, text="+", width=5, command=tambah).grid(row=2, column=0, pady=6)
+Button(app, text="-", width=5, command=kurang).grid(row=2, column=1, pady=6)
+Button(app, text="x", width=5, command=kali).grid(row=2, column=2, pady=6)
+Button(app, text=":", width=5, command=bagi).grid(row=2, column=3, pady=6)
+
+app.mainloop()</code></pre></figure>
+<div class="ref">Modul 11 · Aktivitas 2 &nbsp; / &nbsp; Program GUI (Tkinter)</div>
+<nav class="pager"><a href="#m11-1"><small>Unit sebelumnya</small>Data Pribadi GUI</a><a href="#m11-3"><small>Unit berikutnya</small>Luas Balok (Digit 9)</a></nav></article>
+
+<article hidden id="m11-3" class="practice"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="11">11 · Program GUI (Tkinter)</button></div>
+<div class="title"><div class="eyebrow">Praktikum &nbsp; / &nbsp; 3 dari 3</div><h1>Luas permukaan Balok (digit akhir NIM 9)</h1><p>Untuk NIM <strong>L200260089</strong>, tema Aktivitas 3 Modul 11 adalah <strong>Balok</strong> dengan 3 input: <code>Panjang</code>, <code>Lebar</code>, dan <code>Tinggi</code>. Rumus luas permukaan: <code>2 * (p*l + p*t + l*t)</code>.</p></div>
+<aside><ul class="points"><li><strong>Ingat beda modul!</strong> Digit akhir <code>9</code> adalah <strong>Balok</strong> di Modul 11, tetapi <strong>Prisma</strong> di Modul 10 dan Modul 12.</li></ul></aside>
+<h2>Coba simulator Balok</h2>
+<div class="tk-window tk-balok">
+  <div class="tk-titlebar"><span>Luas Permukaan Balok (Tkinter Sim)</span><span>aktivitas3.py</span></div>
+  <div class="tk-body">
+    <label for="tk-p">Panjang (p)</label><input id="tk-p" data-tk="p" type="number" step="any" value="5">
+    <label for="tk-l">Lebar (l)</label><input id="tk-l" data-tk="l" type="number" step="any" value="4">
+    <label for="tk-t">Tinggi (t)</label><input id="tk-t" data-tk="t" type="number" step="any" value="3">
+    <div class="tk-ops"><button type="button" data-tk="calc">Hitung Luas</button></div>
+    <div class="tk-res" data-tk="out">Luas = 94</div>
+  </div>
+</div>
+<h2>Kode lengkap · aktivitas3.py</h2>
+<figure><div class="cap"><b>GUI Luas Balok</b><small>Berkomentar tiap baris</small></div>
+<pre tabindex="0"><code>from tkinter import Tk, Label, Entry, Button
+
+app = Tk()
+app.title("Luas Permukaan Balok")
+
+# Judul dan 3 label parameter Balok
+Label(app, text="Bangun Geometri: Balok", font=("Arial", 16)).grid(row=0, column=0, columnspan=2, pady=6)
+Label(app, text="Panjang").grid(row=1, column=0, sticky="w", padx=8)
+Label(app, text="Lebar").grid(row=2, column=0, sticky="w", padx=8)
+Label(app, text="Tinggi").grid(row=3, column=0, sticky="w", padx=8)
+
+# 3 kolom input Entry
+E_p = Entry(app)
+E_l = Entry(app)
+E_t = Entry(app)
+E_p.grid(row=1, column=1, padx=8, pady=3)
+E_l.grid(row=2, column=1, padx=8, pady=3)
+E_t.grid(row=3, column=1, padx=8, pady=3)
+
+# Label hasil
+L_hasil = Label(app, text="Luas = -")
+L_hasil.grid(row=5, column=0, columnspan=2, pady=6)
+
+# Fungsi tombol Hitung Luas
+def hitung_luas():
+    p = float(E_p.get())
+    l = float(E_l.get())
+    t = float(E_t.get())
+    # Rumus luas permukaan balok: 2 * (p*l + p*t + l*t)
+    luas = 2 * (p * l + p * t + l * t)
+    L_hasil.config(text=f"Luas = {luas}")
+
+Button(app, text="Hitung Luas", command=hitung_luas).grid(row=4, column=0, columnspan=2, pady=8)
+
+app.mainloop()</code></pre></figure>
+<div class="ref">Modul 11 · Aktivitas 3 &nbsp; / &nbsp; Digit akhir NIM 9 = Balok</div>
+<nav class="pager"><a href="#m11-2"><small>Unit sebelumnya</small>Kalkulator GUI</a><a href="#m12-1"><small>Unit berikutnya</small>Server Web Statis</a></nav></article>
+
+<article hidden id="m12-1" class="reading"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="12">12 · Layanan Web (HTTP &amp; CGI)</button></div>
+<div class="title"><div class="eyebrow">HTTP statis &nbsp; / &nbsp; 1 dari 3</div><h1>Server web statis (SimpleHTTPRequestHandler)</h1><p>Pada Aktivitas 1 Modul 12, kamu membuat folder bernama NIM (<code>L200260089</code>), menyimpan file <code>index.html</code> (foto di kiri, biodata di kanan), lalu menjalankan <code>python -m http.server 8123</code>.</p></div>
+<ol class="lesson-path" aria-label="Tahap belajar">
+<li class="lesson-step"><div class="step-meta"><span>01</span> Struktur folder</div><div class="step-content"><h2>Susunan direktori Modul 12</h2>
+<pre tabindex="0"><code>L200260089/
+  index.html        (Aktivitas 1 · port 8123)
+  foto.jpg          (ditampilkan di sisi kiri)
+  cgi-bin/
+    index.py        (Aktivitas 2 · port 8456, flag --cgi)
+    prisma.py       (Aktivitas 3 · port 8456, fungsi calculate_area)</code></pre>
+<p><strong>Perintah Aktivitas 1:</strong> buka terminal <em>di dalam</em> folder <code>L200260089</code>, jalankan <code>python -m http.server 8123</code>, lalu buka <code>http://localhost:8123/</code>.</p></div></li>
+<li class="lesson-step"><div class="step-meta"><span>02</span> Live editor</div><div class="step-content"><h2>Compiler &amp; Viewer HTML langsung</h2>
+<p>Ubah isi HTML di sebelah kiri lalu tekan <strong>Jalankan &amp; Preview</strong> untuk langsung melihat hasilnya di panel kanan.</p>
+<div class="wp-viewer" data-mode="html" data-url="http://localhost:8123/">
+  <div class="wp-head"><strong>Editor · L200260089/index.html</strong><span class="wp-url">http://localhost:8123/</span></div>
+  <div class="wp-grid">
+    <textarea class="wp-code" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Data Diri - L200260089&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style="font-family:Arial,sans-serif;padding:16px;color:#142037"&gt;
+  &lt;!-- Tabel 2 kolom: foto di kiri, biodata di kanan --&gt;
+  &lt;table cellpadding="10"&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;div style="width:96px;height:116px;border-radius:10px;background:#eaf1ff;border:1px solid #c9daf8;display:flex;align-items:center;justify-content:center;color:#1640a3;font-size:12px;font-weight:bold"&gt;FOTO&lt;/div&gt;
+      &lt;/td&gt;
+      &lt;td&gt;
+        &lt;h2 style="margin:0 0 8px;color:#184fca"&gt;Data Diri&lt;/h2&gt;
+        &lt;p style="margin:3px 0"&gt;&lt;b&gt;Nama:&lt;/b&gt; Muhammad Rizky Prasetya&lt;/p&gt;
+        &lt;p style="margin:3px 0"&gt;&lt;b&gt;NIM:&lt;/b&gt; L200260089&lt;/p&gt;
+        &lt;p style="margin:3px 0"&gt;&lt;b&gt;Kelas:&lt;/b&gt; B&lt;/p&gt;
+        &lt;p style="margin:3px 0"&gt;&lt;b&gt;Prodi:&lt;/b&gt; Teknik Informatika&lt;/p&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+    <div class="wp-frame-wrap"><iframe class="wp-frame" sandbox="" title="Pratinjau index.html"></iframe></div>
+  </div>
+  <div class="wp-bar">
+    <div class="wp-actions">
+      <button type="button" class="btn btn-primary wp-run">Jalankan &amp; Preview</button>
+      <button type="button" class="btn btn-ghost wp-reset">Reset Kode</button>
+    </div>
+    <span class="wp-status">Live HTML · siap dijalankan</span>
+  </div>
+</div></div></li>
+</ol>
+<div class="ref">Modul 12 · Aktivitas 1 &nbsp; / &nbsp; SimpleHTTPRequestHandler · Port 8123</div>
+<nav class="pager"><a href="#m11-3"><small>Unit sebelumnya</small>Luas Balok (M11)</a><a href="#m12-2"><small>Unit berikutnya</small>Web CGI index.py</a></nav></article>
+
+<article hidden id="m12-2" class="practice"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="12">12 · Layanan Web (HTTP &amp; CGI)</button></div>
+<div class="title"><div class="eyebrow">Praktikum &nbsp; / &nbsp; 2 dari 3</div><h1>Halaman web dinamis CGI (cgi-bin/index.py)</h1><p>Berbeda dari file HTML statis, skrip CGI adalah program <strong>Python</strong> di dalam folder <code>cgi-bin/</code> yang mencetak <code>&lt;!DOCTYPE html&gt;</code>, satu baris kosong <code>print()</code>, lalu dokumen HTML. Server dijalankan dari folder induk <code>L200260089</code> dengan perintah <code>python -m http.server --cgi 8456</code>.</p></div>
+<h2>Compiler Python CGI &amp; Live HTML Viewer</h2>
+<p>Edit kode Python CGI di kiri, lalu tekan <strong>Jalankan &amp; Preview</strong> untuk mengeksekusi Python dan merender HTML hasilnya langsung di kanan.</p>
+<div class="wp-viewer" data-mode="cgi" data-url="http://localhost:8456/cgi-bin/index.py">
+  <div class="wp-head"><strong>Editor · cgi-bin/index.py</strong><span class="wp-url">http://localhost:8456/cgi-bin/index.py</span></div>
+  <div class="wp-grid">
+    <textarea class="wp-code" spellcheck="false"># File: L200260089/cgi-bin/index.py
+# Jalankan di folder L200260089: python -m http.server --cgi 8456
+
+# 1. Baris pertama wajib sesuai modul + 1 baris kosong
+print("&lt;!DOCTYPE html&gt;")
+print()
+
+# 2. Cetak isi halaman HTML data pribadi
+print("""&lt;html&gt;
+&lt;head&gt;&lt;title&gt;CGI Data Diri - L200260089&lt;/title&gt;&lt;/head&gt;
+&lt;body style="font-family:Arial,sans-serif;padding:16px;color:#142037"&gt;
+  &lt;h2 style="margin:0 0 8px;color:#184fca"&gt;Data Diri (CGI Python)&lt;/h2&gt;
+  &lt;p style="margin:4px 0"&gt;&lt;b&gt;Nama:&lt;/b&gt; Muhammad Rizky Prasetya&lt;/p&gt;
+  &lt;p style="margin:4px 0"&gt;&lt;b&gt;NIM:&lt;/b&gt; L200260089&lt;/p&gt;
+  &lt;p style="margin:4px 0"&gt;&lt;b&gt;Kelas:&lt;/b&gt; B&lt;/p&gt;
+  &lt;p style="margin:4px 0"&gt;&lt;b&gt;Prodi:&lt;/b&gt; Teknik Informatika&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;""")</textarea>
+    <div class="wp-frame-wrap"><iframe class="wp-frame" sandbox="" title="Pratinjau CGI index.py"></iframe></div>
+  </div>
+  <div class="wp-bar">
+    <div class="wp-actions">
+      <button type="button" class="btn btn-primary wp-run">Jalankan &amp; Preview</button>
+      <button type="button" class="btn btn-ghost wp-reset">Reset Kode</button>
+    </div>
+    <span class="wp-status">Mode CGI · klik Jalankan untuk eksekusi Python</span>
+  </div>
+</div>
+<div class="ref">Modul 12 · Aktivitas 2 &nbsp; / &nbsp; CGIHTTPRequestHandler · Port 8456</div>
+<nav class="pager"><a href="#m12-1"><small>Unit sebelumnya</small>Server Web Statis</a><a href="#m12-3"><small>Unit berikutnya</small>CGI Prisma (Digit 9)</a></nav></article>
+
+<article hidden id="m12-3" class="practice"><div class="crumb"><a href="#isi">Modul</a> / <button data-menu="12">12 · Layanan Web (HTTP &amp; CGI)</button></div>
+<div class="title"><div class="eyebrow">Praktikum &nbsp; / &nbsp; 3 dari 3</div><h1>Aplikasi web CGI Luas Prisma (digit akhir NIM 9)</h1><p>Aktivitas 3 Modul 12 meminta file <code>cgi-bin/prisma.py</code> dengan fungsi <code>calculate_area()</code> untuk menghitung luas permukaan <strong>Prisma</strong> (<code>2 * luas_alas + keliling_alas * tinggi</code>) lalu mencetak hasilnya dalam bentuk halaman HTML.</p></div>
+<h2>Compiler Python CGI &amp; Live HTML Viewer · Prisma</h2>
+<p>Coba ubah nilai <code>luas_alas</code>, <code>keliling_alas</code>, atau <code>tinggi</code> lalu tekan <strong>Jalankan &amp; Preview</strong>.</p>
+<div class="wp-viewer" data-mode="cgi" data-url="http://localhost:8456/cgi-bin/prisma.py">
+  <div class="wp-head"><strong>Editor · cgi-bin/prisma.py</strong><span class="wp-url">http://localhost:8456/cgi-bin/prisma.py</span></div>
+  <div class="wp-grid">
+    <textarea class="wp-code" spellcheck="false"># File: L200260089/cgi-bin/prisma.py
+# Tema digit akhir NIM 9 di Modul 12 adalah PRISMA
+
+# 1. Fungsi wajib sesuai instruksi Modul 12
+def calculate_area(luas_alas, keliling_alas, tinggi):
+    # Rumus: 2 * luas_alas + keliling_alas * tinggi
+    return 2 * luas_alas + keliling_alas * tinggi
+
+# 2. Ubah angka di bawah lalu klik Jalankan &amp; Preview
+luas_alas = 12
+keliling_alas = 16
+tinggi = 10
+luas = calculate_area(luas_alas, keliling_alas, tinggi)
+
+# 3. Header CGI + baris kosong wajib
+print("&lt;!DOCTYPE html&gt;")
+print()
+
+# 4. Cetak halaman HTML berisi hasil perhitungan
+print(f"""&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Luas Permukaan Prisma - CGI&lt;/title&gt;&lt;/head&gt;
+&lt;body style="font-family:Arial,sans-serif;padding:16px;color:#142037"&gt;
+  &lt;h2 style="margin:0 0 10px;color:#184fca"&gt;Bangun Geometri: Prisma&lt;/h2&gt;
+  &lt;table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;border-color:#cbd9f2"&gt;
+    &lt;tr&gt;&lt;td&gt;Luas Alas&lt;/td&gt;&lt;td&gt;{luas_alas}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Keliling Alas&lt;/td&gt;&lt;td&gt;{keliling_alas}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Tinggi&lt;/td&gt;&lt;td&gt;{tinggi}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style="background:#edf3ff"&gt;&lt;td&gt;&lt;b&gt;Luas Permukaan&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;{luas}&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;""")</textarea>
+    <div class="wp-frame-wrap"><iframe class="wp-frame" sandbox="" title="Pratinjau CGI prisma.py"></iframe></div>
+  </div>
+  <div class="wp-bar">
+    <div class="wp-actions">
+      <button type="button" class="btn btn-primary wp-run">Jalankan &amp; Preview</button>
+      <button type="button" class="btn btn-ghost wp-reset">Reset Kode</button>
+    </div>
+    <span class="wp-status">Mode CGI · klik Jalankan untuk eksekusi Python</span>
+  </div>
+</div>
+<div class="ref">Modul 12 · Aktivitas 3 &nbsp; / &nbsp; Digit akhir NIM 9 = Prisma</div>
+<nav class="pager"><a href="#m12-2"><small>Unit sebelumnya</small>Web CGI index.py</a><a href="#isi"><small>Unit berikutnya</small>Semua modul</a></nav></article>
   </main>
 
   <footer class="site-foot">
     <a href="https://voltakyy.github.io/" class="foot-hub">Hub Matkul</a>
-    <span>Praktikum Python · Modul 06–10</span>
+    <span>Praktikum Python · Modul 06–12</span>
     <a href="#isi">Kembali ke atas</a>
   </footer>
 </div>
 
 <div role="status" class="notice" hidden></div><noscript>Aktifkan JavaScript untuk membaca dan mencoba simulasi materi.</noscript>
-<script src="app.js?v=4.1"></script>
+<script src="app.js?v=4.2"></script>
 <script src="motion.js?v=4.0"></script>
 <script src="trainer-data.js?v=4.3"></script>
 <script src="py-runner.js?v=4.0"></script>
 <script src="trainer.js?v=4.5"></script>
 <script src="lab-python.js?v=1.1"></script>
+<script src="web-preview.js?v=1.0"></script>
 </body>
 </html>

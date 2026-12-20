@@ -113,7 +113,7 @@ const descriptions={
 }
 const activities={simulasi:simulations,praktikum:units.filter(u=>u.type==='Praktikum'),evaluasi:units.filter(u=>u.type==='Evaluasi')}
 $('#latihan h1').textContent='Pusat latihan'
-$('#latihan h1').insertAdjacentHTML('afterend','<p>Pilih kegiatan dari Modul 06–10 untuk melatih keterampilan Python.</p><div class="counts">'+Object.entries(activities).map(([name,list])=>'<div><strong>'+list.length+'</strong>'+name+'</div>').join('')+'</div>')
+$('#latihan h1').insertAdjacentHTML('afterend','<p>Pilih kegiatan dari Modul 06–12 untuk melatih keterampilan Python, GUI Tkinter, dan Web CGI.</p><div class="counts">'+Object.entries(activities).map(([name,list])=>'<div><strong>'+list.length+'</strong>'+name+'</div>').join('')+'</div>')
 function schedule(kind){
  $('#activity').innerHTML=activities[kind].map(u=>'<a href="#'+u.id+'"><span><strong>'+u.title+'</strong><small>Modul '+num(u.n)+' · '+(u.lab?units.find(o=>o.el===u.el).label:u.type)+'</small></span><span>'+descriptions[u.lab?.dataset.key||u.id]+'</span><span class="go-pill">Buka</span></a>').join('')
 }
@@ -204,7 +204,7 @@ function show(){
   })
   schedule(kind)
  }
- document.title=page.id==='isi'?'Praktikum Python · Modul 06–10':page.id==='h1'?'Siap H-1 Live Coding · Praktikum Python':page.id==='python'?'Lab Python · Praktikum Python':($('h1',page)?.textContent||'Praktikum Python')+' · Praktikum Python'
+ document.title=page.id==='isi'?'Praktikum Python · Modul 06–12':page.id==='h1'?'Siap H-1 Live Coding · Praktikum Python':page.id==='python'?'Lab Python · Praktikum Python':($('h1',page)?.textContent||'Praktikum Python')+' · Praktikum Python'
  const target=simulations.find(o=>o.id===id+'/'+part)?.lab || (part?.startsWith('bagian-')&&all('.lesson-step',page)[Number(part.slice(7))-1])
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
  else{main.focus({preventScroll:true});window.scrollTo?.({top:0,behavior:'instant'})}
