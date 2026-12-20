@@ -1,0 +1,1891 @@
+/* Modul Latihan Siap H-1 (Praktikum Python Modul 6–10)
+ * Mewarisi token v2 dari styles.css tanpa mengubah .intro-stage.
+ */
+
+/* ---------------- Wadah utama & tipografi dasar ---------------- */
+#h1 {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  color: var(--ink);
+  font-family: var(--font);
+  overflow-x: clip;
+}
+
+#h1 *,
+#h1 *::before,
+#h1 *::after {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+#h1 h1,
+#h1 h2,
+#h1 h3,
+#h1 h4 {
+  font-family: var(--display);
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+#h1 p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+#h1 code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--teal-soft);
+  color: var(--teal);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+#h1 :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------------- Tombol umum ---------------- */
+.h1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 600 14px/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.h1-btn:hover:not(:disabled) {
+  background: #dce8ff;
+  color: #133fa6;
+}
+
+.h1-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.h1-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.h1-btn-primary {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.h1-btn-primary:hover:not(:disabled) {
+  background: #1440ab;
+  color: #ffffff;
+}
+
+.h1-btn-soft {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.h1-btn-soft:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.h1-btn-danger {
+  background: #fdebe8;
+  color: #9c2f1d;
+}
+
+.h1-btn-danger:hover:not(:disabled) {
+  background: #fadbd5;
+  color: #7d2415;
+}
+
+.h1-btn-ok {
+  background: #e4f8eb;
+  color: #116543;
+}
+
+.h1-btn-ok:hover:not(:disabled) {
+  background: #d2f2dd;
+  color: #0d4f34;
+}
+
+.h1-btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.h1-btn-ghost:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.h1-btn-sm {
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+
+@media (min-width: 761px) {
+  .h1-btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+/* ---------------- Hero / Ringkasan header ---------------- */
+.h1-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.h1-hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.h1-hero h1,
+.h1-hero h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.12;
+}
+
+.h1-hero p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.h1-readiness {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 700 14px/1.2 var(--font);
+  white-space: nowrap;
+}
+
+.h1-readiness strong,
+.h1-readiness span {
+  font-family: var(--mono);
+}
+
+.h1-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------------- Navigasi segmented tab (.labtabs style) ---------------- */
+.h1-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 20px;
+  border-radius: 14px;
+  background: #edf2fa;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.h1-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.h1-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 600 13.5px/1.2 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.h1-tab:hover {
+  color: var(--teal);
+}
+
+.h1-tab:active {
+  transform: scale(0.98);
+}
+
+.h1-tab[aria-current="page"],
+.h1-tab.is-active {
+  background: #ffffff;
+  color: var(--teal);
+  box-shadow: 0 1px 4px #23346622;
+}
+
+@media (min-width: 860px) {
+  .h1-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .h1-tab {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------------- Kepala seksi & wadah umum ---------------- */
+.h1-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.h1-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.h1-section-head h2,
+.h1-section-head h3 {
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.2;
+}
+
+.h1-section-head p {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.h1-empty {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+
+/* ---------------- KPI / Statistik ---------------- */
+.h1-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 640px) {
+  .h1-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .h1-stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.h1-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-stat-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.h1-stat-value {
+  font: 700 20px/1.15 var(--mono);
+  color: var(--ink);
+}
+
+.h1-stat-sub {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.h1-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+
+.h1-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--teal);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.h1-progress-fill.is-ok {
+  background: #116543;
+}
+
+.h1-progress-fill.is-warn {
+  background: #b86a00;
+}
+
+.h1-progress-fill.is-bad {
+  background: #9c2f1d;
+}
+
+/* ---------------- Roadmap H-1 (24 jam) ---------------- */
+.h1-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.h1-road-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow);
+  transition: opacity 0.16s ease;
+}
+
+.h1-road-item.is-done {
+  background: var(--surface);
+  opacity: 0.84;
+}
+
+.h1-road-item.is-done .h1-road-title {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.h1-road-check {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -8px 0 -8px -8px;
+  cursor: pointer;
+}
+
+.h1-road-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.h1-road-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.h1-road-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.h1-road-time {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 700 12px/1.3 var(--mono);
+  white-space: nowrap;
+}
+
+.h1-road-title {
+  font: 700 15px/1.35 var(--display);
+  color: var(--ink);
+}
+
+.h1-road-note {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.h1-road-action {
+  justify-self: start;
+  margin-top: 2px;
+}
+
+@media (min-width: 720px) {
+  .h1-road-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .h1-road-action {
+    justify-self: end;
+    margin-top: 0;
+  }
+}
+
+/* ---------------- Filter modul (.h1-pill borderless) ---------------- */
+.h1-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.h1-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font: 600 13.5px/1.2 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.h1-pill:hover {
+  background: #dce8ff;
+  color: var(--teal);
+}
+
+.h1-pill:active {
+  transform: scale(0.97);
+}
+
+.h1-pill[aria-pressed="true"],
+.h1-pill[aria-current="true"],
+.h1-pill.is-active {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+@media (min-width: 761px) {
+  .h1-pill {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+}
+
+/* ---------------- Grid & Kartu ---------------- */
+.h1-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 780px) {
+  .h1-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .h1-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.h1-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--soft-shadow);
+  min-width: 0;
+}
+
+.h1-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.h1-card-title {
+  font: 700 17.5px/1.28 var(--display);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.h1-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.h1-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.h1-card-actions,
+.h1-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* ---------------- Badge status ---------------- */
+.h1-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font: 650 12px/1.25 var(--font);
+  white-space: nowrap;
+}
+
+.h1-badge.is-ok {
+  background: #e4f8eb;
+  color: #116543;
+}
+
+.h1-badge.is-warn {
+  background: #fff4dd;
+  color: #925200;
+}
+
+.h1-badge.is-bad {
+  background: #fdebe8;
+  color: #9c2f1d;
+}
+
+.h1-badge.is-mod {
+  background: #eaf1ff;
+  color: #184fca;
+}
+
+/* ---------------- Subgoal checklist ---------------- */
+.h1-subgoals {
+  list-style: none;
+  counter-reset: h1-step;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.h1-subgoals li {
+  counter-increment: h1-step;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.h1-subgoals li::before {
+  content: counter(h1-step);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 700 12px/1 var(--mono);
+}
+
+.h1-subgoals li.is-done {
+  background: #e4f8eb;
+  border-color: #c6ebd3;
+  color: #116543;
+}
+
+.h1-subgoals li.is-done::before {
+  background: #116543;
+  color: #ffffff;
+}
+
+.h1-subgoals label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 6px;
+}
+
+@media (min-width: 761px) {
+  .h1-subgoals label {
+    min-height: 28px;
+    padding-block: 0;
+  }
+}
+
+.h1-subgoals input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--teal);
+}
+
+/* ---------------- Blok kode gelap ---------------- */
+.h1-code-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #132445;
+  border: 1px solid #1f3661;
+}
+
+.h1-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #0e1d38;
+  border-bottom: 1px solid #1f3661;
+  color: #b7cbed;
+  font: 600 12px/1.2 var(--mono);
+}
+
+.h1-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #1d3563;
+  color: #f6f8ff;
+  font: 600 12.5px/1.2 var(--font);
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+@media (min-width: 761px) {
+  .h1-copy-btn {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+}
+
+.h1-copy-btn:hover {
+  background: #274783;
+}
+
+.h1-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.h1-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #132445;
+  color: #f6f8ff;
+  font: 400 13.5px/1.6 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.h1-code-wrap .h1-code-pre {
+  border-radius: 0;
+}
+
+/* ---------------- Parsons (Susun Kode) ---------------- */
+.h1-parsons-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.h1-parson-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--fine-edge);
+  border-radius: 13px;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.h1-parson-item.is-indent-1 {
+  margin-left: clamp(14px, 5vw, 28px);
+}
+
+.h1-parson-item.is-indent-2 {
+  margin-left: clamp(28px, 10vw, 56px);
+}
+
+.h1-parson-item.is-indent-3 {
+  margin-left: clamp(42px, 14vw, 84px);
+}
+
+.h1-parson-item.is-correct {
+  background: #e4f8eb;
+  border-color: #8fd4a8;
+}
+
+.h1-parson-item.is-wrong {
+  background: #fdebe8;
+  border-color: #eba89d;
+}
+
+.h1-parson-item.is-selected {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.h1-parson-code {
+  margin: 0;
+  padding: 10px 12px;
+  background: #132445;
+  color: #f6f8ff;
+  border-radius: 9px;
+  font: 400 13.5px/1.55 var(--mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.h1-parson-item.is-correct .h1-parson-code {
+  box-shadow: inset 3px 0 0 #2cc372;
+}
+
+.h1-parson-item.is-wrong .h1-parson-code {
+  box-shadow: inset 3px 0 0 #e6604c;
+}
+
+.h1-parson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.h1-parson-actions button {
+  flex: 1 1 64px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 600 12.5px/1.2 var(--font);
+  cursor: pointer;
+  box-shadow: 0 1px 2px #173b7414;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.h1-parson-actions button:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.h1-parson-actions button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.h1-parson-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (min-width: 720px) {
+  .h1-parson-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .h1-parson-code {
+    flex: 1 1 auto;
+  }
+
+  .h1-parson-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  .h1-parson-actions button {
+    flex: 0 0 auto;
+    min-height: 38px;
+  }
+}
+
+.h1-inline-blank {
+  display: inline-block;
+  width: min(160px, 100%);
+  min-height: 44px;
+  padding: 6px 10px;
+  margin: 2px 3px;
+  border: 1px solid #5c83cc;
+  border-radius: 6px;
+  background: #0d1a33;
+  color: #ffffff;
+  caret-color: #7eb9ff;
+  font: 600 16px/1.3 var(--mono);
+  vertical-align: middle;
+}
+
+@media (min-width: 761px) {
+  .h1-inline-blank {
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+}
+
+.h1-inline-blank::placeholder {
+  color: #8aa3cc;
+}
+
+.h1-inline-blank:focus {
+  outline: 2px solid #7eb9ff;
+  outline-offset: 1px;
+}
+
+/* ---------------- Hafalan Sintaks (Recall) ---------------- */
+.h1-recall-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-recall-prompt {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.h1-recall-line {
+  padding: 12px 14px;
+  background: #132445;
+  color: #f6f8ff;
+  border-radius: 12px;
+  font: 400 13.5px/1.6 var(--mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.h1-recall-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--fine-edge);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--mono);
+}
+
+.h1-recall-input::placeholder {
+  color: var(--muted-edge);
+}
+
+@media (min-width: 761px) {
+  .h1-recall-input {
+    font-size: 14px;
+  }
+}
+
+.h1-recall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.h1-feedback {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+}
+
+.h1-feedback.is-ok {
+  background: #e4f8eb;
+  border-color: #c2e8d0;
+  color: #116543;
+}
+
+.h1-feedback.is-bad {
+  background: #fdebe8;
+  border-color: #f3c8c0;
+  color: #9c2f1d;
+}
+
+.h1-feedback.is-warn {
+  background: #fff4dd;
+  border-color: #f3dca8;
+  color: #925200;
+}
+
+.h1-feedback pre,
+.h1-feedback code {
+  font-family: var(--mono);
+}
+
+/* ---------------- Mini IDE / Editor Python ---------------- */
+.h1-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #1f3661;
+  background: #132445;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0e1d38;
+  border-bottom: 1px solid #1f3661;
+}
+
+.h1-editor-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.h1-editor-lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1d3563;
+  color: #d9e8ff;
+  font: 700 11.5px/1.2 var(--mono);
+}
+
+.h1-editor-meta {
+  font: 400 12px/1.2 var(--mono);
+  color: #9db4dc;
+}
+
+.h1-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.h1-editor-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #1d3563;
+  color: #f6f8ff;
+  font: 600 12.5px/1.2 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.h1-editor-bar button:hover:not(:disabled) {
+  background: #284987;
+}
+
+.h1-editor-bar button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.h1-editor-bar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.h1-editor-bar button.is-run,
+.h1-editor-bar button.h1-run-btn {
+  background: #245de8;
+  color: #ffffff;
+}
+
+.h1-editor-bar button.is-run:hover:not(:disabled),
+.h1-editor-bar button.h1-run-btn:hover:not(:disabled) {
+  background: #336cf2;
+}
+
+.h1-editor-bar button.is-test {
+  background: #116543;
+  color: #e4f8eb;
+}
+
+.h1-editor-bar button.is-test:hover:not(:disabled) {
+  background: #167b52;
+}
+
+.h1-editor-bar button.is-bug {
+  background: #5c2720;
+  color: #ffd9d2;
+}
+
+.h1-editor-bar button.is-bug:hover:not(:disabled) {
+  background: #743229;
+}
+
+@media (min-width: 761px) {
+  .h1-editor-bar button {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+.h1-editor-stage {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: #132445;
+}
+
+.h1-gutter {
+  flex: 0 0 auto;
+  padding: 14px 8px 14px 12px;
+  background: #10203d;
+  border-right: 1px solid #1f3661;
+  color: #6f89b8;
+  font: 400 13.5px/1.6 var(--mono);
+  text-align: right;
+  user-select: none;
+  white-space: pre;
+}
+
+.h1-code-area {
+  width: 100%;
+  min-height: 210px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 0;
+  background: #132445;
+  color: #f6f8ff;
+  caret-color: #7eb9ff;
+  font: 400 16px/1.6 var(--mono);
+  tab-size: 4;
+  resize: vertical;
+  outline: none;
+}
+
+.h1-code-area::placeholder {
+  color: #7f98c4;
+}
+
+@media (min-width: 761px) {
+  .h1-code-area {
+    font-size: 13.5px;
+    min-height: 240px;
+  }
+}
+
+/* ---------------- Grid Stdin & Pesan Klien ---------------- */
+.h1-io-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .h1-io-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .h1-io-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.h1-io-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.h1-io-field label {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.h1-io-field textarea,
+.h1-io-area {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--fine-edge);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 400 16px/1.5 var(--mono);
+  resize: vertical;
+}
+
+@media (min-width: 761px) {
+  .h1-io-field textarea,
+  .h1-io-area {
+    font-size: 13px;
+  }
+}
+
+/* ---------------- Konsol Output / File Virtual / Mock Socket ---------------- */
+.h1-console {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #1f3661;
+  background: #0e1d38;
+  color: #f6f8ff;
+}
+
+.h1-console-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #0a162b;
+  border-bottom: 1px solid #1f3661;
+  font: 600 12.5px/1.2 var(--font);
+  color: #c7d7f2;
+}
+
+.h1-console-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 11.5px/1.25 var(--mono);
+  background: #1d3563;
+  color: #d9e8ff;
+}
+
+.h1-console-status.is-idle {
+  background: #1d3563;
+  color: #c2d4f2;
+}
+
+.h1-console-status.is-loading {
+  background: #4f3a11;
+  color: #ffd98a;
+}
+
+.h1-console-status.is-ok {
+  background: #124a32;
+  color: #82e8b0;
+}
+
+.h1-console-status.is-error {
+  background: #57201a;
+  color: #ffa396;
+}
+
+.h1-console-out,
+.h1-console-err {
+  margin: 0;
+  padding: 12px 14px;
+  font: 400 13px/1.55 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.h1-console-out {
+  color: #e8f1ff;
+}
+
+.h1-console-err {
+  color: #ff9f94;
+  background: #2b1314;
+  border-top: 1px solid #592526;
+}
+
+.h1-vfiles,
+.h1-socket-log,
+.h1-static-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid #1f3661;
+  background: #122342;
+}
+
+.h1-vfiles-title,
+.h1-socket-title,
+.h1-hints-title {
+  font: 700 12px/1.2 var(--font);
+  color: #9db7e6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.h1-vfile-item {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #264173;
+  background: #0d1a33;
+}
+
+.h1-vfile-name {
+  padding: 6px 10px;
+  background: #182e57;
+  color: #d7e6ff;
+  font: 700 12px/1.3 var(--mono);
+}
+
+.h1-vfile-content {
+  margin: 0;
+  padding: 8px 10px;
+  color: #eef4ff;
+  font: 400 12.5px/1.5 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.h1-socket-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #0d1a33;
+  border: 1px solid #233c69;
+  font: 400 12.5px/1.45 var(--mono);
+  color: #e8f1ff;
+}
+
+.h1-socket-row.is-client {
+  border-color: #2f5fb8;
+  color: #a7cbff;
+}
+
+.h1-socket-row.is-server {
+  border-color: #1c6b4b;
+  color: #8ee8b6;
+}
+
+.h1-static-hints {
+  background: #fff4dd;
+  border-top: 1px solid #f0d7a0;
+  color: #703f00;
+}
+
+.h1-static-hints .h1-hints-title {
+  color: #925200;
+}
+
+.h1-hint-item {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fffaf0;
+  font: 500 13px/1.45 var(--font);
+  color: #6b3b00;
+}
+
+.h1-hint-item code {
+  background: #fdecc6;
+  color: #7d4600;
+}
+
+/* ---------------- Diff kode (User vs Kunci) ---------------- */
+.h1-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.h1-diff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 820px) {
+  .h1-diff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.h1-diff-col {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1f3661;
+  background: #132445;
+}
+
+.h1-diff-head {
+  padding: 8px 12px;
+  background: #0e1d38;
+  border-bottom: 1px solid #1f3661;
+  color: #d7e6ff;
+  font: 700 12px/1.2 var(--font);
+}
+
+.h1-diff-pre {
+  margin: 0;
+  padding: 10px 0;
+  background: #132445;
+  color: #f6f8ff;
+  font: 400 12.5px/1.6 var(--mono);
+  overflow-x: auto;
+}
+
+.h1-diff-pre > div,
+.diff-line {
+  padding: 1px 12px;
+  white-space: pre;
+}
+
+.diff-ok {
+  background: rgba(24, 145, 92, 0.22);
+  color: #b7f5cf;
+}
+
+.diff-miss {
+  background: rgba(214, 69, 53, 0.26);
+  color: #ffc2ba;
+}
+
+.diff-extra {
+  background: rgba(235, 165, 36, 0.24);
+  color: #ffe3a3;
+}
+
+/* ---------------- Daftar hasil Uji Otomatis ---------------- */
+.h1-tests {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.h1-test-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.h1-test-row.is-pass {
+  background: #e4f8eb;
+  border-color: #c2e8d0;
+  color: #116543;
+}
+
+.h1-test-row.is-fail {
+  background: #fdebe8;
+  border-color: #f3c8c0;
+  color: #9c2f1d;
+}
+
+.h1-test-name {
+  font-weight: 700;
+}
+
+.h1-test-detail {
+  font: 400 12.5px/1.45 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------------- Mode Ujian Tertutup (body.exam-locked) ---------------- */
+.h1-exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  background: #132445;
+  color: #f6f8ff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #0b183024;
+}
+
+.h1-exam-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 13.5px/1.2 var(--display);
+  color: #f6f8ff;
+}
+
+.h1-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1d3563;
+  color: #ffffff;
+  font: 700 15px/1.1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.h1-timer.is-urgent {
+  background: #9c2f1d;
+  color: #fff2ef;
+}
+
+.h1-exam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+body.exam-locked .mast,
+body.exam-locked .chapters,
+body.exam-locked .outline,
+body.exam-locked .site-foot,
+body.exam-locked .scroll-progress,
+body.exam-locked .tabs {
+  display: none !important;
+}
+
+body.exam-locked .shell {
+  padding-top: 12px;
+  padding-bottom: 36px;
+}
+
+body.exam-locked .h1-exam-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  border-radius: 0;
+  padding: 10px max(14px, env(safe-area-inset-left)) 10px max(14px, env(safe-area-inset-right));
+}
+
+body.exam-locked #h1 {
+  padding-top: 74px;
+}
+
+@media (max-width: 520px) {
+  body.exam-locked #h1 {
+    padding-top: 112px;
+  }
+
+  .h1-exam-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------------- Log Kesalahan ---------------- */
+.h1-log-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-log-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .h1-log-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .h1-log-fields .is-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.h1-log-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.h1-log-form input,
+.h1-log-form select,
+.h1-log-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--fine-edge);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 400 16px/1.45 var(--font);
+}
+
+.h1-log-form textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+@media (min-width: 761px) {
+  .h1-log-form input,
+  .h1-log-form select,
+  .h1-log-form textarea {
+    font-size: 14px;
+  }
+}
+
+.h1-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.h1-log-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-log-item.is-resolved {
+  background: var(--surface);
+  opacity: 0.78;
+}
+
+.h1-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.h1-log-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+@media (min-width: 760px) {
+  .h1-log-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.h1-log-grid strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
+}
+
+/* ---------------- Tabel Jebakan Fatal Buku Tertutup ---------------- */
+.h1-trap-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--soft-shadow);
+}
+
+.h1-trap-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.h1-trap-table th {
+  padding: 12px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: 700 12.5px/1.3 var(--display);
+  white-space: nowrap;
+}
+
+.h1-trap-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+.h1-trap-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.h1-trap-table td code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.h1-trap-table .is-wrong-cell code {
+  background: #fdebe8;
+  color: #9c2f1d;
+}
+
+.h1-trap-table .is-right-cell code {
+  background: #e4f8eb;
+  color: #116543;
+}
+
+/* ---------------- Inline runner pada Evaluasi modul (#m6-6..#m10-4) ---------------- */
+.h1-inline-runner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.h1-inline-runner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.h1-inline-runner .h1-console {
+  border-radius: 12px;
+}
+
+/* ---------------- Panel Pola Lengkap (#m7-4, #m8-4, #m9-3, #m10-3) ---------------- */
+.h1-pattern-inject {
+  margin-top: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+}
+
+.h1-pattern-inject summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--teal);
+  font: 700 14.5px/1.3 var(--display);
+  cursor: pointer;
+  list-style: none;
+}
+
+.h1-pattern-inject summary::-webkit-details-marker {
+  display: none;
+}
+
+.h1-pattern-inject[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.h1-pattern-inject-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+/* ---------------- Penyesuaian 5 tab navigasi di mobile ---------------- */
+@media (max-width: 760px) {
+  .tabs {
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    gap: 2px;
+    justify-content: space-between;
+  }
+
+  .tabs a {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 7px 3px;
+    font-size: 11px;
+    line-height: 1.15;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tabs .ic {
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .tabs {
+    padding-inline: 2px;
+    gap: 1px;
+  }
+
+  .tabs a {
+    padding: 7px 2px;
+    font-size: 11px;
+    letter-spacing: -0.02em;
+    border-radius: 14px;
+  }
+
+  .tabs .ic {
+    width: 18px;
+    height: 18px;
+  }
+
+  .h1-hero {
+    padding: 16px;
+  }
+
+  .h1-card {
+    padding: 14px;
+  }
+
+  .h1-parson-actions button {
+    flex: 1 1 46%;
+  }
+}

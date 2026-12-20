@@ -63,12 +63,15 @@ function resume(){
 }
 const rail=$('.rail'), [back,next]=all('.arrows button')
 function arrows(){
+ if(!rail||!back||!next)return
  back.disabled=rail.scrollLeft<2
  next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
 }
-rail.addEventListener('scroll',arrows,{passive:true})
-new ResizeObserver(arrows).observe(rail)
-for(const b of [back,next])b.onclick=()=>rail.scrollBy({left:(rail.children[1].offsetLeft-rail.children[0].offsetLeft)*(b===next?1:-1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+if(rail){
+ rail.addEventListener('scroll',arrows,{passive:true})
+ new ResizeObserver(arrows).observe(rail)
+ for(const b of [back,next])if(b)b.onclick=()=>rail.scrollBy({left:((rail.children[1]?.offsetLeft||0)-(rail.children[0]?.offsetLeft||0)||300)*(b===next?1:-1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+}
 function search(){
  const q=$('#q').value.toLowerCase().trim().replace(/\s+/g,' '),kind=$('#kind').value
  const hit=units.filter(u=>(!kind||u.type===kind)&&u.query.includes(q))
@@ -181,7 +184,7 @@ function docs(u){
  outline.scrollTop=0
 }
 function show(){
- const [id,part]=location.hash.slice(1).split('/')
+ const [id,part,extra]=location.hash.slice(1).split('/')
  const main=$('main'),page=all('main > section,main > article').find(a=>a.id===id)||$('#isi')
  for(const s of main.children)s.hidden=s!==page
  const u=units.find(o=>o.id===id)
@@ -201,10 +204,11 @@ function show(){
   })
   schedule(kind)
  }
- document.title=page.id==='isi'?'Praktikum Python · Modul 06–10':$('h1',page).textContent+' · Praktikum Python'
+ document.title=page.id==='isi'?'Praktikum Python · Modul 06–10':page.id==='h1'?'Siap H-1 Live Coding · Praktikum Python':($('h1',page)?.textContent||'Praktikum Python')+' · Praktikum Python'
  const target=simulations.find(o=>o.id===id+'/'+part)?.lab || (part?.startsWith('bagian-')&&all('.lesson-step',page)[Number(part.slice(7))-1])
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
- else{main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+ else{main.focus({preventScroll:true});window.scrollTo?.({top:0,behavior:'instant'})}
+ window.dispatchEvent(new CustomEvent('pp:route',{detail:{id,part,extra}}))
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('a')
@@ -288,7 +292,7 @@ for(const root of all('.lab')){
    case 'pass':
     if(i===2){t=0;done=false}else if(i>=0){t++;done=i===1||t===3}
     buttons[0].disabled=buttons[1].disabled=done
-    set('<div class="trio">'+[1,2,3].map(j=>chip(j+(j<=t?j===t&&i===1?' · benar':' · salah':''),j===t)).join('')+'</div>',!t?'Pilih hasil percobaan pertama. Amati kapan program berhenti.':i===1?'Anda telah berhasil masuk — Program berhenti tanpa meminta masukan lagi.':done?'Anda telah mencoba 3 kali. Akses Anda ditolak.':'Maaf, Anda memasukkan kata sandi yang salah. Tersisa '+(3-t)+' kesempatan.');break
+    set('<div class="trio">'+[1,2,3].map(j=>chip(j+(j<=t?j===t&&i===1?' · benar':' · salah':''),j===t)).join('')+'</div>',!t?'Pilih hasil percobaan pertama. Amati kapan program berhenti.':i===1?'Anda telah berhasil masuk. Program berhenti tanpa meminta masukan lagi.':done?'Anda telah mencoba 3 kali. Akses Anda ditolak.':'Maaf, Anda memasukkan kata sandi yang salah. Tersisa '+(3-t)+' kesempatan.');break
    case 'params':{
     mark(...(i<0?[]:[10,12,13]))
     if(i<0){set(flow('alas','tinggi','luas'));break}
