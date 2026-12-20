@@ -2383,7 +2383,9 @@ body.exam-locked #h1 {
 .h1-tile.is-rose { background: #fdebe8; color: #b4311c; }
 .h1-tile.is-green { background: #e4f8eb; color: #0e693a; }
 
-/* Strip Modul Pastel (Peta H-1) identik .modcard c6-c10 */
+/* Strip Modul Pastel (Peta H-1) identik .modcard c6-c10 + tambahan c11-c12 */
+.c11 { --tint: #ffe8f0; --shade: #ffc1d7; }
+.c12 { --tint: #e2f6ea; --shade: #b2e6c8; }
 .h1-peta-mods {
   margin: 6px 0 22px;
   display: flex;

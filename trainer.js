@@ -5,13 +5,15 @@
   const DRAFTS_KEY = 'pp-h1-drafts';
   const SUBGOALS_KEY = 'pp-h1-subgoals';
 
-  const MODULE_NUMS = [6, 7, 8, 9, 10];
+  const MODULE_NUMS = [6, 7, 8, 9, 10, 11, 12];
   const MODULE_NAMES = {
     6: 'Data dan operator',
     7: 'Pengulangan dan keputusan',
     8: 'Fungsi dan modul',
     9: 'Berkas dan shelve',
-    10: 'Soket TCP'
+    10: 'Soket TCP',
+    11: 'Program GUI (Tkinter)',
+    12: 'Layanan Web (HTTP & CGI)'
   };
   const EVAL_PAGES = {
     'm6-6': 6,
@@ -1103,8 +1105,10 @@
           MODULE_NUMS.map(n => {
             const pCount = data.PATTERNS.filter(p => parseModuleNum(p.module) === n).length;
             const cCount = data.CODING_BANK.filter(c => parseModuleNum(c.module) === n).length;
-            return '<a class="h1-mini-mod c' + n + '" href="#m' + n + '-1">' +
-              '<div class="h1-mini-art art"><img src="art/' + n + '.webp" alt="" width="600" height="340"></div>' +
+            const artNum = n <= 10 ? n : (n === 11 ? 8 : 10);
+            const href = n <= 10 ? '#m' + n + '-1' : '#h1/pola';
+            return '<a class="h1-mini-mod c' + n + '" href="' + href + '">' +
+              '<div class="h1-mini-art art"><img src="art/' + artNum + '.webp" alt="" width="600" height="340"></div>' +
               '<div class="h1-mini-info"><small>Modul ' + pad2(n) + '</small><strong>' + escapeHtml(MODULE_NAMES[n]) + '</strong><span>' + pCount + ' pola · ' + cCount + ' coding</span></div>' +
             '</a>';
           }).join('') +
@@ -1147,7 +1151,7 @@
             const sock = normalizeSocketInputs(p.socketInputs);
             return '<article class="h1-card h1-mod-card c' + modNum + '">' +
               '<div class="h1-mod-head">' +
-                '<div class="h1-mod-thumb art"><img src="art/' + modNum + '.webp" alt="" width="600" height="340"></div>' +
+                '<div class="h1-mod-thumb art"><img src="art/' + (modNum <= 10 ? modNum : (modNum === 11 ? 8 : 10)) + '.webp" alt="" width="600" height="340"></div>' +
                 '<div class="h1-mod-head-info">' +
                   '<small>Modul ' + pad2(modNum) + ' · ' + escapeHtml(MODULE_NAMES[modNum] || '') + '</small>' +
                   '<h3>' + escapeHtml(p.title || p.id) + '</h3>' +
