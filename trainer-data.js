@@ -2859,43 +2859,51 @@ window.H1_DATA = {
   ROADMAP_H1: [
     {
       id: 'h1-b1',
-      time: 'Blok 1 (18.00 - 19.30)',
-      title: 'Tutup Buku Fondasi Modul 6 dan 7',
-      focus: 'Active Recall: uji slicing s[4:19], // vs %, tuple vs list, range(10), elif, dan simulasi while password 3 kesempatan. Catat setiap salah ketik ke log error.',
+      time: 'Blok 1 · M6 & M7',
+      title: 'Fondasi Data, Operator, Loop & Percabangan',
+      focus: 'Active Recall: uji slicing S[4:19], // vs %, tuple vs list, int(input()), split(), range(10), elif, while + break password 3 kali, dan dict.items().',
       actionLabel: 'Buka Praktikum Modul 6',
       targetHash: '#m6-5'
     },
     {
       id: 'h1-b2',
-      time: 'Blok 2 (19.45 - 21.15)',
-      title: 'Fungsi Modul 8 dan Berkas Modul 9',
-      focus: 'Interleaving: pindah-pindah antara membuat fungsi default konversiSuhu(C=0, F=None), fib2 dengan return, serta open() mode "w" vs "a", .strip(), dan shelve.open().',
+      time: 'Blok 2 · M8 & M9',
+      title: 'Fungsi, Scope, Berkas Teks & Shelve',
+      focus: 'Latih def dengan parameter default (konversiSuhu(C=0, F=None)), return vs print, global, open() mode "w" vs "a", readlines(), .strip(), close(), dan shelve.open().',
       actionLabel: 'Buka Praktikum Modul 9',
       targetHash: '#m9-3'
     },
     {
       id: 'h1-b3',
-      time: 'Blok 3 (21.30 - 22.30)',
-      title: 'Soket TCP Modul 10 Tanpa Melihat Modul',
-      focus: 'Tulis ulang urutan socket server (bind tuple ganda, listen, accept, recv.decode, send.encode, close) serta rumus Prisma digit 9 (2 * luas_alas + keliling_alas * tinggi).',
-      actionLabel: 'Buka Evaluasi Modul 10',
-      targetHash: '#m10-4'
+      time: 'Blok 3 · M10',
+      title: 'Soket TCP Server & Klien Python 3',
+      focus: 'Hafalkan urutan server: socket() -> bind(("", 50003)) -> listen(5) -> comm, addr = accept() -> recv().decode() -> send(.encode()) -> close(). Ingat digit 9 = Prisma.',
+      actionLabel: 'Buka Live Coding M10',
+      targetHash: '#h1/coding/code-m10-platform'
     },
     {
       id: 'h1-b4',
-      time: 'Blok 4 (22.30 - 05.30)',
-      title: 'Konsolidasi Tidur Penuh',
-      focus: 'Stop belajar begadang. Otak mengunci pola sintaks Python, urutan metode TCP, dan perbedaan Python 2 vs 3 saat tidur nyenyak minimal 6 sampai 7 jam.',
-      actionLabel: 'Lihat Daftar Modul',
-      targetHash: '#isi'
+      time: 'Blok 4 · M11',
+      title: 'Program GUI Tkinter (Data, Kalkulator, Balok)',
+      focus: 'Kuasai Tk(), Label(font=(...)), grid(), Entry.get() + float(), L_hasil.config(text=...), command=fungsi (tanpa kurung), dan mainloop(). Ingat digit 9 = Balok!',
+      actionLabel: 'Buka Modul 11 (Tkinter)',
+      targetHash: '#m11-2'
     },
     {
       id: 'h1-b5',
-      time: 'Blok 5 (06.00 - 07.30)',
-      title: 'Simulasi Ujian Acak dan Audit Log Error',
-      focus: 'Kerjakan 1 soal Live Coding acak per modul tanpa AI dan ulangi daftar 10 jebakan fatal (tuple, int(), elif :, lupa return, mode w vs a, bind ganda, encode/decode).',
-      actionLabel: 'Mulai Evaluasi Modul 6',
-      targetHash: '#m6-6'
+      time: 'Blok 5 · M12',
+      title: 'Layanan Web HTTP Statis & CGI Python',
+      focus: 'Bedakan port 8123 (SimpleHTTPRequestHandler / index.html) dan port 8456 --cgi (cgi-bin/index.py & prisma.py). Wajib <!DOCTYPE html> + baris kosong print() dan fungsi calculate_area().',
+      actionLabel: 'Buka Modul 12 (Web CGI)',
+      targetHash: '#m12-3'
+    },
+    {
+      id: 'h1-b6',
+      time: 'Blok 6 · Pemanasan Akhir',
+      title: 'Saring 30 Sintaks Kunci & 14 Jebakan Fatal',
+      focus: 'Gunakan tombol "Sintaks Kunci (30)" di Hafalan Sintaks, lalu cek 14 jebakan fatal di bawah dan coba 1 simulasi Ujian acak (pakai panel Kunci berdampingan bila perlu).',
+      actionLabel: 'Buka Sintaks Kunci (30)',
+      targetHash: '#h1/hafalan'
     }
   ],
 
@@ -2979,6 +2987,38 @@ window.H1_DATA = {
       wrong: 'data = s.recv(1024); if info.has_key(data):',
       right: 'data = comm.recv(1024).decode(); if data in info:',
       why: 'Di server, pesan lewat soket komunikasi comm (bukan s), dan Python 3 mengganti has_key() menjadi operator in.'
+    },
+    {
+      id: 'trap-m11-cmd-parens',
+      module: 11,
+      title: 'Menulis tanda kurung pada command Button Tkinter',
+      wrong: 'Button(app, text="Close", command=tutup())',
+      right: 'Button(app, text="Close", command=tutup)',
+      why: 'Menambah () langsung memanggil fungsi saat tombol dibuat, bukan saat tombol diklik pengguna.'
+    },
+    {
+      id: 'trap-m11-entry-get',
+      module: 11,
+      title: 'Lupa float() saat membaca Entry dan lupa mainloop()',
+      wrong: 'luas = E_p.get() * E_l.get()',
+      right: 'p = float(E_p.get()); ...; app.mainloop()',
+      why: 'Entry.get() selalu mengembalikan str sehingga perkalian/penjumlahan gagal tanpa float(); mainloop() wajib agar jendela tampil.'
+    },
+    {
+      id: 'trap-m12-cgi-flag',
+      module: 12,
+      title: 'Tertukar port 8123 vs 8456 dan lupa flag --cgi',
+      wrong: 'python -m http.server 8456  # di dalam cgi-bin/',
+      right: 'python -m http.server --cgi 8456  # di folder NIM',
+      why: 'Tanpa --cgi, file .py hanya diunduh sebagai teks biasa; jalankan selalu dari folder induk NIM (L200260089).'
+    },
+    {
+      id: 'trap-m12-cgi-blank',
+      module: 12,
+      title: 'Lupa baris kosong print() dan tertukar Balok vs Prisma',
+      wrong: 'print("<!DOCTYPE html>"); print("<html>...")',
+      right: 'print("<!DOCTYPE html>"); print(); print("<html>...")',
+      why: 'CGI butuh satu baris kosong pemisah header sebelum HTML. Ingat: digit 9 = Balok (M11), Prisma (M10 & M12).'
     }
   ]
 };

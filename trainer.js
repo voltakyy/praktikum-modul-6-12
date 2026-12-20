@@ -935,7 +935,7 @@
         '<img class="laptop h1-hero-art" src="art/cover.webp" alt="" width="940" height="730">' +
         '<div class="h1-hero-copy">' +
           '<div class="tagline h1-hero-tag">' + h1Icon('bolt') + '<span>Siap H-1 · 100% Live Coding · Closed-Book</span></div>' +
-          '<h1>Trainer Praktikum<br>Python Modul 06-10</h1>' +
+          '<h1>Trainer Praktikum<br>Python Modul 06-12</h1>' +
           '<p>Fokus praktik menulis kode dari nol: pola wajib, susun baris, hafalan sintaks, cari bug, dan simulasi ujian tertutup.</p>' +
           '<div id="h1-hero-actions" class="h1-hero-actions">' +
             '<a class="h1-cta-primary" href="#h1/ujian">Mulai Ujian Tertutup</a>' +
@@ -1115,7 +1115,7 @@
         '</div>' +
       '</div>' +
       '<section class="h1-card"><h2>Roadmap Belajar 24 Jam (H-1)</h2><div class="h1-roadmap">' + roadmapHtml + '</div></section>' +
-      '<section class="h1-card"><h2>10 Jebakan Fatal Closed-Book</h2>' + trapsHtml + '</section>';
+      '<section class="h1-card"><h2>14 Jebakan Fatal Closed-Book (Modul 6–12)</h2>' + trapsHtml + '</section>';
 
     const retryBtn = view.querySelector('#h1-cta-retry-wrong');
     if (retryBtn) {
@@ -2589,7 +2589,7 @@
       '<section class="h1-card">' +
         '<span class="h1-badge is-bad">Mode Closed-Book</span>' +
         '<h2>Simulasi Ujian Tertutup</h2>' +
-        '<p>Soal dipilih acak merata dari Modul 06-10. Selama ujian berjalan, navigasi, petunjuk, pola wajib, dan kunci jawaban disembunyikan.</p>' +
+        '<p>Soal dipilih acak merata dari Modul 06-12. Kamu dapat membuka tombol Lihat Kunci berdampingan bila ingin berlatih sambil melihat referensi.</p>' +
         '<div class="h1-grid" style="margin-top:12px">' +
           Object.values(presets).map(p =>
             '<label class="h1-card" style="cursor:pointer">' +
