@@ -1608,6 +1608,46 @@ window.H1_DATA = {
       solutionOrder: ['m10-l1', 'm10-l2', 'm10-l3', 'm10-l4', 'm10-l5', 'm10-l6', 'm10-l7', 'm10-l8', 'm10-l9'],
       hint: 'Urutan server: socket, bind (dengan tuple), listen, accept, recv, proses, send, close.',
       explanation: 's.bind("", 50003) tanpa kurung ganda memicu TypeError. Di Python 3, kirim balasan dengan .encode().'
+    },
+    {
+      id: 'parsons-m11',
+      module: 11,
+      title: 'Susun GUI Tkinter Luas Balok (Digit Akhir 9)',
+      goal: 'Susun kode GUI Tkinter untuk menghitung luas permukaan Balok, isi blank, dan singkirkan baris command yang salah.',
+      lines: [
+        { id: 'm11-l5', text: 'def hitung_luas():', indent: 0 },
+        { id: 'm11-l2', text: 'app = Tk()', indent: 0 },
+        { id: 'm11-l7', text: 'L_hasil.config(text=f"Luas = {luas}")', indent: 1 },
+        { id: 'm11-dist', text: 'Button(app, text="Hitung Luas", command=hitung_luas()).grid(row=4, column=0)', indent: 0, distractor: true },
+        { id: 'm11-l1', text: 'from tkinter import Tk, Label, Entry, Button', indent: 0 },
+        { id: 'm11-l6', text: 'luas = 2 * (float(E_p.get()) * float(E_l.get()) + float(E_p.get()) * float(E_t.get()) + float(E_l.get()) * float(E_t.get()))', indent: 1 },
+        { id: 'm11-l4', text: 'L_hasil = Label(app, text="Luas = -"); L_hasil.grid(row=5, column=0)', indent: 0 },
+        { id: 'm11-l9', text: 'app.___()', indent: 0, blank: { placeholder: 'loop utama GUI', answers: ['mainloop', 'mainloop()'] } },
+        { id: 'm11-l3', text: 'E_p = Entry(app); E_l = Entry(app); E_t = Entry(app)', indent: 0 },
+        { id: 'm11-l8', text: 'Button(app, text="Hitung Luas", command=hitung_luas).grid(row=4, column=0)', indent: 0 }
+      ],
+      solutionOrder: ['m11-l1', 'm11-l2', 'm11-l3', 'm11-l4', 'm11-l5', 'm11-l6', 'm11-l7', 'm11-l8', 'm11-l9'],
+      hint: 'Pass nama fungsi tanpa kurung pada command=hitung_luas, lalu tutup skrip dengan app.mainloop().',
+      explanation: 'Menulis command=hitung_luas() akan langsung mengeksekusi fungsi saat tombol dibuat. Selalu tulis tanpa tanda kurung dan akhiri GUI dengan mainloop().'
+    },
+    {
+      id: 'parsons-m12',
+      module: 12,
+      title: 'Susun Aplikasi Web CGI Luas Prisma (cgi-bin/prisma.py)',
+      goal: 'Susun skrip CGI Python untuk menghitung luas Prisma dan mencetak HTML lengkap dengan baris kosong pemisah header.',
+      lines: [
+        { id: 'm12-l4', text: 'luas = calculate_area(12, 16, 10)', indent: 0 },
+        { id: 'm12-l2', text: 'return 2 * luas_alas + keliling_alas * tinggi', indent: 1 },
+        { id: 'm12-l6', text: 'print()', indent: 0 },
+        { id: 'm12-dist', text: 'print("<html><body>Tanpa header</body></html>")', indent: 0, distractor: true },
+        { id: 'm12-l1', text: 'def ___(luas_alas, keliling_alas, tinggi):', indent: 0, blank: { placeholder: 'nama fungsi modul 12', answers: ['calculate_area'] } },
+        { id: 'm12-l5', text: 'print("<!DOCTYPE html>")', indent: 0 },
+        { id: 'm12-l7', text: 'print(f"<html><body><h2>Prisma: {luas}</h2></body></html>")', indent: 0 },
+        { id: 'm12-l3', text: '# Parameter contoh: luas_alas=12, keliling_alas=16, tinggi=10', indent: 0 }
+      ],
+      solutionOrder: ['m12-l1', 'm12-l2', 'm12-l3', 'm12-l4', 'm12-l5', 'm12-l6', 'm12-l7'],
+      hint: 'Definisikan calculate_area() dulu, panggil fungsinya, cetak <!DOCTYPE html>, satu print() kosong, lalu cetak HTML.',
+      explanation: 'Skrip CGI wajib mencetak baris header (<!DOCTYPE html> / Content-Type: text/html) diikuti satu baris kosong print() sebelum isi HTML.'
     }
   ],
 
