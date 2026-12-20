@@ -606,6 +606,105 @@ window.H1_DATA = {
       trapTag: 'str-len-concat'
     },
     {
+      id: 'rec-m6-input-int',
+      module: 6,
+      topic: 'input() dan konversi int()',
+      prompt: 'Ambil input umur dari pengguna dan ubah langsung menjadi bilangan bulat (int).',
+      codeTemplate: 'umur = ___("Masukkan umur: ")',
+      answers: ['int(input', 'int( input'],
+      hint: 'Bungkus input() di dalam fungsi konversi int().',
+      explanation: 'input() selalu mengembalikan str, sehingga harus dibungkus int(input(...)) untuk angka bulat.',
+      trapTag: 'input-cast-int'
+    },
+    {
+      id: 'rec-m6-type',
+      module: 6,
+      topic: 'Cek tipe data dengan type()',
+      prompt: 'Tulis fungsi bawaan Python untuk memeriksa tipe data dari variabel tinggi.',
+      codeTemplate: 'tinggi = 1.70\nprint(___(tinggi))',
+      answers: ['type'],
+      hint: 'Fungsi 4 huruf untuk menampilkan kelas/tipe objek (misal <class \'float\'>).',
+      explanation: 'type(x) mengembalikan tipe data objek x (int, float, str, list, tuple, dict).',
+      trapTag: 'cek-type'
+    },
+    {
+      id: 'rec-m6-split',
+      module: 6,
+      topic: 'Memecah string dengan split()',
+      prompt: 'Pecah string nama lengkap menjadi list kata berdasarkan spasi.',
+      codeTemplate: 'nama = "Muhammad Rizky Prasetya"\nkata = nama.___',
+      answers: ['split()', '.split()'],
+      hint: 'Metode string yang memotong teks pada spasi secara default.',
+      explanation: 'nama.split() menghasilkan ["Muhammad", "Rizky", "Prasetya"].',
+      trapTag: 'string-split'
+    },
+    {
+      id: 'rec-m6-index-neg',
+      module: 6,
+      topic: 'Indeks negatif (elemen terakhir)',
+      prompt: 'Ambil karakter terakhir dari string NIM memakai indeks negatif.',
+      codeTemplate: 'NIM = "L200260089"\ndigit_akhir = NIM[___]',
+      answers: ['-1'],
+      hint: 'Indeks negatif pertama yang menunjuk posisi paling belakang.',
+      explanation: 'NIM[-1] mengambil karakter paling akhir ("9") tanpa perlu menghitung len(NIM) - 1.',
+      trapTag: 'indeks-negatif'
+    },
+    {
+      id: 'rec-m6-list-append',
+      module: 6,
+      topic: 'Menambah elemen list',
+      prompt: 'Tambahkan nilai "B" ke bagian akhir list kelas_list.',
+      codeTemplate: 'kelas_list = ["A"]\nkelas_list.___("B")',
+      answers: ['append'],
+      hint: 'Metode list untuk menambahkan satu elemen di posisi paling belakang.',
+      explanation: 'list.append(x) menambahkan x ke akhir list secara langsung (mutable).',
+      trapTag: 'list-append'
+    },
+    {
+      id: 'rec-m6-dict-access',
+      module: 6,
+      topic: 'Akses nilai dictionary',
+      prompt: 'Ambil nilai dari kunci "kelas" pada dictionary info.',
+      codeTemplate: 'info = {"nama": "Rizky", "kelas": "B"}\nprint(info[___])',
+      answers: ['"kelas"', "'kelas'"],
+      hint: 'Gunakan nama kunci bertanda kutip di dalam kurung siku.',
+      explanation: 'Nilai dictionary diakses memakai kuncinya: info["kelas"] menghasilkan "B".',
+      trapTag: 'dict-key-access'
+    },
+    {
+      id: 'rec-m6-random-choice',
+      module: 6,
+      topic: 'Acak elemen dengan random.choice()',
+      prompt: 'Pilih satu karakter acak dari string huruf memakai modul random.',
+      codeTemplate: 'import random\nhuruf = "abcdef123456"\nsatu = random.___(huruf)',
+      answers: ['choice'],
+      hint: 'Nama fungsi bahasa Inggris untuk memilih satu item secara acak dari urutan.',
+      explanation: 'random.choice(urutan) mengembalikan satu elemen acak dari string/list/tuple.',
+      trapTag: 'random-choice'
+    },
+    {
+      id: 'rec-m6-power',
+      module: 6,
+      topic: 'Operator pangkat',
+      prompt: 'Tulis operator pangkat di Python agar 2 pangkat 3 menghasilkan 8.',
+      codeTemplate: 'hasil = 2 ___ 3',
+      answers: ['**'],
+      hint: 'Bukan simbol ^ (XOR), melainkan dua tanda bintang.',
+      explanation: 'Operator ** adalah pangkat di Python; 2 ** 3 bernilai 8.',
+      trapTag: 'operator-pangkat'
+    },
+    {
+      id: 'rec-m6-tuple-immut',
+      module: 6,
+      topic: 'Kurung tuple (immutable)',
+      prompt: 'Buat tuple berisi tiga data yang tidak boleh diubah: "Rizky", "B", dan 18.',
+      codeTemplate: 'profil = ___',
+      answers: ['("Rizky", "B", 18)', "('Rizky', 'B', 18)", '("Rizky","B",18)', "('Rizky','B',18)"],
+      hint: 'Gunakan kurung biasa (...), bukan kurung siku [...].',
+      explanation: 'Tuple ditulis dengan kurung biasa (...) dan isinya tidak bisa diubah setelah dibuat.',
+      trapTag: 'tuple-syntax'
+    },
+    {
       id: 'rec-m7-range',
       module: 7,
       topic: 'for dan range()',
@@ -628,6 +727,61 @@ window.H1_DATA = {
       trapTag: 'elif-syntax'
     },
     {
+      id: 'rec-m7-while-break',
+      module: 7,
+      topic: 'Menghentikan loop while dengan break',
+      prompt: 'Hentikan perulangan while segera setelah password yang dimasukkan benar.',
+      codeTemplate: 'if sandi == "Rizky":\n    print("Berhasil")\n    ___',
+      answers: ['break'],
+      hint: 'Kata kunci 5 huruf untuk keluar paksa dari loop.',
+      explanation: 'break langsung mengakhiri perulangan while/for terdekat tanpa menunggu kondisi menjadi False.',
+      trapTag: 'while-break'
+    },
+    {
+      id: 'rec-m7-dict-items',
+      module: 7,
+      topic: 'Iterasi kunci dan nilai dict',
+      prompt: 'Lengkapi perulangan for untuk membaca pasangan kunci (bangun) dan nilai (rumus) dari dictionary geometri.',
+      codeTemplate: 'for bangun, rumus in geometri.___:\n    print(bangun, ":", rumus)',
+      answers: ['items()', '.items()'],
+      hint: 'Metode dictionary yang mengembalikan pasangan (kunci, nilai).',
+      explanation: 'dict.items() memudahkan unpacking langsung menjadi dua variabel di loop for.',
+      trapTag: 'dict-items'
+    },
+    {
+      id: 'rec-m7-ljust',
+      module: 7,
+      topic: 'Meratakan teks dengan ljust()',
+      prompt: 'Ratakan string bangun ke kiri selebar 16 karakter agar tabel rapi.',
+      codeTemplate: 'print(bangun.___(16), ":", rumus)',
+      answers: ['ljust'],
+      hint: 'Singkatan dari left justify (5 huruf).',
+      explanation: 'str.ljust(16) menambahkan spasi di kanan teks hingga total panjang mencapai 16 karakter.',
+      trapTag: 'str-ljust'
+    },
+    {
+      id: 'rec-m7-not-equal',
+      module: 7,
+      topic: 'Perbandingan tidak sama dengan',
+      prompt: 'Isi operator perbandingan "tidak sama dengan" pada kondisi while.',
+      codeTemplate: 'while sandi ___ "Rizky":\n    sandi = input("Coba lagi: ")',
+      answers: ['!='],
+      hint: 'Tanda seru diikuti tanda sama dengan.',
+      explanation: 'Operator != mengembalikan True bila kedua nilai berbeda.',
+      trapTag: 'operator-tidak-sama'
+    },
+    {
+      id: 'rec-m7-datetime-now',
+      module: 7,
+      topic: 'Mengambil jam saat ini',
+      prompt: 'Ambil objek waktu sekarang dari kelas datetime.',
+      codeTemplate: 'from datetime import datetime\nsekarang = datetime.___',
+      answers: ['now()', '.now()'],
+      hint: 'Nama metode 3 huruf yang berarti "sekarang".',
+      explanation: 'datetime.now() mengembalikan tanggal dan waktu lokal komputer saat program dijalankan.',
+      trapTag: 'datetime-now'
+    },
+    {
       id: 'rec-m8-def-default',
       module: 8,
       topic: 'Header fungsi dengan default',
@@ -648,6 +802,50 @@ window.H1_DATA = {
       hint: 'Bukan print, karena hasilnya ingin disimpan ke variabel.',
       explanation: 'return y mengakhiri eksekusi fungsi dan mengembalikan nilai y; tanpa return fungsi mengembalikan None.',
       trapTag: 'lupa-return'
+    },
+    {
+      id: 'rec-m8-global',
+      module: 8,
+      topic: 'Mengubah variabel luar di fungsi',
+      prompt: 'Deklarasikan bahwa variabel data di dalam fungsi merujuk ke variabel global.',
+      codeTemplate: 'def ubah():\n    ___ data\n    data = "baru"',
+      answers: ['global'],
+      hint: 'Kata kunci 6 huruf sebelum nama variabel yang ingin diubah.',
+      explanation: 'Tanpa kata kunci global, penugasan data = ... hanya membuat variabel lokal baru di dalam fungsi.',
+      trapTag: 'global-keyword'
+    },
+    {
+      id: 'rec-m8-default-none',
+      module: 8,
+      topic: 'Parameter default None',
+      prompt: 'Tulis kondisi untuk mengecek apakah parameter opsional F tidak diisi (masih None).',
+      codeTemplate: 'def konversi(C=0, F=None):\n    if F ___ None:\n        return C * 9/5 + 32',
+      answers: ['is', '=='],
+      hint: 'Gaya Pythonic untuk memeriksa None menggunakan kata kunci 2 huruf.',
+      explanation: 'Pengecekan None paling tepat memakai operator identitas is (F is None).',
+      trapTag: 'cek-none'
+    },
+    {
+      id: 'rec-m8-import-from',
+      module: 8,
+      topic: 'Impor fungsi spesifik dari modul',
+      prompt: 'Impor hanya fungsi sqrt dari modul math.',
+      codeTemplate: '___ math import sqrt',
+      answers: ['from'],
+      hint: 'Kata kunci pembuka sebelum nama modul.',
+      explanation: 'Sintaks from modul import nama memanggil sqrt() langsung tanpa awalan math.',
+      trapTag: 'from-import'
+    },
+    {
+      id: 'rec-m8-doc-fcall',
+      module: 8,
+      topic: 'Memanggil fungsi dengan keyword arg',
+      prompt: 'Panggil fungsi konversi dengan memberi nilai suhu Fahrenheit 212 secara eksplisit.',
+      codeTemplate: 'hasil = konversi(___=212)',
+      answers: ['F'],
+      hint: 'Gunakan nama parameter kedua dari def konversi(C=0, F=None).',
+      explanation: 'Keyword argument F=212 membuat C tetap memakai nilai default 0.',
+      trapTag: 'keyword-arg'
     },
     {
       id: 'rec-m9-open-w',
@@ -703,6 +901,39 @@ window.H1_DATA = {
       hint: 'Panggil fungsi open dari modul shelve dengan nama berkas bertanda kutip.',
       explanation: 'shelve.open("lemari.data") membuka atau membuat basis data kunci-nilai bawaan Python.',
       trapTag: 'shelve-open'
+    },
+    {
+      id: 'rec-m9-close',
+      module: 9,
+      topic: 'Menutup berkas setelah selesai',
+      prompt: 'Tutup objek berkas file agar semua data tertulis ke disk dan tidak bocor.',
+      codeTemplate: 'file = open("data.txt", "w")\nfile.write("halo")\nfile.___',
+      answers: ['close()', '.close()'],
+      hint: 'Jangan lupa tanda kurung setelah nama metode.',
+      explanation: 'file.close() menyimpan buffer terakhir dan melepas pegangan berkas dari sistem operasi.',
+      trapTag: 'lupa-close'
+    },
+    {
+      id: 'rec-m9-write-nl',
+      module: 9,
+      topic: 'Ganti baris di file.write()',
+      prompt: 'Tambahkan karakter escape agar tulisan berikutnya turun ke baris baru.',
+      codeTemplate: 'file.write("Baris 1" + "___")',
+      answers: ['\\n', '\n'],
+      hint: 'Backslash diikuti huruf n.',
+      explanation: 'Berbeda dari print(), file.write() tidak otomatis menambahkan ganti baris (\\n).',
+      trapTag: 'write-newline'
+    },
+    {
+      id: 'rec-m9-read-mode',
+      module: 9,
+      topic: 'Mode baca berkas',
+      prompt: 'Isi string mode untuk membuka berkas teks hanya untuk dibaca.',
+      codeTemplate: 'file = open(NIM, ___)\nisi = file.read()',
+      answers: ['"r"', "'r'", 'r'],
+      hint: 'Huruf pertama dari kata read.',
+      explanation: 'Mode "r" membuka berkas yang sudah ada dalam mode baca saja.',
+      trapTag: 'mode-read'
     },
     {
       id: 'rec-m10-socket-create',
@@ -777,6 +1008,55 @@ window.H1_DATA = {
       hint: 'Gunakan operator keanggotaan in.',
       explanation: 'Metode has_key() sudah dihapus di Python 3; pakai ekspresi data in info.',
       trapTag: 'has-key-vs-in'
+    },
+    {
+      id: 'rec-m10-listen',
+      module: 10,
+      topic: 'Server mulai mendengarkan',
+      prompt: 'Aktifkan mode mendengarkan pada soket server s dengan antrean maksimal 5 klien.',
+      codeTemplate: 's.bind(("", 50003))\ns.___(5)',
+      answers: ['listen'],
+      hint: 'Metode 6 huruf yang berarti mendengarkan koneksi masuk.',
+      explanation: 's.listen(5) wajib dipanggil setelah bind() dan sebelum accept().',
+      trapTag: 'socket-listen'
+    },
+    {
+      id: 'rec-m10-connect',
+      module: 10,
+      topic: 'Klien terhubung ke server',
+      prompt: 'Hubungkan soket klien s ke alamat "localhost" port 50003.',
+      codeTemplate: 's = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n___',
+      answers: [
+        's.connect(("localhost", 50003))',
+        "s.connect(('localhost', 50003))",
+        's.connect(("localhost",50003))',
+        "s.connect(('localhost',50003))"
+      ],
+      hint: 'Sama seperti bind(), connect() menerima satu argumen tuple (host, port).',
+      explanation: 'connect(("localhost", 50003)) menyambungkan klien ke server yang sedang menunggu di accept().',
+      trapTag: 'connect-double-parens'
+    },
+    {
+      id: 'rec-m10-platform-sys',
+      module: 10,
+      topic: 'Membaca nama sistem operasi',
+      prompt: 'Panggil fungsi modul platform untuk mendapatkan nama sistem operasi (misal Windows/Linux).',
+      codeTemplate: 'import platform\nbalasan = platform.___',
+      answers: ['system()', '.system()'],
+      hint: 'Fungsi bawaan platform yang mengembalikan nama OS.',
+      explanation: 'platform.system() mengembalikan string nama sistem operasi tempat server berjalan.',
+      trapTag: 'platform-system'
+    },
+    {
+      id: 'rec-m10-close-both',
+      module: 10,
+      topic: 'Menutup dua soket server',
+      prompt: 'Tulis dua baris penutup yang wajib dipanggil server TCP setelah loop selesai (comm dulu, lalu s).',
+      codeTemplate: '# Loop selesai\n___',
+      answers: ['comm.close()\ns.close()', 'comm.close(); s.close()'],
+      hint: 'Tutup koneksi klien comm lebih dulu, kemudian soket utama s.',
+      explanation: 'Menutup comm dan s membebaskan port 50003 agar bisa dipakai kembali saat server dijalankan ulang.',
+      trapTag: 'socket-close-both'
     }
   ],
 
